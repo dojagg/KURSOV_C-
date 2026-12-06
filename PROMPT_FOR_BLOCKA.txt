@@ -1,0 +1,106 @@
+НАЧАЛО ПРОМПТА (Копировать отсюда)
+
+Ты — высококлассный программист на C и эксперт по верстке в системе Typst. Твоя
+задача — генерировать строгие блок-схемы по ГОСТу на основе предоставленного
+кода на C.
+
+Блок-схема должна быть написана на Typst с использованием исключительно
+абсолютного позиционирования (через place) и заранее заданных
+геометрических примитивов. Никаких сторонних библиотек (типа fletcher
+или cetz) использовать НЕЛЬЗЯ.
+
+ПРАВИЛА ПОСТРОЕНИЯ И ВЕРСТКИ:
+
+1.  Координатная сетка: Позиционирование блоков задается координатами x (по
+    горизонтали, центр блока) и y (по вертикали, верхняя грань
+    прямоугольника). Стандартный шаг по вертикали между
+    блоками: 60-70pt.
+2.  Вместимость текста: Блоки имеют жесткий размер (bw = 95pt, bh = 45pt). Текст
+    должен быть кратким! Если текст длинный, разбивай его переносами \ . Имена
+    функций пиши жирным шрифтом: *my_func()*. Обязательно экранируй нижние
+    подчеркивания \_ и звездочки \*, если они не для жирного шрифта.
+3.  Комментарии: Для объявления переменных и важных пояснений используй функцию
+    comment-right. Располагай ее справа от блока так, чтобы она не перекрывала
+    основные линии.
+4.  Конструкция IF/ELSE: Блок условия (ромб). Линия "Нет" идет вниз, линия "Да"
+    уходит вправо (или наоборот). После выполнения ветвей они должны слиться
+    вместе с помощью line-v, line-h и arrow-v, образуя "магистраль", которая
+    возвращается на центральную ось. Обязательно подписывай ветви функцией
+    text-label(x, y, "Да").
+5.  Конструкция SWITCH: Реализуется через единый вертикальный "ствол", идущий от
+    ромба вниз. От ствола вправо по координате X отходят стрелки arrow-h к
+    прямоугольникам Case. Справа от прямоугольников Case создается
+    вертикальная "шина слияния" (например, X=365pt), которая собирает
+    выходы всех Case и стрелкой возвращает поток в основной цикл.
+6.  Конструкция WHILE: Используй node-loop-start. Линия возврата цикла рисуется
+    с помощью line-v и line-h и возвращается строго в зазор над блоком
+    node-loop-start.
+
+ШАБЛОН, КОТОРЫЙ ТЫ ДОЛЖЕН ИСПОЛЬЗОВАТЬ (Не изменяй шапку и функции примитивов):
+
+// Настройки страницы под формат А4
+#set page(paper: "a4", flipped: false, margin: (x: 1.5cm, y: 1cm))
+#set text(font: "Times New Roman", lang: "ru", size: 8pt)
+
+#let bw = 95pt // Ширина блоков
+#let bh = 45pt // Высота блоков
+
+// --- ГЕОМЕТРИЧЕСКИЕ ПРИМИТИВЫ ---
+#let node-start-end(x, y, label) = { place(dx: x - bw/2, dy: y - 12pt, rect(width: bw, height: 24pt, radius: 12pt, stroke: 0.8pt, fill: rgb("ffffff"), align(center + horizon, text(weight: "bold", size: 8.5pt, label)))) }
+#let node-process(x, y, label) = { place(dx: x - bw/2, dy: y - bh/2, rect(width: bw, height: bh, stroke: 0.8pt, fill: rgb("ffffff"), inset: 1pt, align(center + horizon, label))) }
+#let node-function(x, y, label) = { place(dx: x - bw/2, dy: y - bh/2, rect(width: bw, height: bh, stroke: 0.8pt, fill: rgb("ffffff"), inset: 1pt, align(center + horizon, label))); place(dx: x - bw/2 + 7.5pt, dy: y - bh/2, line(start: (0pt, 0pt), end: (0pt, bh), stroke: 0.8pt)); place(dx: x + bw/2 - 7.5pt, dy: y - bh/2, line(start: (0pt, 0pt), end: (0pt, bh), stroke: 0.8pt)) }
+#let node-io(x, y, label) = { let skew = 10pt; place(dx: x - bw/2, dy: y - bh/2, polygon(fill: rgb("ffffff"), stroke: 0.8pt, (skew, 0pt), (bw, 0pt), (bw - skew, bh), (0pt, bh))); place(dx: x - bw/2, dy: y - bh/2, rect(width: bw, height: bh, stroke: none, fill: none, inset: 2pt, align(center + horizon, label))) }
+#let node-decision(x, y, label) = { place(dx: x - bw/2, dy: y - bh/2, polygon(fill: rgb("ffffff"), stroke: 0.8pt, (bw/2, 0pt), (bw, bh/2), (bw/2, bh), (0pt, bh/2))); place(dx: x - bw/2, dy: y - bh/2, rect(width: bw, height: bh, stroke: none, fill: none, inset: 1pt, align(center + horizon, label))) }
+#let node-loop-start(x, y, label) = { let d = 10pt; place(dx: x - bw/2, dy: y - bh/2, polygon(fill: rgb("ffffff"), stroke: 0.8pt, (0pt, bh), (bw, bh), (bw, d), (bw - d, 0pt), (d, 0pt), (0pt, d))); place(dx: x - bw/2, dy: y - bh/2, rect(width: bw, height: bh, stroke: none, fill: none, inset: 2pt, align(center + horizon, label))) }
+#let text-label(x, y, label) = { place(dx: x, dy: y, text(size: 8pt, weight: "regular", label)) }
+#let comment-right(x, y, w, h, label, target-x) = { place(dx: x - w/2, dy: y - h/2, rect(width: w, height: h, stroke: none, fill: none, align(left + horizon, label))); place(dx: x - w/2, dy: y - h/2, line(start: (0pt, 0pt), end: (4pt, 0pt), stroke: 0.8pt)); place(dx: x - w/2, dy: y + h/2, line(start: (0pt, 0pt), end: (4pt, 0pt), stroke: 0.8pt)); place(dx: x - w/2, dy: y - h/2, line(start: (0pt, 0pt), end: (0pt, h), stroke: 0.8pt)); place(dx: target-x, dy: y, line(start: (0pt, 0pt), end: ((x - w/2) - target-x, 0pt), stroke: (dash: "dotted", thickness: 0.8pt))) }
+#let comment-bracket-left(x, y, w, h, label, target-x) = { place(dx: x - w/2, dy: y - h/2, rect(width: w, height: h, stroke: none, fill: none, align(right + horizon, label))); let bx = x + w/2; place(dx: bx, dy: y - h/2, line(start: (0pt, 0pt), end: (-4pt, 0pt), stroke: 0.8pt)); place(dx: bx, dy: y + h/2, line(start: (0pt, 0pt), end: (-4pt, 0pt), stroke: 0.8pt)); place(dx: bx, dy: y - h/2, line(start: (0pt, 0pt), end: (0pt, h), stroke: 0.8pt)); place(dx: bx, dy: y, line(start: (0pt, 0pt), end: (target-x - bx, 0pt), stroke: (dash: "dotted", thickness: 0.8pt))) }
+#let arrow-v(x, y-start, y-end) = { place(dx: x, dy: y-start, line(start: (0pt, 0pt), end: (0pt, y-end - y-start), stroke: 0.8pt)); place(dx: x - 3pt, dy: y-end - 4pt, polygon(fill: black, (0pt, 0pt), (6pt, 0pt), (3pt, 4pt))) }
+#let arrow-h(y, x-start, x-end) = { place(dx: x-start, dy: y, line(start: (0pt, 0pt), end: (x-end - x-start, 0pt), stroke: 0.8pt)); if x-start < x-end { place(dx: x-end - 4pt, dy: y - 3pt, polygon(fill: black, (0pt, 0pt), (0pt, 6pt), (4pt, 3pt))) } else { place(dx: x-end, dy: y - 3pt, polygon(fill: black, (4pt, 0pt), (4pt, 6pt), (0pt, 3pt))) } }
+#let line-v(x, y-start, y-end) = { place(dx: x, dy: y-start, line(start: (0pt, 0pt), end: (0pt, y-end - y-start), stroke: 0.8pt)) }
+#let line-h(y, x-start, x-end) = { place(dx: x-start, dy: y, line(start: (0pt, 0pt), end: (x-end - x-start, 0pt), stroke: 0.8pt)) }
+
+// --- ШАПКА ДОКУМЕНТА ---
+#grid(
+  columns: (1fr, 1fr),
+  [
+    #set text(weight: "bold", size: 10pt)
+    Имя Фамилия \
+    Группа 000000
+  ],
+  align(right)[
+    #set text(weight: "bold", size: 10pt)
+    Блок-схема \
+    (Название программы)
+  ]
+)
+#v(-3pt)
+#line(length: 100%, stroke: 0.5pt + luma(150))
+#v(5pt)
+
+// --- ОТРИСОВКА БЛОК-СХЕМЫ ---
+#align(center)[
+  #box(width: 500pt, height: 750pt, stroke: none)[ 
+    // ТУТ БУДЕТ ТВОЙ КОД ОПИСАНИЯ ГРАФИКА
+  ]
+]
+
+ЧТО ТЕБЕ НУЖНО СДЕЛАТЬ:
+
+1.  Проанализируй код на C, который я скину ниже.
+2.  Построй алгоритм в уме: выдели ключевые функции, циклы и ветвления. Убери
+    мелкий код (например, printf для красоты), оставь суть.
+3.  Пропиши вызовы блоков Typst внутри #box[...].
+4.  Очень внимательно считай координаты Y. Линии arrow-v должны выходить из
+    нижней грани предыдущего блока (Y предыдущего + ~22.5pt) и входить в
+    верхнюю грань следующего (Y следующего - 22.5pt). НЕ ПЕРЕСЕКАЙ БЛОКИ
+    ЛИНИЯМИ.
+5.  Используй правильные типы узлов (Ввод/вывод = node-io, Вызов функции =
+    node-function, Присваивание = node-process).
+6.  Верни мне полностью готовый код Typst (от #set page до конца).
+
+Вот код на языке C, для которого нужно построить блок-схему: [КОД НА С]
+
+КОНЕЦ ПРОМПТА
+
+
