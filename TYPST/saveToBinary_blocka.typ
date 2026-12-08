@@ -51,7 +51,7 @@
 
 // Комментарии
 #let comment-bracket-left(x, y, w, h, label, target-x) = {
-  place(dx: x - w/2, dy: y - h/2, rect(width: w, height: h, stroke: none, fill: none, align(center + horizon, label)))
+  place(dx: x - w/2, dy: y - h/2, rect(width: w, height: h, stroke: none, fill: none, align(right + horizon, label)))
   let bx = x + w/2
   place(dx: bx, dy: y - h/2, line(start: (0pt, 0pt), end: (-4pt, 0pt), stroke: 0.8pt))
   place(dx: bx, dy: y + h/2, line(start: (0pt, 0pt), end: (-4pt, 0pt), stroke: 0.8pt))
@@ -93,12 +93,12 @@
     #node-start-end(125pt, 30pt, "Начало")
     #arrow-v(125pt, 42pt, 60pt)
 
-    #node-process(125pt, 85pt, [
+    #node-io(125pt, 85pt, [
       Вх.: const\
       Queue\<Person\*\>\&\
       list
     ])
-    #comment-bracket-left(48pt, 85pt, 54pt, 50pt, [list – очередь\ персонала\ клуба], 87.5pt)
+    #comment-bracket-left(48pt, 85pt, 54pt, 50pt, [list – \ очередь\ персонала\ клуба], 87.5pt)
     #arrow-v(125pt, 110pt, 123pt)
 
     #node-function(125pt, 148pt, [
@@ -133,9 +133,9 @@
     
     // Вход в тело цикла (Да -> влево по X=12, вверх на Y=12 в Колонку 3 X=330)
     #text-label(68pt, 331pt, "Да")
-    #line-h(342pt, 12pt, 87.5pt)
-    #line-v(12pt, 12pt, 342pt)
-    #line-h(12pt, 12pt, 330pt)
+    #line-h(342pt, 35pt, 87.5pt)
+    #line-v(35pt, 12pt, 342pt)
+    #line-h(12pt, 35pt, 330pt)
     #arrow-v(330pt, 12pt, 30pt)
 
     // Выход из цикла (Нет -> вниз к закрытию файлов)
@@ -204,7 +204,7 @@
     #arrow-v(330pt, 145pt, 160pt)
 
     #node-process(330pt, 185pt, [
-      Упаковка общих\
+      Заполнение общих\
       полей PlayerRecord\
       rec (поля pl)
     ])
@@ -268,16 +268,16 @@
     #arrow-v(435pt, 55pt, 95pt)
     
     #node-process(435pt, 120pt, [
-      Упаковка полей\
+      Заполнение полей\
       StaffRecord rec
     ])
     #arrow-v(435pt, 145pt, 160pt)
 
     #node-io(435pt, 185pt, [
-      #text(size: 7pt)[
-        fStaff.write(\&rec,\
-        sizeof(StaffRecord))
-      ]
+        Запись данных\
+        сотрудника в\
+        staff.bin
+    
     ])
     // Спуск по внешней правой шине X = 486pt на слияние перед cur = cur->next
     #line-v(435pt, 210pt, 220pt)
@@ -290,12 +290,11 @@
     // БЛОК 3: Ветвь FieldPlayer -> Да (поднята на 15pt: Y = 265pt)
     #text-label(365pt, 254pt, "Да")
     #arrow-h(265pt, 367.5pt, 397.5pt)
-    #node-function(435pt, 265pt, [
-      #text(size: 5.8pt)[
-        rec.role = FIELD;\
-        goals = fp->getGoals();\
-        assists = fp->getAssists()
-      ]
+    #node-process(435pt, 265pt, [
+        Заполнение\
+        полей полевого\
+        игрока
+      
     ])
     #line-h(265pt, 472.5pt, 478pt)
     #line-v(478pt, 265pt, 400pt)
@@ -303,12 +302,11 @@
     // БЛОК 4: Ветвь Goalkeeper -> Да (поднята на 15pt: Y = 330pt)
     #text-label(365pt, 319pt, "Да")
     #arrow-h(330pt, 367.5pt, 397.5pt)
-    #node-function(435pt, 330pt, [
-      #text(size: 6.5pt)[
-        rec.role = GK;\
-        conceded = gk->\
-        getConcededGoals()
-      ]
+    #node-process(435pt, 330pt, [
+       Заполнение\
+       полей\
+       вратаря
+      
     ])
     #line-v(435pt, 355pt, 400pt)
 

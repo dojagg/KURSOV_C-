@@ -137,10 +137,10 @@
     
     // Вход в тело цикла (Да -> влево по X=12, вверх на Y=8 в Колонку 3 X=360)
     #text-label(70pt, 344pt, "Да")
-    #line-h(355pt, 12pt, 92.5pt)
-    #line-v(12pt, 8pt, 355pt)
-    #line-h(8pt, 12pt, 360pt)
-    #arrow-v(360pt, 8pt, 40pt)
+    #line-h(355pt, 22pt, 92.5pt)
+    #line-v(22pt, 15pt, 355pt)
+    #line-h(15pt, 22pt, 360pt)
+    #arrow-v(360pt, 15pt, 40pt)
 
     // Выход из цикла (Нет -> вниз к проверке бюджета)
     #text-label(136pt, 382pt, "Нет")
@@ -177,8 +177,8 @@
     #comment-bracket-left(50pt, 555pt, 56pt, 50pt, [Запись в\ системный\ журнал], 92.5pt)
 
     // Выход к Конец (в Колонку 2 на уровень Y = 595pt)
-    #line-v(130pt, 580pt, 595pt)
-    #arrow-h(595pt, 130pt, 230pt)
+    #line-v(130pt, 580pt, 585pt)
+    #arrow-h(585pt, 130pt, 230pt)
 
 
     // ==========================================
@@ -205,9 +205,9 @@
     ])
     
     #line-v(230pt, 520pt, 595pt)
-    #arrow-v(230pt, 595pt, 608pt)
+    #arrow-v(230pt, 595pt, 593pt)
 
-    #node-start-end(230pt, 620pt, "Конец")
+    #node-start-end(230pt, 605pt, "Конец")
 
 
     // ==========================================
@@ -220,7 +220,7 @@
         getId()?
       ]
     ])
-    #comment-right(450pt, 65pt, 60pt, 45pt, [Проверка\ дубликата ID], 397.5pt)
+    #comment-right(450pt, 65pt, 80pt, 45pt, [Проверка\ дубликата \ ID], 397.5pt)
 
     // Если ID совпал (Да -> влево к шине ошибок X=230)
     #text-label(295pt, 54pt, "Да")
@@ -240,9 +240,9 @@
 
     // Если не Player (Нет -> обход справа по X=440 к слиянию перед подсчетом)
     #text-label(401pt, 119pt, "Нет")
-    #line-h(130pt, 397.5pt, 440pt)
-    #line-v(440pt, 130pt, 240pt)
-    #arrow-h(240pt, 440pt, 360pt)
+    #line-h(130pt, 397.5pt, 420pt)
+    #line-v(420pt, 130pt, 240pt)
+    #arrow-h(240pt, 420pt, 360pt)
 
     #text-label(366pt, 157pt, "Да")
     #arrow-v(360pt, 155pt, 170pt)
@@ -277,9 +277,9 @@
     #comment-bracket-left(291pt, 350pt, 46pt, 45pt, [Переход к\ следующему\ узлу], 322.5pt)
 
     // Возврат цикла обхода в зазор над ромбом cur != nullptr? (Y = 318pt)
-    #line-v(360pt, 375pt, 648pt)
-    #line-h(648pt, 360pt, 182pt)
-    #line-v(182pt, 648pt, 318pt)
+    #line-v(360pt, 375pt, 550pt)
+    #line-h(550pt, 360pt, 182pt)
+    #line-v(182pt, 550pt, 318pt)
     #arrow-h(318pt, 182pt, 130pt)
 
   ]

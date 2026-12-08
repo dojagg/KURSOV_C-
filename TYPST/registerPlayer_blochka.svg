@@ -7,22 +7,48 @@
    width="793.70081"
    height="1122.5197"
    viewBox="0 0 793.70081 1122.5197"
+   sodipodi:docname="registerPlayer_blochka.pdf"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns:xlink="http://www.w3.org/1999/xlink"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
   <defs
      id="defs1">
     <color-profile
+       inkscape:label="sRGB"
        name="sRGB"
        xlink:href="data:application/vnd.iccprofile;base64,AAAB4GxjbXMEIAAAbW50clJHQiBYWVogB+IAAwAUAAkADgAdYWNzcE1TRlQAAAAAc2F3c2N0cmwAAAAAAAAAAAAAAAAAAPbWAAEAAAAA0y1oYW5keem/Vlo+AbaDI4VVRvdPqgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKZGVzYwAAAPwAAAAkY3BydAAAASAAAAAid3RwdAAAAUQAAAAUY2hhZAAAAVgAAAAsclhZWgAAAYQAAAAUZ1hZWgAAAZgAAAAUYlhZWgAAAawAAAAUclRSQwAAAcAAAAAgZ1RSQwAAAcAAAAAgYlRSQwAAAcAAAAAgbWx1YwAAAAAAAAABAAAADGVuVVMAAAAIAAAAHABzAFIARwBCbWx1YwAAAAAAAAABAAAADGVuVVMAAAAGAAAAHABDAEMAMAAAWFlaIAAAAAAAAPbWAAEAAAAA0y1zZjMyAAAAAAABDD8AAAXd///zJgAAB5AAAP2S///7of///aIAAAPcAADAcVhZWiAAAAAAAABvoAAAOPIAAAOPWFlaIAAAAAAAAGKWAAC3iQAAGNpYWVogAAAAAAAAJKAAAA+FAAC2xHBhcmEAAAAAAAMAAAACZmkAAPKnAAANWQAAE9AAAApb"
        id="color-profile3" />
     <color-profile
+       inkscape:label="sGry"
        name="sGry"
        xlink:href="data:application/vnd.iccprofile;base64,AAABaGxjbXMEIAAAbW50ckdSQVlYWVogB+IAAwAUAAkADgAdYWNzcE1TRlQAAAAAc2F3c2N0cmwAAAAAAAAAAAAAAAAAAPbWAAEAAAAA0y1oYW5ku7piCLumsA/Jemm3Z6btwQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFZGVzYwAAAMAAAAAkY3BydAAAAOQAAAAid3RwdAAAAQgAAAAUY2hhZAAAARwAAAAsa1RSQwAAAUgAAAAgbWx1YwAAAAAAAAABAAAADGVuVVMAAAAIAAAAHABzAEcAcgB5bWx1YwAAAAAAAAABAAAADGVuVVMAAAAGAAAAHABDAEMAMAAAWFlaIAAAAAAAAPbWAAEAAAAA0y1zZjMyAAAAAAABDD8AAAXd///zJgAAB5AAAP2S///7of///aIAAAPcAADAcXBhcmEAAAAAAAMAAAACZmkAAPKnAAANWQAAE9AAAApb"
        id="color-profile4" />
   </defs>
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1">
+    <inkscape:page
+       x="0"
+       y="0"
+       inkscape:label="1"
+       id="page1"
+       width="793.70081"
+       height="1122.5197"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
   <g
-     id="g1">
+     id="g1"
+     inkscape:groupmode="layer"
+     inkscape:label="1">
     <g
        id="g2">
       <path
@@ -564,33 +590,33 @@
        id="g58">
       <path
          id="path58"
-         d="M 0,0 H 80.5"
+         d="M 0,0 H 70.5"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,62.850392,511.12867)" />
+         transform="matrix(1.3333333,0,0,1.3333333,76.183725,511.12867)" />
     </g>
     <g
        id="g59">
       <path
          id="path59"
-         d="M 0,0 V 347"
+         d="M 0,0 V 340"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,62.850392,48.46196)" />
+         transform="matrix(1.3333333,0,0,1.3333333,76.183725,57.795293)" />
     </g>
     <g
        id="g60">
       <path
          id="path60"
-         d="M 0,0 H 348"
+         d="M 0,0 H 338"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,62.850392,48.46196)" />
+         transform="matrix(1.3333333,0,0,1.3333333,76.183725,57.795293)" />
     </g>
     <g
        id="g61">
       <path
          id="path61"
-         d="M 0,0 V 32"
+         d="M 0,0 V 25"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,526.8504,48.46196)" />
+         transform="matrix(1.3333333,0,0,1.3333333,526.8504,57.795293)" />
     </g>
     <g
        id="g62">
@@ -1051,7 +1077,7 @@
        id="g109">
       <path
          id="path109"
-         d="M 0,0 V 15"
+         d="M 0,0 V 5"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,220.18373,811.12863)" />
     </g>
@@ -1061,7 +1087,7 @@
          id="path110"
          d="M 0,0 H 100"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,220.18373,831.12863)" />
+         transform="matrix(1.3333333,0,0,1.3333333,220.18373,817.79529)" />
     </g>
     <g
        id="g111">
@@ -1069,7 +1095,7 @@
          id="path111"
          d="M 0,0 V 6 L 4,3 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
-         transform="matrix(1.3333333,0,0,1.3333333,348.18373,827.12863)" />
+         transform="matrix(1.3333333,0,0,1.3333333,348.18373,813.79529)" />
     </g>
     <g
        id="g112">
@@ -1234,7 +1260,7 @@
        id="g129">
       <path
          id="path129"
-         d="M 0,0 V 13"
+         d="M 0,0 V -2"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,353.51707,831.12863)" />
     </g>
@@ -1244,7 +1270,7 @@
          id="path130"
          d="M 0,0 H 6 L 3,4 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
-         transform="matrix(1.3333333,0,0,1.3333333,349.51707,843.12863)" />
+         transform="matrix(1.3333333,0,0,1.3333333,349.51707,823.12863)" />
     </g>
     <g
        id="g131">
@@ -1252,7 +1278,7 @@
          id="path131"
          d="M 0,11.6 C 0,5.1934967 5.1934967,0 11.6,0 H 63.4 C 69.8065,0 75,5.1934967 75,11.6 v 0.8 C 75,18.806503 69.8065,24 63.4,24 H 11.6 C 5.1934967,24 0,18.806503 0,12.4 Z"
          style="fill:#ffffff icc-color(sRGB, 1, 1, 1);fill-opacity:1;fill-rule:nonzero;stroke:none"
-         transform="matrix(1.3333333,0,0,1.3333333,303.51707,848.46196)" />
+         transform="matrix(1.3333333,0,0,1.3333333,303.51707,828.46196)" />
     </g>
     <g
        id="g132">
@@ -1260,14 +1286,14 @@
          id="path132"
          d="M 11.6,0 H 63.4 C 69.8065,0 75,5.1934967 75,11.6 v 0.8 C 75,18.806503 69.8065,24 63.4,24 H 11.6 C 5.1934967,24 0,18.806503 0,12.4 V 11.6 C 0,5.1934967 5.1934967,0 11.6,0"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,303.51707,848.46196)" />
+         transform="matrix(1.3333333,0,0,1.3333333,303.51707,828.46196)" />
     </g>
     <g
        id="g133">
       <text
          id="text133"
          xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,338.73581,867.9932)"><tspan
+         transform="matrix(1.3333333,0,0,1.3333333,338.73581,847.9932)"><tspan
            id="tspan133"
            style="font-variant:normal;font-weight:700;font-size:8px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
@@ -1322,7 +1348,7 @@
       <text
          id="text138"
          xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,613.51707,121.21196)"><tspan
+         transform="matrix(1.3333333,0,0,1.3333333,600.18373,114.6514)"><tspan
            id="tspan138"
            style="font-variant:normal;font-weight:normal;font-size:7.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
@@ -1334,19 +1360,19 @@
       <text
          id="text139"
          xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,613.51707,134.33307)"><tspan
+         transform="matrix(1.3333333,0,0,1.3333333,600.18373,127.77253)"><tspan
            id="tspan139"
            style="font-variant:normal;font-weight:normal;font-size:7.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 -0.098876953 -0.18676758 0 0 -0.11352539 -0.1940918 0.091552727"
-           y="0">дубликата </tspan></text>
+           y="0">дубликата</tspan></text>
     </g>
     <g
        id="g140">
       <text
          id="text140"
          xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,658.97115,134.33307)"><tspan
+         transform="matrix(1.3333333,0,0,1.3333333,600.18373,140.8936)"><tspan
            id="tspan140"
            style="font-variant:normal;font-weight:normal;font-size:7.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
@@ -1358,7 +1384,7 @@
          id="path141"
          d="M 0,0 H 4"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,606.8504,94.46196)" />
+         transform="matrix(1.3333333,0,0,1.3333333,593.51707,94.46196)" />
     </g>
     <g
        id="g142">
@@ -1366,7 +1392,7 @@
          id="path142"
          d="M 0,0 H 4"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,606.8504,154.46196)" />
+         transform="matrix(1.3333333,0,0,1.3333333,593.51707,154.46196)" />
     </g>
     <g
        id="g143">
@@ -1374,13 +1400,13 @@
          id="path143"
          d="M 0,0 V 45"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,606.8504,94.46196)" />
+         transform="matrix(1.3333333,0,0,1.3333333,593.51707,94.46196)" />
     </g>
     <g
        id="g144">
       <path
          id="path144"
-         d="M 0,0 H 22.5"
+         d="M 0,0 H 12.5"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.8, 2;stroke-dashoffset:0;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,576.8504,124.46196)" />
     </g>
@@ -1561,7 +1587,7 @@
        id="g163">
       <path
          id="path163"
-         d="M 0,0 H 42.5"
+         d="M 0,0 H 22.5"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,576.8504,211.12863)" />
     </g>
@@ -1571,15 +1597,15 @@
          id="path164"
          d="M 0,0 V 110"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,633.51707,211.12863)" />
+         transform="matrix(1.3333333,0,0,1.3333333,606.8504,211.12863)" />
     </g>
     <g
        id="g165">
       <path
          id="path165"
-         d="M 0,0 H -80"
+         d="M 0,0 H -60"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,633.51707,357.79529)" />
+         transform="matrix(1.3333333,0,0,1.3333333,606.8504,357.79529)" />
     </g>
     <g
        id="g166">
@@ -1918,7 +1944,7 @@
        id="g201">
       <path
          id="path201"
-         d="M 0,0 V 273"
+         d="M 0,0 V 175"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,526.8504,537.79533)" />
     </g>
@@ -1928,15 +1954,15 @@
          id="path202"
          d="M 0,0 H -178"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,526.8504,901.79529)" />
+         transform="matrix(1.3333333,0,0,1.3333333,526.8504,771.12863)" />
     </g>
     <g
        id="g203">
       <path
          id="path203"
-         d="M 0,0 V -330"
+         d="M 0,0 V -232"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,289.51707,901.79529)" />
+         transform="matrix(1.3333333,0,0,1.3333333,289.51707,771.12863)" />
     </g>
     <g
        id="g204">
