@@ -19,6 +19,11 @@ public:
     int getAssists() const;
     const char* getPosition() const;
 
+    void setPosition(const char* position);
+    void setGoals(int goals);
+    void setAssists(int assists);
+
+    Person* clone() const override;                                     // создание копии полевого игрока
     double calculateRating() const override;                            // расчет полезности
     void printInfo() const override;
 };

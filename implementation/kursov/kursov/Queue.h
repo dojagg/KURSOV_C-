@@ -17,11 +17,11 @@ struct item                                                             // узел 
 };
 
 template <class T>
-class Queue                                                             // шаблонный класс двунаправленной очереди
+struct Queue                                                            // шаблонная двунаправленная очередь
 {
 private:
     item<T>* begin;                                                     // указатель на начало очереди
-    item<T>* end;                                                       // указатель на конец очереди 
+    item<T>* end;                                                       // указатель на конец очереди
     int count;                                                          // текущее количество элементов в очереди
 
 public:
@@ -39,6 +39,9 @@ public:
             this->pop_front();
         }
     }
+
+    Queue(const Queue&) = delete;                                       // запрет копирования очереди
+    Queue& operator=(const Queue&) = delete;                            // запрет присваивания очереди
 
     void push_back(T node)                                              // добавление элемента в конец очереди
     {
@@ -147,4 +150,9 @@ public:
     {
         return this->begin;
     }
-}; 
+
+    item<T>* getEnd() const
+    {
+        return this->end;
+    }
+};

@@ -2,6 +2,8 @@
 #include "Queue.h"
 #include "Person.h"
 
+class Player;
+
 void generateMatchSquad(const Queue<Person*>& list);                    // формирование заявки команды на матч
 void saveToBinary(const Queue<Person*>& list);                          // сохранение базы клуба в бинарные файлы
 void generateFinanceReport(const Queue<Person*>& list, const ClubInfo& club); // формирование фин. отчета и контрактов

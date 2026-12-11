@@ -1,7 +1,7 @@
 #pragma once
 #include "Player.h"
 
-class Goalkeeper : public Player                                        // класс вратаря команды
+struct Goalkeeper : public Player                                        // класс вратаря команды
 {
 private:
     int concededGoals;                                                  // количество пропущенных мячей
@@ -17,6 +17,10 @@ public:
     int getConcededGoals() const;
     int getSaves() const;
 
+    void setConcededGoals(int concededGoals);
+    void setSaves(int saves);
+
+    Person* clone() const override;                                     // создание копии вратаря
     double calculateRating() const override;                            // расчет надежности
     void printInfo() const override;
 };

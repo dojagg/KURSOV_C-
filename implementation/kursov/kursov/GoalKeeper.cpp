@@ -28,6 +28,23 @@ int Goalkeeper::getSaves() const
     return this->saves;
 }
 
+void Goalkeeper::setConcededGoals(int concededGoals)
+{
+    this->concededGoals = concededGoals;
+}
+
+void Goalkeeper::setSaves(int saves)
+{
+    this->saves = saves;
+}
+
+Person* Goalkeeper::clone() const
+{
+    return new Goalkeeper(this->id, this->surname, this->name, this->age, this->salary,
+        this->contractEnd, this->number, this->matches, this->isInjured,
+        this->concededGoals, this->saves);
+}
+
 double Goalkeeper::calculateRating() const                             // формула расчета надежности вратар€
 {
     if (this->matches == 0)
@@ -39,9 +56,9 @@ double Goalkeeper::calculateRating() const                             // формул
 void Goalkeeper::printInfo() const
 {
     Player::printInfo();                                                // печать спортивных полей игрока
-    std::cout << std::setw(15) << "¬ратарь"
-        << std::setw(8) << this->concededGoals
-        << std::setw(8) << this->saves
-        << std::setw(10) << std::fixed << std::setprecision(2) << this->calculateRating()
+    std::cout << std::setw(13) << "¬ратарь"
+        << std::setw(10) << this->concededGoals
+        << std::setw(7) << this->saves
+        << std::fixed << std::setprecision(2) << this->calculateRating()
         << std::endl;
 }

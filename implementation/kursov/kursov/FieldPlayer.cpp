@@ -14,7 +14,7 @@ FieldPlayer::FieldPlayer(int id, const char* surname, const char* name, int age,
     const char* position, int goals, int assists)
     : Player(id, surname, name, age, salary, contractEnd, number, matches, isInjured)
 {
-    strncpy_s(this->position, position, STR_LEN - 1);
+    this->setPosition(position);
     this->goals = goals;
     this->assists = assists;
 }
@@ -36,6 +36,31 @@ const char* FieldPlayer::getPosition() const
     return this->position;
 }
 
+void FieldPlayer::setPosition(const char* position)
+{
+    if (position != nullptr)
+        strncpy_s(this->position, STR_LEN, position, _TRUNCATE);
+    else
+        this->position[0] = '\0';
+}
+
+void FieldPlayer::setGoals(int goals)
+{
+    this->goals = goals;
+}
+
+void FieldPlayer::setAssists(int assists)
+{
+    this->assists = assists;
+}
+
+Person* FieldPlayer::clone() const
+{
+    return new FieldPlayer(this->id, this->surname, this->name, this->age, this->salary,
+        this->contractEnd, this->number, this->matches, this->isInjured,
+        this->position, this->goals, this->assists);
+}
+
 double FieldPlayer::calculateRating() const                             // формула расчета полезности полевого игрока
 {
     if (this->matches == 0)
@@ -46,9 +71,9 @@ double FieldPlayer::calculateRating() const                             // форму
 void FieldPlayer::printInfo() const
 {
     Player::printInfo();                                                // печать спортивных полей игрока
-    std::cout << std::setw(15) << this->position
-        << std::setw(8) << this->goals
-        << std::setw(8) << this->assists
-        << std::setw(10) << std::fixed << std::setprecision(2) << this->calculateRating()
+    std::cout << std::setw(13) << this->position
+        << std::setw(10) << this->goals
+        << std::setw(7) << this->assists
+        << std::fixed << std::setprecision(2) << this->calculateRating()
         << std::endl;
 }

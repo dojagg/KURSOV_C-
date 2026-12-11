@@ -131,6 +131,7 @@
     <ClInclude Include="Player.h" />
     <ClInclude Include="Queue.h" />
     <ClInclude Include="Staff.h" />
+    <ClInclude Include="Menu.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="FieldPlayer.cpp" />
@@ -139,6 +140,8 @@
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="ClubService.cpp" />
     <ClCompile Include="Staff.cpp" />
+    <ClCompile Include="Menu.cpp" />
+    <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ClassDiagram.cd" />

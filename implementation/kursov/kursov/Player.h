@@ -6,7 +6,7 @@ class Player : public Person                                            // класс
 protected:
     int number;                                                         // игровой номер на футболке
     int matches;                                                        // количество проведенных матчей
-    bool isInjured;                                                     // статус готовности 
+    bool isInjured;                                                     // статус готовности
 
 public:
     Player();
@@ -17,8 +17,12 @@ public:
     int getNumber() const;
     int getMatches() const;
     bool getIsInjured() const;
+
+    void setNumber(int number);
+    void setMatches(int matches);
     void setIsInjured(bool status);                                     // изменение статуса здоровья игрока
 
+    Person* clone() const override = 0;                                 // чисто виртуальное клонирование игрока
     virtual double calculateRating() const = 0;                         // метод расчета рейтинга полезности
     void printInfo() const override;
 };

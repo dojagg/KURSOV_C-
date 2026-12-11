@@ -34,6 +34,16 @@ bool Player::getIsInjured() const
     return this->isInjured;
 }
 
+void Player::setNumber(int number)
+{
+    this->number = number;
+}
+
+void Player::setMatches(int matches)
+{
+    this->matches = matches;
+}
+
 void Player::setIsInjured(bool status)
 {
     this->isInjured = status;
@@ -43,6 +53,6 @@ void Player::printInfo() const
 {
     Person::printInfo();                                                // печать базовых данных персоны
     std::cout << std::setw(6) << this->number
-        << std::setw(8) << this->matches
-        << std::setw(14) << (this->isInjured ? "Травмирован" : "Здоров");
+        << std::setw(6) << this->matches
+        << std::setw(12) << (this->isInjured ? "Травмирован" : "Здоров");
 }

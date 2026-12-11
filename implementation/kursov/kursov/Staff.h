@@ -16,5 +16,9 @@ public:
     const char* getRole() const;
     const char* getTitle() const;
 
+    void setRole(const char* role);
+    void setTitle(const char* title);
+
+    Person* clone() const override;                                     // создание копии сотрудника
     void printInfo() const override;                                    // переопределенный вывод данных сотрудника
 };
