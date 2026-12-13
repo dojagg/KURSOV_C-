@@ -15,6 +15,7 @@ int main()
         ClubInfo club;
         initDefaultClub(club);
         Queue<Person*> clubList;
+        Stack<UndoAction> undoStack;
 
         std::cout << "\n=======================================================\n";
         std::cout << "  ИС «Сведения об игроках футбольной команды»\n";
@@ -36,11 +37,11 @@ int main()
             std::cout << "2. Добавление новой записи\n";
             std::cout << "3. Редактирование записи по ID\n";
             std::cout << "4. Удаление записи\n";
-            std::cout << "5. Отмена последней операции (Undo) (Шаг 3)\n";
-            std::cout << "6. Поиск по параметрам (Шаг 4)\n";
-            std::cout << "7. Многокритериальная сортировка (Шаг 4)\n";
-            std::cout << "8. Финансовая сводка (Шаг 4)\n";
-            std::cout << "9. Заявка на матч (Шаг 4)\n";
+            std::cout << "5. Отмена последней операции (Undo)\n";
+            std::cout << "6. Поиск по параметрам\n";
+            std::cout << "7. Многокритериальная сортировка\n";
+            std::cout << "8. Финансовая сводка\n";
+            std::cout << "9. Заявка на матч\n";
             std::cout << "0. Выход\n";
             menuChoice = readIntInRange("Выберите действие: ", 0, 9);
 
@@ -57,23 +58,40 @@ int main()
             }
             else if (menuChoice == 2)
             {
-                addRecord(clubList, club);
+                addRecord(clubList, club, undoStack);
             }
             else if (menuChoice == 3)
             {
-                editRecord(clubList, club);
+                editRecord(clubList, club, undoStack);
             }
             else if (menuChoice == 4)
             {
-                deleteRecord(clubList, club);
+                deleteRecord(clubList, club, undoStack);
             }
-            else if (menuChoice >= 5 && menuChoice <= 9)
+            else if (menuChoice == 5)
             {
-                std::cout << "\nФункционал будет подключен на следующем шаге разработки.\n";
+                undoLastOperation(clubList, club, undoStack);
+            }
+            else if (menuChoice == 6)
+            {
+                searchRecords(clubList);                                // поиск по параметрам
+            }
+            else if (menuChoice == 7)
+            {
+                sortRecords(clubList);                                  // сортировка состава
+            }
+            else if (menuChoice == 8)
+            {
+                showFinanceSummary(clubList, club);                     // финансовая сводка
+            }
+            else if (menuChoice == 9)
+            {
+                showMatchSquad(clubList);                               // заявка на матч
             }
 
         } while (menuChoice != 0);
 
+        clearUndoStack(undoStack);
         clearClubList(clubList);
 
         std::cout << "\nПерезапустить программу? (y/n): ";

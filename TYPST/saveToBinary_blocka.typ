@@ -82,9 +82,73 @@
 #let line-v(x, y-start, y-end) = { place(dx: x, dy: y-start, line(start: (0pt, 0pt), end: (0pt, y-end - y-start), stroke: 0.8pt)) }
 #let line-h(y, x-start, x-end) = { place(dx: x-start, dy: y, line(start: (0pt, 0pt), end: (x-end - x-start, 0pt), stroke: 0.8pt)) }
 
+// --- ПРОПОРЦИОНАЛЬНАЯ РАЗМЕТКА В СТИЛЕ ГОСТ ---
+#let draw-grid-markup(show-cells: false) = {
+  let x0 = -4pt
+  let y0 = 0pt
+  let dx = 52pt
+  let dy = 63.5pt
+  let cols = 10
+  let letters = ("A", "B", "C", "D", "E", "F", "G", "H", "J", "K")
+
+  let ruler-y = -18pt // положение верхней линейки (над схемой)
+  let ruler-x = -14pt // положение левой линейки (слева от схемы)
+
+  // (Опционально) тонкая сетка ячеек на фоне
+  if show-cells {
+    for c in range(cols + 1) {
+      place(top + left, dx: x0 + c * dx, dy: y0,
+        line(start: (0pt, 0pt), end: (0pt, letters.len() * dy), stroke: 0.3pt + luma(215))
+      )
+    }
+    for r in range(letters.len() + 1) {
+      place(top + left, dx: x0, dy: y0 + r * dy,
+        line(start: (0pt, 0pt), end: (cols * dx, 0pt), stroke: 0.3pt + luma(215))
+      )
+    }
+  }
+
+  // Верхняя линейка (цифры 01..10)
+  place(top + left, dx: x0, dy: ruler-y,
+    line(start: (0pt, 0pt), end: (cols * dx, 0pt), stroke: 1.8pt)
+  )
+  for c in range(cols + 1) {
+    let tx = x0 + c * dx
+    place(top + left, dx: tx, dy: ruler-y - 4pt,
+      line(start: (0pt, 0pt), end: (0pt, 8pt), stroke: 0.8pt)
+    )
+    if c < cols {
+      let num = if c + 1 < 10 { "0" + str(c + 1) } else { str(c + 1) }
+      place(top + left, dx: tx, dy: ruler-y + 2pt,
+        box(width: dx, height: 12pt, align(center + horizon,
+          text(size: 8.5pt, style: "italic", weight: "bold", num)
+        ))
+      )
+    }
+  }
+
+  // Левая линейка (буквы A..K)
+  place(top + left, dx: ruler-x, dy: y0,
+    line(start: (0pt, 0pt), end: (0pt, letters.len() * dy), stroke: 1.8pt)
+  )
+  for r in range(letters.len() + 1) {
+    let ty = y0 + r * dy
+    place(top + left, dx: ruler-x - 4pt, dy: ty,
+      line(start: (0pt, 0pt), end: (8pt, 0pt), stroke: 0.8pt)
+    )
+    if r < letters.len() {
+      place(top + left, dx: ruler-x + 2pt, dy: ty,
+        box(width: 12pt, height: dy, align(center + horizon,
+          text(size: 8.5pt, style: "italic", weight: "bold", letters.at(r))
+        ))
+      )
+    }
+  }
+}
 
 // --- ОТРИСОВКА БЛОК-СХЕМЫ ---
 #align(center)[
+   #draw-grid-markup(show-cells: false)
   #box(width: 525pt, height: 635pt, stroke: none)[ 
     
     // ==========================================

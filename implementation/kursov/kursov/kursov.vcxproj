@@ -132,6 +132,7 @@
     <ClInclude Include="Queue.h" />
     <ClInclude Include="Staff.h" />
     <ClInclude Include="Menu.h" />
+    <ClInclude Include="Stack.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="FieldPlayer.cpp" />

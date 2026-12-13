@@ -141,6 +141,64 @@ public:
         return true;
     }
 
+    item<T>* detach(item<T>* node)                                      // отсоединение узла без удаления
+    {
+        if (node == nullptr)
+            return nullptr;
+
+        if (node->prev != nullptr)
+            node->prev->next = node->next;
+        else
+            this->begin = node->next;
+
+        if (node->next != nullptr)
+            node->next->prev = node->prev;
+        else
+            this->end = node->prev;
+
+        node->prev = nullptr;
+        node->next = nullptr;
+        this->count--;
+        return node;
+    }
+
+    void attachAt(int index, item<T>* node)                             // возврат узла на заданную позицию
+    {
+        if (node == nullptr)
+            return;
+
+        if (index < 0)
+            index = 0;
+        if (index > this->count)
+            index = this->count;
+
+        if (this->begin == nullptr)
+        {
+            this->begin = this->end = node;
+        }
+        else if (index == 0)
+        {
+            node->next = this->begin;
+            this->begin->prev = node;
+            this->begin = node;
+        }
+        else
+        {
+            item<T>* cur = this->begin;
+            for (int i = 0; i < index - 1 && cur->next != nullptr; i++)
+                cur = cur->next;
+
+            node->next = cur->next;
+            node->prev = cur;
+            if (cur->next != nullptr)
+                cur->next->prev = node;
+            else
+                this->end = node;
+            cur->next = node;
+        }
+        this->count++;
+    }
+
     int getCount() const
     {
         return this->count;

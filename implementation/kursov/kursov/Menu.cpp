@@ -32,6 +32,20 @@ static bool isNumberUsedExcept(const Queue<Person*>& list, int number, const Per
     return false;
 }
 
+static int findNodeIndex(const Queue<Person*>& list, item<Person*>* node) // позиция узла в очереди
+{
+    int index = 0;
+    item<Person*>* cur = list.getBegin();
+    while (cur != nullptr)
+    {
+        if (cur == node)
+            return index;
+        cur = cur->next;
+        index++;
+    }
+    return -1;
+}
+
 void clearInputStream()                                                 // очистка потока ввода от некорректных символов
 {
     std::cin.clear();
@@ -461,7 +475,7 @@ void clearClubList(Queue<Person*>& list)                               // освобо
     }
 }
 
-void addRecord(Queue<Person*>& list, ClubInfo& club)                   // добавление новой записи в очередь
+void addRecord(Queue<Person*>& list, ClubInfo& club, Stack<UndoAction>& undoStack) // добавление новой записи в очередь
 {
     if (list.getCount() >= 100)
     {
@@ -552,12 +566,15 @@ void addRecord(Queue<Person*>& list, ClubInfo& club)                   // добавл
     else
         list.push_back(newPerson);
 
+    item<Person*>* addedNode = list.find(newPerson);                    // узел для возможной отмены
+    undoStack.push(UndoAction(UNDO_ADD, addedNode, nullptr, 0));
+
     club.staff_count = list.getCount();
     std::cout << "Запись успешно добавлена "
         << (insertMode == 2 ? "в начало" : "в конец") << " очереди!\n";
 }
 
-void editRecord(Queue<Person*>& list, const ClubInfo& club)            // редактирование записи по ID
+void editRecord(Queue<Person*>& list, const ClubInfo& club, Stack<UndoAction>& undoStack) // редактирование записи по ID
 {
     if (list.getCount() == 0)
     {
@@ -589,6 +606,9 @@ void editRecord(Queue<Person*>& list, const ClubInfo& club)            // редакт
     else if (gk != nullptr)
         maxChoice = 10;
 
+    Person* prevSnapshot = target->clone();                             // снимок состояния до правки
+    bool changed = false;                                               // признак фактических изменений
+
     int choice = -1;
     do
     {
@@ -619,6 +639,8 @@ void editRecord(Queue<Person*>& list, const ClubInfo& club)            // редакт
         std::cout << "0. Завершить редактирование\n";
 
         choice = readIntInRange("Выберите поле: ", 0, maxChoice);
+        if (choice != 0)
+            changed = true;
 
         if (choice == 1)
         {
@@ -738,10 +760,20 @@ void editRecord(Queue<Person*>& list, const ClubInfo& club)            // редакт
 
     } while (choice != 0);
 
+    if (changed)
+    {
+        item<Person*>* editedNode = list.find(target);                  // узел с изменённой записью
+        undoStack.push(UndoAction(UNDO_EDIT, editedNode, prevSnapshot, 0));
+    }
+    else
+    {
+        delete prevSnapshot;                                            // снимок не понадобился
+    }
+
     std::cout << "Редактирование записи завершено.\n";
 }
 
-void deleteRecord(Queue<Person*>& list, ClubInfo& club)                // удаление записи из очереди
+void deleteRecord(Queue<Person*>& list, ClubInfo& club, Stack<UndoAction>& undoStack) // удаление записи из очереди
 {
     if (list.getCount() == 0)
     {
@@ -789,14 +821,341 @@ void deleteRecord(Queue<Person*>& list, ClubInfo& club)                // удален
         return;
     }
 
-    if (mode == 2)
-        list.pop_front();
-    else if (mode == 3)
-        list.pop_back();
-    else
-        list.remove(target);
+    item<Person*>* deletedNode = list.find(target);                     // узел удаляемой записи
+    int position = findNodeIndex(list, deletedNode);                    // позиция для восстановления
+    list.detach(deletedNode);                                           // узел сохраняется для отмены
+    undoStack.push(UndoAction(UNDO_DELETE, deletedNode, nullptr, position));
 
-    delete target;
     club.staff_count = list.getCount();
     std::cout << "Запись успешно удалена из очереди!\n";
+}
+
+void undoLastOperation(Queue<Person*>& list, ClubInfo& club, Stack<UndoAction>& undoStack) // отмена последней операции
+{
+    if (undoStack.isEmpty())
+    {
+        std::cout << "Стек отмены пуст: нет операций для отмены!\n";
+        return;
+    }
+
+    UndoAction action = undoStack.top();
+    undoStack.pop();
+
+    if (action.type == UNDO_ADD)
+    {
+        item<Person*>* node = list.detach(action.queueNode);            // извлечение добавленного узла
+        if (node != nullptr)
+        {
+            delete node->data;
+            delete node;
+        }
+        club.staff_count = list.getCount();
+        std::cout << "Добавление записи отменено.\n";
+    }
+    else if (action.type == UNDO_DELETE)
+    {
+        list.attachAt(action.position, action.queueNode);               // возврат удалённой записи
+        club.staff_count = list.getCount();
+        std::cout << "Удаление записи отменено.\n";
+    }
+    else if (action.type == UNDO_EDIT)
+    {
+        if (action.queueNode != nullptr)
+        {
+            Person* edited = action.queueNode->data;
+            action.queueNode->data = action.prevSnapshot;               // восстановление снимка
+            delete edited;
+        }
+        std::cout << "Редактирование записи отменено.\n";
+    }
+}
+
+void clearUndoStack(Stack<UndoAction>& undoStack)                       // очистка стека отмены при выходе
+{
+    while (!undoStack.isEmpty())
+    {
+        UndoAction action = undoStack.top();
+        undoStack.pop();
+
+        if (action.type == UNDO_DELETE)
+        {
+            delete action.queueNode->data;                              // удалённые записи не вернулись в очередь
+            delete action.queueNode;
+        }
+        else if (action.type == UNDO_EDIT)
+        {
+            delete action.prevSnapshot;                                 // неиспользованный снимок
+        }
+    }
+}
+
+void searchRecords(const Queue<Person*>& list)                          // поиск записей по заданному параметру
+{
+    if (list.getCount() == 0)
+    {
+        std::cout << "Очередь персонала пуста!\n";
+        return;
+    }
+
+    std::cout << "\nПараметры поиска:\n";
+    std::cout << "1. По фамилии\n";
+    std::cout << "2. По категории сотрудника\n";
+    std::cout << "3. По амплуа полевого игрока\n";
+    std::cout << "4. Все вратари команды\n";
+    std::cout << "0. Отмена\n";
+    int mode = readIntInRange("Ваш выбор: ", 0, 4);                     // выбор режима поиска
+
+    if (mode == 0)
+    {
+        std::cout << "Поиск отменен.\n";
+        return;
+    }
+
+    int foundCount = 0;                                                 // количество найденных записей
+    item<Person*>* cur = list.getBegin();                               // текущий узел очереди
+
+    if (mode == 1)                                                      // поиск по подстроке фамилии
+    {
+        char query[STR_LEN] = {};
+        readNonEmptyString("Введите фамилию или её часть: ", query, STR_LEN);
+
+        while (cur != nullptr)
+        {
+            if (cur->data != nullptr && strstr(cur->data->getSurname(), query) != nullptr)
+            {
+                printRecord(cur->data);                                 // вывод найденной записи
+                foundCount++;
+            }
+            cur = cur->next;
+        }
+    }
+    else if (mode == 2)                                                 // поиск сотрудников по категории
+    {
+        int roleChoice = readIntInRange("Категория (1 - Руководство, 2 - Тренер): ", 1, 2);
+        const char* role = (roleChoice == 1) ? "Руководство" : "Тренер"; // текстовая метка категории
+
+        while (cur != nullptr)
+        {
+            Staff* st = dynamic_cast<Staff*>(cur->data);                // проверка на сотрудника
+            if (st != nullptr && strcmp(st->getRole(), role) == 0)
+            {
+                printRecord(cur->data);                                 // вывод найденной записи
+                foundCount++;
+            }
+            cur = cur->next;
+        }
+    }
+    else if (mode == 3)                                                 // поиск полевых игроков по амплуа
+    {
+        char query[STR_LEN] = {};
+        readNonEmptyString("Введите амплуа или его часть: ", query, STR_LEN);
+
+        while (cur != nullptr)
+        {
+            FieldPlayer* fp = dynamic_cast<FieldPlayer*>(cur->data);    // вратарей здесь не учитываем
+            if (fp != nullptr && strstr(fp->getPosition(), query) != nullptr)
+            {
+                printRecord(cur->data);                                 // вывод найденной записи
+                foundCount++;
+            }
+            cur = cur->next;
+        }
+    }
+    else                                                                // вывод всех вратарей команды
+    {
+        while (cur != nullptr)
+        {
+            Goalkeeper* gk = dynamic_cast<Goalkeeper*>(cur->data);      // проверка на вратаря
+            if (gk != nullptr)
+            {
+                printRecord(gk);                                        // вывод найденной записи
+                foundCount++;
+            }
+            cur = cur->next;
+        }
+    }
+
+    if (foundCount == 0)
+        std::cout << "Записи по заданному параметру не найдены!\n";
+    else
+        std::cout << "Найдено записей: " << foundCount << "\n";         // итог поиска
+}
+
+static bool isSwapNeeded(const Person* first, const Person* second, int criterion) // нужен ли обмен элементов
+{
+    if (criterion == 1)                                                 // возраст по возрастанию
+        return first->getAge() > second->getAge();
+
+    if (criterion == 2)                                                 // оклад по убыванию
+        return first->getSalary() < second->getSalary();
+
+    const Player* pl1 = dynamic_cast<const Player*>(first);             // рейтинг есть только у игроков
+    const Player* pl2 = dynamic_cast<const Player*>(second);
+    double rating1 = (pl1 != nullptr) ? pl1->calculateRating() : 0.0;   // у сотрудников рейтинг нулевой
+    double rating2 = (pl2 != nullptr) ? pl2->calculateRating() : 0.0;
+    return rating1 < rating2;                                           // рейтинг по убыванию
+}
+
+void sortRecords(Queue<Person*>& list)                                  // сортировка очереди по выбранному критерию
+{
+    if (list.getCount() < 2)
+    {
+        std::cout << "Недостаточно записей для сортировки!\n";
+        return;
+    }
+
+    std::cout << "\nКритерии сортировки:\n";
+    std::cout << "1. Возраст (по возрастанию)\n";
+    std::cout << "2. Заработная плата (по убыванию)\n";
+    std::cout << "3. Игровой рейтинг (по убыванию)\n";
+    std::cout << "0. Отмена\n";
+    int criterion = readIntInRange("Ваш выбор: ", 0, 3);                // выбор критерия
+
+    if (criterion == 0)
+    {
+        std::cout << "Сортировка отменена.\n";
+        return;
+    }
+
+    int count = list.getCount();                                        // количество записей
+    item<Person*>** nodes = new item<Person*>*[count];                  // массив узлов для перестановки
+
+    int index = 0;
+    while (list.getBegin() != nullptr)                                  // отсоединение всех узлов очереди
+    {
+        nodes[index] = list.detach(list.getBegin());                    // данные при этом не меняются
+        index++;
+    }
+
+    for (int i = 0; i < count - 1; i++)                                 // пузырьковая сортировка узлов
+    {
+        for (int j = 0; j < count - i - 1; j++)
+        {
+            if (isSwapNeeded(nodes[j]->data, nodes[j + 1]->data, criterion))
+            {
+                item<Person*>* temp = nodes[j];                         // временная переменная для обмена
+                nodes[j] = nodes[j + 1];
+                nodes[j + 1] = temp;
+            }
+        }
+    }
+
+    for (int i = 0; i < count; i++)                                     // возврат узлов в новом порядке
+        list.attachAt(list.getCount(), nodes[i]);
+
+    delete[] nodes;                                                     // освобождение вспомогательного массива
+    std::cout << "Сортировка выполнена успешно!\n";
+    showByCategory(list, 1);                                            // показ отсортированного состава
+}
+
+void showFinanceSummary(const Queue<Person*>& list, const ClubInfo& club) // консольная финансовая сводка
+{
+    double totalSalary = 0.0;                                           // общий фонд оплаты труда
+    int staffCount = 0;                                                 // количество сотрудников
+    int playersCount = 0;                                               // количество игроков
+    int contracts2026 = 0;                                              // контракты до 2026 года
+
+    item<Person*>* cur = list.getBegin();
+    while (cur != nullptr)                                              // сбор статистики по всем записям
+    {
+        totalSalary += cur->data->getSalary();
+
+        if (dynamic_cast<Staff*>(cur->data) != nullptr)
+            staffCount++;                                               // сотрудник клуба
+        else if (dynamic_cast<Player*>(cur->data) != nullptr)
+            playersCount++;                                             // игрок команды
+
+        if (strstr(cur->data->getContractEnd(), "2026") != nullptr)
+            contracts2026++;                                            // истекающий контракт
+
+        cur = cur->next;
+    }
+
+    std::cout << "\n========== ФИНАНСОВАЯ СВОДКА КЛУБА ==========\n";
+    std::cout << "Клуб              : " << club.club_name << "\n";
+    std::cout << "Годовой бюджет    : " << std::fixed << std::setprecision(2) << club.total_budget << " BYN\n";
+    std::cout << "Фонд оплаты труда : " << totalSalary << " BYN\n";
+
+    if (club.total_budget >= totalSalary)
+        std::cout << "Состояние бюджета : профицит +" << club.total_budget - totalSalary << " BYN\n";
+    else
+        std::cout << "Состояние бюджета : дефицит " << club.total_budget - totalSalary << " BYN\n";
+
+    std::cout << "Сотрудников       : " << staffCount << "\n";
+    std::cout << "Игроков           : " << playersCount << "\n";
+    std::cout << "Контракты до 2026 : " << contracts2026 << "\n";
+
+    cur = list.getBegin();                                              // список истекающих контрактов
+    while (cur != nullptr)
+    {
+        if (strstr(cur->data->getContractEnd(), "2026") != nullptr)
+        {
+            std::cout << "  - " << cur->data->getSurname() << " " << cur->data->getName()
+                << " (" << cur->data->getContractEnd() << ")\n";
+        }
+        cur = cur->next;
+    }
+    std::cout << "==============================================\n";
+}
+
+void showMatchSquad(const Queue<Person*>& list)                         // консольная заявка на матч
+{
+    int maxCount = list.getCount();                                     // верхняя граница заявки
+    Player** healthy = new Player*[maxCount];                           // массив здоровых игроков
+    int healthyCount = 0;                                               // количество здоровых игроков
+
+    item<Person*>* cur = list.getBegin();
+    while (cur != nullptr)                                              // отбор здоровых игроков
+    {
+        Player* pl = dynamic_cast<Player*>(cur->data);
+        if (pl != nullptr && !pl->getIsInjured())
+        {
+            healthy[healthyCount] = pl;
+            healthyCount++;
+        }
+        cur = cur->next;
+    }
+
+    if (healthyCount == 0)
+    {
+        std::cout << "В заявку не попал ни один здоровый игрок!\n";
+        delete[] healthy;                                               // освобождение массива
+        return;
+    }
+
+    for (int i = 0; i < healthyCount - 1; i++)                          // сортировка по рейтингу
+    {
+        for (int j = 0; j < healthyCount - i - 1; j++)
+        {
+            if (healthy[j]->calculateRating() < healthy[j + 1]->calculateRating())
+            {
+                Player* temp = healthy[j];                              // временная переменная для обмена
+                healthy[j] = healthy[j + 1];
+                healthy[j + 1] = temp;
+            }
+        }
+    }
+
+    int limit = (healthyCount < 18) ? healthyCount : 18;                // не более 18 игроков в заявке
+    std::cout << "\n========== ЗАЯВКА НА МАТЧ ==========\n";
+    std::cout << std::left
+        << std::setw(10) << "Статус"
+        << std::setw(22) << "Фамилия"
+        << std::setw(16) << "Имя"
+        << std::setw(8) << "Номер"
+        << "Рейтинг\n";
+    printSeparator(63);
+
+    for (int i = 0; i < limit; i++)
+    {
+        const char* status = (i < 11) ? "Основа" : "Запас";             // первые 11 игроков - основа
+        std::cout << std::setw(10) << status
+            << std::setw(22) << healthy[i]->getSurname()
+            << std::setw(16) << healthy[i]->getName()
+            << std::setw(8) << healthy[i]->getNumber()
+            << std::fixed << std::setprecision(2) << healthy[i]->calculateRating() << "\n";
+    }
+    std::cout << "Всего в заявке: " << limit << " игроков.\n";
+
+    delete[] healthy;                                                   // освобождение вспомогательного массива
 }
