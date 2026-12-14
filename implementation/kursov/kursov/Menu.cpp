@@ -1,4 +1,5 @@
 #include "Menu.h"
+#include "Input.h"
 #include "Staff.h"
 #include "FieldPlayer.h"
 #include "GoalKeeper.h"
@@ -43,99 +44,17 @@ static int findNodeIndex(const Queue<Person*>& list, item<Person*>* node) // поз
     return -1;
 }
 
-void clearInputStream()                                                 // очистка потока ввода от некорректных символов
+static Person* copyPerson(const Person* target)                         // копия записи через конструкторы копирования
 {
-    std::cin.clear();
-    std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
-}
-
-int readIntInRange(const char* prompt, int minVal, int maxVal)         // надежное считывание целого числа в заданном диапазоне
-{
-    int val = 0;
-    while (true)
-    {
-        std::cout << prompt;
-        if (std::cin >> val)
-        {
-            if (val >= minVal && val <= maxVal)
-            {
-                clearInputStream();
-                return val;
-            }
-            std::cout << "Ошибка: значение должно быть в диапазоне от "
-                << minVal << " до " << maxVal << "!\n";
-        }
-        else
-        {
-            if (std::cin.eof())
-                return minVal;
-            std::cout << "Ошибка: некорректный ввод, требуется целое число!\n";
-        }
-        clearInputStream();
-    }
-}
-
-static int readIntWithBounds(const char* label, int minVal, int maxVal) // prompt с автоматическими границами
-{
-    char prompt[160] = {};
-    sprintf_s(prompt, "%s (%d - %d): ", label, minVal, maxVal);
-    return readIntInRange(prompt, minVal, maxVal);
-}
-
-double readPositiveDouble(const char* prompt)                          // считывание строго положительного дробного числа
-{
-    double val = 0.0;
-    while (true)
-    {
-        std::cout << prompt;
-        if (std::cin >> val)
-        {
-            if (val > 0.0)
-            {
-                clearInputStream();
-                return val;
-            }
-            std::cout << "Ошибка: число должно быть строго больше нуля!\n";
-        }
-        else
-        {
-            if (std::cin.eof())
-                return 0.0;
-            std::cout << "Ошибка: некорректный ввод, требуется число!\n";
-        }
-        clearInputStream();
-    }
-}
-
-void readNonEmptyString(const char* prompt, char* buffer, int maxLen)  // считывание непустой строки заданной длины
-{
-    while (true)
-    {
-        std::cout << prompt;
-        if (std::cin.getline(buffer, maxLen))
-        {
-            size_t len = strlen(buffer);
-            bool hasNonSpace = false;
-            for (size_t i = 0; i < len; i++)
-            {
-                if (buffer[i] != ' ' && buffer[i] != '\t')
-                {
-                    hasNonSpace = true;
-                    break;
-                }
-            }
-            if (hasNonSpace)
-                return;
-            std::cout << "Ошибка: строка не может быть пустой!\n";
-        }
-        else
-        {
-            if (std::cin.eof())
-                return;
-            clearInputStream();
-            std::cout << "Ошибка: превышена максимальная длина строки!\n";
-        }
-    }
+    if (target == nullptr)
+        return nullptr;
+    if (const Staff* staff = dynamic_cast<const Staff*>(target))
+        return new Staff(*staff);
+    if (const FieldPlayer* fieldPlayer = dynamic_cast<const FieldPlayer*>(target))
+        return new FieldPlayer(*fieldPlayer);
+    if (const Goalkeeper* goalkeeper = dynamic_cast<const Goalkeeper*>(target))
+        return new Goalkeeper(*goalkeeper);
+    return new Person(*target);
 }
 
 void initDefaultClub(ClubInfo& club)                                   // базовая инициализация параметров футбольного клуба
@@ -192,49 +111,11 @@ double calculateTotalPayroll(const Queue<Person*>& list)               // подсче
     return sum;
 }
 
-static const int STAFF_ROW_WIDTH = 99;                                  // ширина строки таблицы сотрудников
-static const int PLAYER_ROW_WIDTH = 126;                                // ширина строки таблицы игроков
-
 static void printSeparator(int length)                                  // печать разделительной линии таблицы
 {
     for (int i = 0; i < length; i++)
         std::cout << '-';
     std::cout << "\n";
-}
-
-static void printStaffHeader()                                          // заголовок таблицы персонала клуба
-{
-    std::cout << std::left
-        << std::setw(5) << "ID"
-        << std::setw(14) << "Фамилия"
-        << std::setw(12) << "Имя"
-        << std::setw(8) << "Возраст"
-        << std::setw(12) << "Оклад (BYN)"
-        << std::setw(12) << "Контракт до"
-        << std::setw(12) << "Категория"
-        << "Должность / Лицензия"
-        << "\n";
-    printSeparator(STAFF_ROW_WIDTH);
-}
-
-static void printPlayerHeader(bool isGoalkeeper)                        // заголовок таблицы игроков клуба
-{
-    std::cout << std::left
-        << std::setw(5) << "ID"
-        << std::setw(14) << "Фамилия"
-        << std::setw(12) << "Имя"
-        << std::setw(8) << "Возраст"
-        << std::setw(12) << "Оклад (BYN)"
-        << std::setw(12) << "Контракт до"
-        << std::setw(6) << "Номер"
-        << std::setw(6) << "Матчи"
-        << std::setw(12) << "Статус"
-        << std::setw(13) << "Амплуа"
-        << std::setw(10) << (isGoalkeeper ? "Пропущено" : "Голы")
-        << std::setw(7) << (isGoalkeeper ? "Сейвы" : "Пасы")
-        << "Рейтинг"
-        << "\n";
-    printSeparator(PLAYER_ROW_WIDTH);
 }
 
 static void printRecord(const Person* target)                           // печать одной записи с подходящей шапкой
@@ -245,17 +126,17 @@ static void printRecord(const Person* target)                           // печат
 
     if (st != nullptr)
     {
-        printStaffHeader();
+        Staff::printHeader();
         st->printInfo();
     }
     else if (gk != nullptr)
     {
-        printPlayerHeader(true);
+        Player::printHeader(true);
         gk->printInfo();
     }
     else if (fp != nullptr)
     {
-        printPlayerHeader(false);
+        Player::printHeader(false);
         fp->printInfo();
     }
 }
@@ -280,7 +161,7 @@ void showByCategory(const Queue<Person*>& list, int category)          // печать
                 if (!headerPrinted)
                 {
                     std::cout << "\n[РУКОВОДСТВО КЛУБА]\n";
-                    printStaffHeader();
+                    Staff::printHeader();
                     headerPrinted = true;
                 }
                 st->printInfo();
@@ -299,7 +180,7 @@ void showByCategory(const Queue<Person*>& list, int category)          // печать
                 if (!headerPrinted)
                 {
                     std::cout << "\n[ТРЕНЕРСКИЙ ШТАБ]\n";
-                    printStaffHeader();
+                    Staff::printHeader();
                     headerPrinted = true;
                 }
                 st->printInfo();
@@ -318,7 +199,7 @@ void showByCategory(const Queue<Person*>& list, int category)          // печать
                 if (!headerPrinted)
                 {
                     std::cout << "\n[ПОЛЕВЫЕ ИГРОКИ]\n";
-                    printPlayerHeader(false);
+                    Player::printHeader(false);
                     headerPrinted = true;
                 }
                 fp->printInfo();
@@ -337,7 +218,7 @@ void showByCategory(const Queue<Person*>& list, int category)          // печать
                 if (!headerPrinted)
                 {
                     std::cout << "\n[ВРАТАРИ КОМАНДЫ]\n";
-                    printPlayerHeader(true);
+                    Player::printHeader(true);
                     headerPrinted = true;
                 }
                 gk->printInfo();
@@ -522,7 +403,7 @@ void editRecord(Queue<Person*>& list, const ClubInfo& club, std::stack<UndoActio
     else if (gk != nullptr)
         maxChoice = 10;
 
-    Person* prevSnapshot = target->clone();                             // снимок состояния до правки
+    Person* prevSnapshot = copyPerson(target);                          // снимок состояния до правки
     bool changed = false;                                               // признак фактических изменений
 
     int choice = -1;
@@ -809,6 +690,57 @@ void clearUndoStack(std::stack<UndoAction>& undoStack)                 // очистк
     }
 }
 
+struct SurnameQuery                                                     // предикат поиска по фамилии
+{
+    const char* text;
+    bool operator()(const Person* person) const
+    {
+        return person != nullptr && strstr(person->getSurname(), text) != nullptr;
+    }
+};
+
+struct RoleQuery                                                        // предикат поиска сотрудника по категории
+{
+    const char* role;
+    bool operator()(const Staff* staff) const
+    {
+        return staff != nullptr && strcmp(staff->getRole(), role) == 0;
+    }
+};
+
+struct PositionQuery                                                    // предикат поиска полевого игрока по амплуа
+{
+    const char* text;
+    bool operator()(const FieldPlayer* player) const
+    {
+        return player != nullptr && strstr(player->getPosition(), text) != nullptr;
+    }
+};
+
+struct GoalkeeperQuery                                                  // предикат отбора всех вратарей
+{
+    bool operator()(const Goalkeeper* player) const
+    {
+        return player != nullptr;
+    }
+};
+
+template <class T, class Predicate>
+static int searchAndPrint(const Queue<Person*>& list, const Predicate& predicate) // шаблонный поиск и вывод совпадений
+{
+    int foundCount = 0;
+    for (Person* person : list)
+    {
+        T* item = dynamic_cast<T*>(person);
+        if (item != nullptr && predicate(item))
+        {
+            printRecord(person);                                        // вывод найденной записи
+            foundCount++;
+        }
+    }
+    return foundCount;
+}
+
 void searchRecords(const Queue<Person*>& list)                          // поиск записей по заданному параметру
 {
     if (list.getCount() == 0)
@@ -837,57 +769,27 @@ void searchRecords(const Queue<Person*>& list)                          // поиск
     {
         char query[STR_LEN] = {};
         readNonEmptyString("Введите фамилию или её часть: ", query, STR_LEN);
-
-        for (Person* person : list)
-        {
-            if (person != nullptr && strstr(person->getSurname(), query) != nullptr)
-            {
-                printRecord(person);                                    // вывод найденной записи
-                foundCount++;
-            }
-        }
+        SurnameQuery surnameQuery = { query };
+        foundCount = searchAndPrint<Person>(list, surnameQuery);        // шаблонный поиск по фамилии
     }
     else if (mode == 2)                                                 // поиск сотрудников по категории
     {
         int roleChoice = readIntInRange("Категория (1 - Руководство, 2 - Тренер): ", 1, 2);
         const char* role = (roleChoice == 1) ? ROLE_MANAGEMENT_TEXT : ROLE_COACH_TEXT; // текстовая метка категории
-
-        for (Person* person : list)
-        {
-            Staff* st = dynamic_cast<Staff*>(person);                   // проверка на сотрудника
-            if (st != nullptr && strcmp(st->getRole(), role) == 0)
-            {
-                printRecord(person);                                    // вывод найденной записи
-                foundCount++;
-            }
-        }
+        RoleQuery roleQuery = { role };
+        foundCount = searchAndPrint<Staff>(list, roleQuery);            // шаблонный поиск по категории
     }
     else if (mode == 3)                                                 // поиск полевых игроков по амплуа
     {
         char query[STR_LEN] = {};
         readNonEmptyString("Введите амплуа или его часть: ", query, STR_LEN);
-
-        for (Person* person : list)
-        {
-            FieldPlayer* fp = dynamic_cast<FieldPlayer*>(person);       // вратарей здесь не учитываем
-            if (fp != nullptr && strstr(fp->getPosition(), query) != nullptr)
-            {
-                printRecord(person);                                    // вывод найденной записи
-                foundCount++;
-            }
-        }
+        PositionQuery positionQuery = { query };
+        foundCount = searchAndPrint<FieldPlayer>(list, positionQuery);  // шаблонный поиск по амплуа
     }
     else                                                                // вывод всех вратарей команды
     {
-        for (Person* person : list)
-        {
-            Goalkeeper* gk = dynamic_cast<Goalkeeper*>(person);         // проверка на вратаря
-            if (gk != nullptr)
-            {
-                printRecord(gk);                                        // вывод найденной записи
-                foundCount++;
-            }
-        }
+        GoalkeeperQuery goalkeeperQuery;
+        foundCount = searchAndPrint<Goalkeeper>(list, goalkeeperQuery); // шаблонный отбор вратарей
     }
 
     if (foundCount == 0)

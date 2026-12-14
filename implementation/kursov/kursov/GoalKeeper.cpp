@@ -16,6 +16,13 @@ Goalkeeper::Goalkeeper(int id, const char* surname, const char* name, int age, d
     this->saves = saves;                                                // сохранение отраженных ударов
 }
 
+Goalkeeper::Goalkeeper(const Goalkeeper& other)                        // конструктор копирования
+    : Player(other)                                                     // копирование общих полей игрока
+{
+    this->concededGoals = other.concededGoals;                          // пропущенные мячи
+    this->saves = other.saves;                                          // отраженные удары
+}
+
 Goalkeeper::~Goalkeeper() {}                                            // деструктор вратаря
 
 int Goalkeeper::getConcededGoals() const                                // получение пропущенных мячей
@@ -38,11 +45,21 @@ void Goalkeeper::setSaves(int saves)                                    // устан
     this->saves = saves;                                                // сохранение нового значения
 }
 
-Person* Goalkeeper::clone() const                                       // клонирование вратаря
+std::ostream& operator<<(std::ostream& os, const Goalkeeper& player)    // вывод вратаря в поток
 {
-    return new Goalkeeper(this->id, this->surname, this->name, this->age, this->salary,
-        this->contractEnd, this->number, this->matches, this->isInjured,
-        this->concededGoals, this->saves);                              // создание полной копии
+    os << static_cast<const Player&>(player)
+        << std::setw(13) << ROLE_GOALKEEPER_TEXT
+        << std::setw(10) << player.concededGoals
+        << std::setw(7) << player.saves
+        << std::fixed << std::setprecision(2) << player.calculateRating() << "\n";
+    return os;
+}
+
+std::istream& operator>>(std::istream& is, Goalkeeper& player)          // ввод вратаря из потока
+{
+    is >> static_cast<Player&>(player);
+    is >> player.concededGoals >> player.saves;
+    return is;
 }
 
 double Goalkeeper::calculateRating() const                              // формула расчета надежности вратаря

@@ -3,7 +3,7 @@
 #include "Exceptions.h"
 
 template <class T>
-item<T>::item(T val)                                                    // РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СѓР·Р»Р°
+item<T>::item(T val)                                                    // Конструктор узла
 {
     this->data = val;
     this->prev = nullptr;
@@ -11,19 +11,19 @@ item<T>::item(T val)                                                    // РљРѕР
 }
 
 template <class T>
-QueueIterator<T>::QueueIterator(item<T>* node)                          // РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РёС‚РµСЂР°С‚РѕСЂР°
+QueueIterator<T>::QueueIterator(item<T>* node)                          // Конструктор итератора
 {
     this->current = node;
 }
 
 template <class T>
-T& QueueIterator<T>::operator*() const                                  // Р”РѕСЃС‚СѓРї Рє РґР°РЅРЅС‹Рј С‚РµРєСѓС‰РµРіРѕ СѓР·Р»Р°
+T& QueueIterator<T>::operator*() const                                  // Доступ к данным текущего узла
 {
     return this->current->data;
 }
 
 template <class T>
-QueueIterator<T>& QueueIterator<T>::operator++()                        // РџСЂРµС„РёРєСЃРЅС‹Р№ РёРЅРєСЂРµРјРµРЅС‚
+QueueIterator<T>& QueueIterator<T>::operator++()                        // Префиксный инкремент
 {
     if (this->current != nullptr)
         this->current = this->current->next;
@@ -31,7 +31,7 @@ QueueIterator<T>& QueueIterator<T>::operator++()                        // РџСЂР
 }
 
 template <class T>
-QueueIterator<T> QueueIterator<T>::operator++(int)                      // РџРѕСЃС‚С„РёРєСЃРЅС‹Р№ РёРЅРєСЂРµРјРµРЅС‚
+QueueIterator<T> QueueIterator<T>::operator++(int)                      // Постфиксный инкремент
 {
     QueueIterator<T> temp = *this;
     ++(*this);
@@ -39,32 +39,32 @@ QueueIterator<T> QueueIterator<T>::operator++(int)                      // РџРѕС
 }
 
 template <class T>
-bool QueueIterator<T>::operator==(const QueueIterator& other) const     // РЎСЂР°РІРЅРµРЅРёРµ РЅР° СЂР°РІРµРЅСЃС‚РІРѕ
+bool QueueIterator<T>::operator==(const QueueIterator& other) const     // Сравнение на равенство
 {
     return this->current == other.current;
 }
 
 template <class T>
-bool QueueIterator<T>::operator!=(const QueueIterator& other) const     // РЎСЂР°РІРЅРµРЅРёРµ РЅР° РЅРµСЂР°РІРµРЅСЃС‚РІРѕ
+bool QueueIterator<T>::operator!=(const QueueIterator& other) const     // Сравнение на неравенство
 {
     return this->current != other.current;
 }
 
 template <class T>
-item<T>* QueueIterator<T>::getNode() const                              // РџРѕР»СѓС‡РµРЅРёРµ СѓРєР°Р·Р°С‚РµР»СЏ РЅР° СѓР·РµР»
+item<T>* QueueIterator<T>::getNode() const                              // Получение указателя на узел
 {
     return this->current;
 }
 
 template <class T>
-Queue<T>::Queue()                                                       // РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
+Queue<T>::Queue()                                                       // Конструктор по умолчанию
 {
     this->head = this->tail = nullptr;
     this->count = 0;
 }
 
 template <class T>
-Queue<T>::~Queue()                                                      // Р”РµСЃС‚СЂСѓРєС‚РѕСЂ
+Queue<T>::~Queue()                                                      // Деструктор
 {
     while (this->head != nullptr)
     {
@@ -73,7 +73,7 @@ Queue<T>::~Queue()                                                      // Р”РµС
 }
 
 template <class T>
-void Queue<T>::push_back(T node)                                        // Р”РѕР±Р°РІР»РµРЅРёРµ СЌР»РµРјРµРЅС‚Р° РІ РєРѕРЅРµС† РѕС‡РµСЂРµРґРё
+void Queue<T>::push_back(T node)                                        // Добавление элемента в конец очереди
 {
     item<T>* newNode = new item<T>(node);
 
@@ -89,7 +89,7 @@ void Queue<T>::push_back(T node)                                        // Р”РѕР
 }
 
 template <class T>
-void Queue<T>::push_front(T node)                                       // Р”РѕР±Р°РІР»РµРЅРёРµ СЌР»РµРјРµРЅС‚Р° РІ РЅР°С‡Р°Р»Рѕ РѕС‡РµСЂРµРґРё
+void Queue<T>::push_front(T node)                                       // Добавление элемента в начало очереди
 {
     item<T>* newNode = new item<T>(node);
 
@@ -105,10 +105,10 @@ void Queue<T>::push_front(T node)                                       // Р”РѕР
 }
 
 template <class T>
-void Queue<T>::pop_front()                                              // РЈРґР°Р»РµРЅРёРµ СЌР»РµРјРµРЅС‚Р° РёР· РЅР°С‡Р°Р»Р° РѕС‡РµСЂРµРґРё
+void Queue<T>::pop_front()                                              // Удаление элемента из начала очереди
 {
     if (this->head == nullptr)
-        throw ContainerException(201, "РџРѕРїС‹С‚РєР° РёР·РІР»РµС‡РµРЅРёСЏ РёР· РїСѓСЃС‚РѕР№ РѕС‡РµСЂРµРґРё");
+        throw ContainerException(201, "Попытка извлечения из пустой очереди");
 
     item<T>* temp = this->head->next;
     delete this->head;
@@ -123,25 +123,24 @@ void Queue<T>::pop_front()                                              // РЈРґР
 }
 
 template <class T>
-void Queue<T>::pop_back()                                               // РЈРґР°Р»РµРЅРёРµ СЌР»РµРјРµРЅС‚Р° РёР· РєРѕРЅС†Р° РѕС‡РµСЂРµРґРё
+void Queue<T>::pop_back()                                               // Удаление элемента из конца очереди
 {
     if (this->tail == nullptr)
-        throw ContainerException(202, "РџРѕРїС‹С‚РєР° РёР·РІР»РµС‡РµРЅРёСЏ РёР· РїСѓСЃС‚РѕР№ РѕС‡РµСЂРµРґРё СЃ РєРѕРЅС†Р°");
+        throw ContainerException(202, "Попытка извлечения из пустой очереди с конца");
 
     item<T>* temp = this->tail->prev;
     delete this->tail;
     this->tail = temp;
 
     if (this->tail != nullptr)
-        this->tail->next = nullptr;
-    else
+        this->tail->next = nullptr;    else
         this->head = nullptr;
 
     this->count--;
 }
 
 template <class T>
-item<T>* Queue<T>::find(T node) const                                   // РџРѕРёСЃРє СѓР·Р»Р°
+item<T>* Queue<T>::find(T node) const                                   // Поиск узла
 {
     item<T>* cur = this->head;
     while (cur != nullptr && cur->data != node)
@@ -151,7 +150,7 @@ item<T>* Queue<T>::find(T node) const                                   // РџРѕР
 }
 
 template <class T>
-bool Queue<T>::remove(T node)                                           // РЈРґР°Р»РµРЅРёРµ РєРѕРЅРєСЂРµС‚РЅРѕРіРѕ СѓР·Р»Р°
+bool Queue<T>::remove(T node)                                           // Удаление конкретного узла
 {
     item<T>* cur = this->find(node);
     if (cur == nullptr)
@@ -175,7 +174,7 @@ bool Queue<T>::remove(T node)                                           // РЈРґР
 }
 
 template <class T>
-item<T>* Queue<T>::detach(item<T>* node)                                // РћС‚СЃРѕРµРґРёРЅРµРЅРёРµ СѓР·Р»Р°
+item<T>* Queue<T>::detach(item<T>* node)                                // Отсоединение узла
 {
     if (node == nullptr)
         return nullptr;
@@ -197,7 +196,7 @@ item<T>* Queue<T>::detach(item<T>* node)                                // РћС‚С
 }
 
 template <class T>
-void Queue<T>::attachAt(int index, item<T>* node)                       // Р’СЃС‚Р°РІРєР° СѓР·Р»Р° РЅР° РїРѕР·РёС†РёСЋ
+void Queue<T>::attachAt(int index, item<T>* node)                       // Вставка узла на позицию
 {
     if (node == nullptr)
         return;
@@ -235,7 +234,7 @@ void Queue<T>::attachAt(int index, item<T>* node)                       // Р’СЃС
 }
 
 template <class T>
-void Queue<T>::show() const                                             // Р’С‹РІРѕРґ РѕС‡РµСЂРµРґРё
+void Queue<T>::show() const                                             // Вывод очереди
 {
     item<T>* cur = this->head;
     while (cur != nullptr)

@@ -13,6 +13,7 @@ public:
     FieldPlayer(int id, const char* surname, const char* name, int age, double salary,
         const char* contractEnd, int number, int matches, bool isInjured,
         const char* position, int goals, int assists);
+    FieldPlayer(const FieldPlayer& other);                              // конструктор копирования
     ~FieldPlayer() override;
 
     int getGoals() const;
@@ -23,7 +24,8 @@ public:
     void setGoals(int goals);
     void setAssists(int assists);
 
-    Person* clone() const override;                                     // создание копии полевого игрока
     double calculateRating() const override;                            // расчет полезности
     void printInfo() const override;
+    friend std::ostream& operator<<(std::ostream& os, const FieldPlayer& player); // вывод полевого игрока в поток
+    friend std::istream& operator>>(std::istream& is, FieldPlayer& player); // ввод полевого игрока из потока
 };

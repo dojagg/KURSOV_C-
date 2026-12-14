@@ -2,6 +2,7 @@
 #include <clocale>
 #include "Menu.h"
 #include "ClubService.h"
+#include "File.h"
 #include <windows.h>
 
 int main()
@@ -32,27 +33,20 @@ int main()
                 << infoError.what() << ").\n";
         }
 
-        bool isLoaded = false;
-        try
-        {
-            loadFromBinary(clubList);                                   // загрузка сохранённой базы
-            isLoaded = true;
-            std::cout << "Состав клуба загружен из бинарных файлов.\n";
-            logAction("Загрузка состава из бинарных файлов");           // запись события в журнал
-        }
-        catch (const std::exception& binaryError)
-        {
-            clearClubList(clubList);                                    // очистка частичных данных
-            while (clubList.getBegin() != nullptr)
-                clubList.pop_front();
-            std::cout << "Бинарная база недоступна (" << binaryError.what() << ").\n";
-        }
+        FileTxt<Person*> textFile;                                      // хранилище текстовых файлов
+        FileBin<Person*> binaryFile;                                    // хранилище бинарных файлов
+        std::cout << "\nВыберите источник начальных данных:\n";
+        std::cout << "1. Ввести с клавиатуры\n";
+        std::cout << "2. Загрузить из текстового файла\n";
+        std::cout << "3. Загрузить из бинарного файла\n";
+        int sourceChoice = readIntInRange("Ваш выбор: ", 1, 3);         // источник начальных данных
 
-        if (!isLoaded)
+        bool isLoaded = false;
+        if (sourceChoice == 2)
         {
             try
             {
-                loadFromInitText(clubList);                             // загрузка из *_init.txt
+                textFile.load(clubList);                                // загрузка из *_init.txt
                 isLoaded = true;
                 std::cout << "Состав клуба загружен из стартовых текстовых файлов.\n";
                 logAction("Загрузка состава из стартовых текстовых файлов"); // запись в журнал
@@ -62,13 +56,31 @@ int main()
                 clearClubList(clubList);                                // очистка частичных данных
                 while (clubList.getBegin() != nullptr)
                     clubList.pop_front();
-                std::cout << "Стартовые файлы недоступны (" << textError.what() << ").\n";
+                std::cout << "Текстовые файлы недоступны (" << textError.what() << ").\n";
+            }
+        }
+        else if (sourceChoice == 3)
+        {
+            try
+            {
+                binaryFile.load(clubList);                              // загрузка из бинарных файлов
+                isLoaded = true;
+                std::cout << "Состав клуба загружен из бинарных файлов.\n";
+                logAction("Загрузка состава из бинарных файлов");       // запись события в журнал
+            }
+            catch (const std::exception& binaryError)
+            {
+                clearClubList(clubList);                                // очистка частичных данных
+                while (clubList.getBegin() != nullptr)
+                    clubList.pop_front();
+                std::cout << "Бинарные файлы недоступны (" << binaryError.what() << ").\n";
             }
         }
 
-        if (!isLoaded)                                                  // резервный ручной ввод
+        if (!isLoaded)                                                  // ручной ввод при отсутствии данных
         {
-            std::cout << "Требуется ручное заполнение начального состава.\n";
+            if (sourceChoice != 1)
+                std::cout << "Требуется ручное заполнение начального состава.\n";
             fillClubList(clubList, club);
             logAction("Ручное заполнение состава");                     // запись события в журнал
         }
@@ -166,12 +178,32 @@ int main()
 
         } while (menuChoice != 0);
 
+        std::cout << "\nСохранить данные перед выходом?\n";
+        std::cout << "1. В текстовый файл\n";
+        std::cout << "2. В бинарный файл\n";
+        std::cout << "3. В оба формата\n";
+        std::cout << "0. Не сохранять\n";
+        int saveChoice = readIntInRange("Ваш выбор: ", 0, 3);           // формат сохранения данных
+
         try
         {
-            saveToBinary(clubList);                                     // сохранение базы клуба
-            saveClubInfo(club);                                         // сохранение реквизитов
-            std::cout << "Данные клуба сохранены в файлы.\n";
-            logAction("Сохранение базы клуба");                         // запись события в журнал
+            if (saveChoice == 1 || saveChoice == 3)
+            {
+                textFile.save(clubList);                                // сохранение в стартовые текстовые файлы
+                std::cout << "Данные сохранены в текстовые файлы.\n";
+                logAction("Сохранение базы клуба в текстовые файлы");
+            }
+            if (saveChoice == 2 || saveChoice == 3)
+            {
+                binaryFile.save(clubList);                              // сохранение в бинарные файлы
+                std::cout << "Данные сохранены в бинарные файлы.\n";
+                logAction("Сохранение базы клуба в бинарные файлы");
+            }
+            if (saveChoice != 0)
+            {
+                saveClubInfo(club);                                     // сохранение реквизитов
+                logAction("Сохранение реквизитов клуба");               // запись события в журнал
+            }
         }
         catch (const std::exception& saveError)
         {

@@ -19,6 +19,14 @@ FieldPlayer::FieldPlayer(int id, const char* surname, const char* name, int age,
     this->assists = assists;                                            // сохранение голевых передач
 }
 
+FieldPlayer::FieldPlayer(const FieldPlayer& other)                     // конструктор копирования
+    : Player(other)                                                     // копирование общих полей игрока
+{
+    this->setPosition(other.position);                                  // амплуа
+    this->goals = other.goals;                                          // забитые мячи
+    this->assists = other.assists;                                      // голевые передачи
+}
+
 FieldPlayer::~FieldPlayer() {}                                          // деструктор полевого игрока
 
 int FieldPlayer::getGoals() const                                       // получение забитых мячей
@@ -54,11 +62,23 @@ void FieldPlayer::setAssists(int assists)                               // устан
     this->assists = assists;                                            // сохранение нового значения
 }
 
-Person* FieldPlayer::clone() const                                      // клонирование полевого игрока
+std::ostream& operator<<(std::ostream& os, const FieldPlayer& player)   // вывод полевого игрока в поток
 {
-    return new FieldPlayer(this->id, this->surname, this->name, this->age, this->salary,
-        this->contractEnd, this->number, this->matches, this->isInjured,
-        this->position, this->goals, this->assists);                    // создание полной копии
+    os << static_cast<const Player&>(player)
+        << std::setw(13) << player.position
+        << std::setw(10) << player.goals
+        << std::setw(7) << player.assists
+        << std::fixed << std::setprecision(2) << player.calculateRating() << "\n";
+    return os;
+}
+
+std::istream& operator>>(std::istream& is, FieldPlayer& player)         // ввод полевого игрока из потока
+{
+    is >> static_cast<Player&>(player);
+    is >> std::ws;
+    is.getline(player.position, STR_LEN);
+    is >> player.goals >> player.assists;
+    return is;
 }
 
 double FieldPlayer::calculateRating() const                             // формула расчета полезности полевого игрока

@@ -15,6 +15,7 @@ protected:
 public:
     Person();
     Person(int id, const char* surname, const char* name, int age, double salary, const char* contractEnd);
+    Person(const Person& other);                                        // конструктор копирования
     virtual ~Person();                                                  // виртуальный деструктор для безопасного удаления
 
     int getId() const;
@@ -30,6 +31,7 @@ public:
     void setSalary(double salary);
     void setContractEnd(const char* contractEnd);
 
-    virtual Person* clone() const;                                      // создание копии объекта
     virtual void printInfo() const;                                     // вывод на экран
+    friend std::ostream& operator<<(std::ostream& os, const Person& person); // вывод объекта в поток
+    friend std::istream& operator>>(std::istream& is, Person& person);  // ввод объекта из потока
 };

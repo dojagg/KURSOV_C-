@@ -17,6 +17,14 @@ Player::Player(int id, const char* surname, const char* name, int age, double sa
     this->isInjured = isInjured;                                        // сохранение статуса здоровья
 }
 
+Player::Player(const Player& other)                                    // конструктор копирования
+    : Person(other)                                                     // копирование базовых полей
+{
+    this->number = other.number;                                        // игровой номер
+    this->matches = other.matches;                                      // количество матчей
+    this->isInjured = other.isInjured;                                  // статус здоровья
+}
+
 Player::~Player() {}                                                    // деструктор игрока
 
 int Player::getNumber() const                                           // получение игрового номера
@@ -55,4 +63,42 @@ void Player::printInfo() const                                          // вывод
     std::cout << std::setw(6) << this->number                           // игровой номер
         << std::setw(6) << this->matches                                // количество матчей
         << std::setw(12) << (this->isInjured ? "Травмирован" : "Здоров"); // статус здоровья
+}
+
+void Player::printHeader(bool isGoalkeeper)                             // заголовок таблицы игроков
+{
+    std::cout << std::left
+        << std::setw(5) << "ID"
+        << std::setw(14) << "Фамилия"
+        << std::setw(12) << "Имя"
+        << std::setw(8) << "Возраст"
+        << std::setw(12) << "Оклад (BYN)"
+        << std::setw(12) << "Контракт до"
+        << std::setw(6) << "Номер"
+        << std::setw(6) << "Матчи"
+        << std::setw(12) << "Статус"
+        << std::setw(13) << "Амплуа"
+        << std::setw(10) << (isGoalkeeper ? "Пропущено" : "Голы")
+        << std::setw(7) << (isGoalkeeper ? "Сейвы" : "Пасы")
+        << "Рейтинг"
+        << "\n";
+    for (int i = 0; i < 126; i++)
+        std::cout << '-';
+    std::cout << "\n";
+}
+
+std::ostream& operator<<(std::ostream& os, const Player& player)        // вывод игрока в поток
+{
+    os << static_cast<const Person&>(player)
+        << std::setw(6) << player.number
+        << std::setw(6) << player.matches
+        << std::setw(12) << (player.isInjured ? "Травмирован" : "Здоров");
+    return os;
+}
+
+std::istream& operator>>(std::istream& is, Player& player)              // ввод игрока из потока
+{
+    is >> static_cast<Person&>(player);
+    is >> player.number >> player.matches >> player.isInjured;
+    return is;
 }

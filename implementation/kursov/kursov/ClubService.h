@@ -6,7 +6,8 @@
 
 class Player;
 
-struct FinanceStats                                                    // СЃРІРѕРґРЅР°СЏ С„РёРЅР°РЅСЃРѕРІР°СЏ СЃС‚Р°С‚РёСЃС‚РёРєР° РєР»СѓР±Р°
+// POD-результат расчёта: только промежуточные показатели без инвариантов и методов
+struct FinanceStats                                                    // сводная финансовая статистика клуба
 {
     double total_salary;
     int staff_count;
@@ -14,16 +15,17 @@ struct FinanceStats                                                    // СЃРІРѕ
     std::vector<Person*> expiring_contracts;
 };
 
-void loadClubInfo(ClubInfo& club);                                      // С‡С‚РµРЅРёРµ club_info.txt СЃ Р°РІС‚РѕСЃРѕР·РґР°РЅРёРµРј С„Р°Р№Р»Р°
-void saveClubInfo(const ClubInfo& club);                                // СЃРѕС…СЂР°РЅРµРЅРёРµ СЂРµРєРІРёР·РёС‚РѕРІ РєР»СѓР±Р° РІ С„Р°Р№Р»
-void loadFromBinary(Queue<Person*>& list);                              // Р·Р°РіСЂСѓР·РєР° СЃРѕСЃС‚Р°РІР° РёР· staff.bin Рё players.bin
-void loadFromInitText(Queue<Person*>& list);                            // Р·Р°РіСЂСѓР·РєР° СЃРѕСЃС‚Р°РІР° РёР· *_init.txt
-void saveToBinary(const Queue<Person*>& list);                          // СЃРѕС…СЂР°РЅРµРЅРёРµ Р±Р°Р·С‹ РєР»СѓР±Р° РІ Р±РёРЅР°СЂРЅС‹Рµ С„Р°Р№Р»С‹
-void logAction(const char* action);                                     // Р·Р°РїРёСЃСЊ СЃРѕР±С‹С‚РёСЏ РІ СЃРёСЃС‚РµРјРЅС‹Р№ Р¶СѓСЂРЅР°Р» logs.txt
-int getCurrentYear();                                                   // С‚РµРєСѓС‰РёР№ РіРѕРґ РґР»СЏ РїСЂРѕРІРµСЂРєРё РєРѕРЅС‚СЂР°РєС‚РѕРІ
-bool isContractExpiringThisYear(const char* contractEnd);               // РїСЂРѕРІРµСЂРєР° РѕРєРѕРЅС‡Р°РЅРёСЏ РєРѕРЅС‚СЂР°РєС‚Р° РІ С‚РµРєСѓС‰РµРј РіРѕРґСѓ
-FinanceStats collectFinanceStats(const Queue<Person*>& list);           // СЃР±РѕСЂ С„РёРЅР°РЅСЃРѕРІРѕР№ СЃС‚Р°С‚РёСЃС‚РёРєРё Рё РєРѕРЅС‚СЂР°РєС‚РѕРІ
-std::vector<Player*> buildMatchSquad(const Queue<Person*>& list);       // РѕС‚Р±РѕСЂ Рё СЃРѕСЂС‚РёСЂРѕРІРєР° Р·Р°СЏРІРєРё РЅР° РјР°С‚С‡
-void generateMatchSquad(const Queue<Person*>& list);                    // С„РѕСЂРјРёСЂРѕРІР°РЅРёРµ Р·Р°СЏРІРєРё РєРѕРјР°РЅРґС‹ РЅР° РјР°С‚С‡
-void generateFinanceReport(const Queue<Person*>& list, const ClubInfo& club); // С„РѕСЂРјРёСЂРѕРІР°РЅРёРµ С„РёРЅ. РѕС‚С‡РµС‚Р° Рё РєРѕРЅС‚СЂР°РєС‚РѕРІ
-void registerPlayer(Queue<Person*>& list, ClubInfo& club, Player* newPlayer); // РїСЂРѕРІРµСЂРєР° Рё РґРѕР±Р°РІР»РµРЅРёРµ РЅРѕРІРѕРіРѕ РёРіСЂРѕРєР°
+void loadClubInfo(ClubInfo& club);                                      // чтение club_info.txt с автосозданием файла
+void saveClubInfo(const ClubInfo& club);                                // сохранение реквизитов клуба в файл
+void loadFromBinary(Queue<Person*>& list);                              // загрузка состава из staff.bin и players.bin
+void loadFromInitText(Queue<Person*>& list);                            // загрузка состава из *_init.txt
+void saveToBinary(const Queue<Person*>& list);                          // сохранение базы клуба в бинарные файлы
+void saveToInitText(const Queue<Person*>& list);                        // сохранение базы клуба в стартовые текстовые файлы                          // сохранение базы клуба в бинарные файлы
+void logAction(const char* action);                                     // запись события в системный журнал logs.txt
+int getCurrentYear();                                                   // текущий год для проверки контрактов
+bool isContractExpiringThisYear(const char* contractEnd);               // проверка окончания контракта в текущем году
+FinanceStats collectFinanceStats(const Queue<Person*>& list);           // сбор финансовой статистики и контрактов
+std::vector<Player*> buildMatchSquad(const Queue<Person*>& list);       // отбор и сортировка заявки на матч
+void generateMatchSquad(const Queue<Person*>& list);                    // формирование заявки команды на матч
+void generateFinanceReport(const Queue<Person*>& list, const ClubInfo& club); // формирование фин. отчета и контрактов
+void registerPlayer(Queue<Person*>& list, ClubInfo& club, Player* newPlayer); // проверка и добавление нового игрока

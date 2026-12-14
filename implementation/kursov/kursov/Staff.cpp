@@ -16,6 +16,13 @@ Staff::Staff(int id, const char* surname, const char* name, int age, double sala
     this->setTitle(title);                                              // копирование должности
 }
 
+Staff::Staff(const Staff& other)                                       // конструктор копирования
+    : Person(other)                                                     // копирование базовых полей
+{
+    this->setRole(other.role);                                          // копирование категории
+    this->setTitle(other.title);                                        // копирование должности
+}
+
 Staff::~Staff() {}                                                      // деструктор сотрудника
 
 const char* Staff::getRole() const                                      // получение категории
@@ -44,10 +51,37 @@ void Staff::setTitle(const char* title)                                 // устан
         this->title[0] = '\0';                                          // защита от нулевого указателя
 }
 
-Person* Staff::clone() const                                            // клонирование сотрудника
+void Staff::printHeader()                                               // заголовок таблицы персонала
 {
-    return new Staff(this->id, this->surname, this->name, this->age, this->salary,
-        this->contractEnd, this->role, this->title);                    // создание полной копии
+    std::cout << std::left
+        << std::setw(5) << "ID"
+        << std::setw(14) << "Фамилия"
+        << std::setw(12) << "Имя"
+        << std::setw(8) << "Возраст"
+        << std::setw(12) << "Оклад (BYN)"
+        << std::setw(12) << "Контракт до"
+        << std::setw(12) << "Категория"
+        << "Должность / Лицензия"
+        << "\n";
+    for (int i = 0; i < 99; i++)
+        std::cout << '-';
+    std::cout << "\n";
+}
+
+std::ostream& operator<<(std::ostream& os, const Staff& staff)          // вывод сотрудника в поток
+{
+    os << static_cast<const Person&>(staff)
+        << std::setw(12) << staff.role
+        << staff.title << "\n";
+    return os;
+}
+
+std::istream& operator>>(std::istream& is, Staff& staff)                // ввод сотрудника из потока
+{
+    is >> static_cast<Person&>(staff);
+    is.getline(staff.role, STR_LEN);
+    is.getline(staff.title, STR_LEN);
+    return is;
 }
 
 void Staff::printInfo() const                                           // вывод сведений о сотруднике

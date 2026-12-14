@@ -5,59 +5,59 @@
 template <class T>
 struct item
 {
-    T data;                                                             // Р”Р°РЅРЅС‹Рµ СѓР·Р»Р°
-    item<T>* prev;                                                      // РЈРєР°Р·Р°С‚РµР»СЊ РЅР° РїСЂРµРґС‹РґСѓС‰РёР№ СѓР·РµР»
-    item<T>* next;                                                      // РЈРєР°Р·Р°С‚РµР»СЊ РЅР° СЃР»РµРґСѓСЋС‰РёР№ СѓР·РµР»
+    T data;                                                             // Данные узла
+    item<T>* prev;                                                      // Указатель на предыдущий узел
+    item<T>* next;                                                      // Указатель на следующий узел
 
-    item(T val);                                                        // РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СѓР·Р»Р°
+    item(T val);                                                        // Конструктор узла
 };
 
 template <class T>
 struct QueueIterator
 {
 private:
-    item<T>* current;                                                   // РўРµРєСѓС‰РёР№ СѓР·РµР»
+    item<T>* current;                                                   // Текущий узел
 
 public:
-    QueueIterator(item<T>* node = nullptr);                             // РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РёС‚РµСЂР°С‚РѕСЂР°
-    T& operator*() const;                                               // Р”РѕСЃС‚СѓРї Рє РґР°РЅРЅС‹Рј
-    QueueIterator& operator++();                                        // РџСЂРµС„РёРєСЃРЅС‹Р№ РёРЅРєСЂРµРјРµРЅС‚
-    QueueIterator operator++(int);                                      // РџРѕСЃС‚С„РёРєСЃРЅС‹Р№ РёРЅРєСЂРµРјРµРЅС‚
-    bool operator==(const QueueIterator& other) const;                  // РЎСЂР°РІРЅРµРЅРёРµ РЅР° СЂР°РІРµРЅСЃС‚РІРѕ
-    bool operator!=(const QueueIterator& other) const;                  // РЎСЂР°РІРЅРµРЅРёРµ РЅР° РЅРµСЂР°РІРµРЅСЃС‚РІРѕ
-    item<T>* getNode() const;                                           // РџРѕР»СѓС‡РµРЅРёРµ СѓРєР°Р·Р°С‚РµР»СЏ РЅР° СѓР·РµР»
+    QueueIterator(item<T>* node = nullptr);                             // Конструктор итератора
+    T& operator*() const;                                               // Доступ к данным
+    QueueIterator& operator++();                                        // Префиксный инкремент
+    QueueIterator operator++(int);                                      // Постфиксный инкремент
+    bool operator==(const QueueIterator& other) const;                  // Сравнение на равенство
+    bool operator!=(const QueueIterator& other) const;                  // Сравнение на неравенство
+    item<T>* getNode() const;                                           // Получение указателя на узел
 };
 
 template <class T>
 struct Queue
 {
 private:
-    item<T>* head;                                                      // РЈРєР°Р·Р°С‚РµР»СЊ РЅР° РЅР°С‡Р°Р»Рѕ РѕС‡РµСЂРµРґРё
-    item<T>* tail;                                                      // РЈРєР°Р·Р°С‚РµР»СЊ РЅР° РєРѕРЅРµС† РѕС‡РµСЂРµРґРё
-    int count;                                                          // РљРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ РІ РѕС‡РµСЂРµРґРё
+    item<T>* head;                                                      // Указатель на начало очереди
+    item<T>* tail;                                                      // Указатель на конец очереди
+    int count;                                                          // Количество элементов в очереди
 
 public:
-    Queue();                                                            // РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
-    ~Queue();                                                           // Р”РµСЃС‚СЂСѓРєС‚РѕСЂ
+    Queue();                                                            // Конструктор по умолчанию
+    ~Queue();                                                           // Деструктор
 
-    Queue(const Queue&) = delete;                                       // Р—Р°РїСЂРµС‚ РєРѕРїРёСЂРѕРІР°РЅРёСЏ
-    Queue& operator=(const Queue&) = delete;                            // Р—Р°РїСЂРµС‚ РїСЂРёСЃРІР°РёРІР°РЅРёСЏ
+    Queue(const Queue&) = delete;                                       // Запрет копирования
+    Queue& operator=(const Queue&) = delete;                            // Запрет присваивания
 
-    void push_back(T node);                                             // Р”РѕР±Р°РІР»РµРЅРёРµ РІ РєРѕРЅРµС†
-    void push_front(T node);                                            // Р”РѕР±Р°РІР»РµРЅРёРµ РІ РЅР°С‡Р°Р»Рѕ
-    bool remove(T node);                                                // РЈРґР°Р»РµРЅРёРµ СѓР·Р»Р°
-    item<T>* find(T node) const;                                        // РџРѕРёСЃРє СѓР·Р»Р°
-    void pop_back();                                                    // РЈРґР°Р»РµРЅРёРµ СЃ РєРѕРЅС†Р°
-    void pop_front();                                                   // РЈРґР°Р»РµРЅРёРµ СЃ РЅР°С‡Р°Р»Р°
-    void show() const;                                                  // Р’С‹РІРѕРґ СЌР»РµРјРµРЅС‚РѕРІ
+    void push_back(T node);                                             // Добавление в конец
+    void push_front(T node);                                            // Добавление в начало
+    bool remove(T node);                                                // Удаление узла
+    item<T>* find(T node) const;                                        // Поиск узла
+    void pop_back();                                                    // Удаление с конца
+    void pop_front();                                                   // Удаление с начала
+    void show() const;                                                  // Вывод элементов
 
-    item<T>* detach(item<T>* node);                                     // РћС‚СЃРѕРµРґРёРЅРµРЅРёРµ СѓР·Р»Р°
-    void attachAt(int index, item<T>* node);                            // Р’СЃС‚Р°РІРєР° СѓР·Р»Р° РїРѕ РёРЅРґРµРєСЃСѓ
+    item<T>* detach(item<T>* node);                                     // Отсоединение узла
+    void attachAt(int index, item<T>* node);                            // Вставка узла по индексу
 
-    QueueIterator<T> begin() const;                                     // РС‚РµСЂР°С‚РѕСЂ РЅР°С‡Р°Р»Р°
-    QueueIterator<T> end() const;                                       // РС‚РµСЂР°С‚РѕСЂ РєРѕРЅС†Р°
+    QueueIterator<T> begin() const;                                     // Итератор начала
+    QueueIterator<T> end() const;                                       // Итератор конца
 
-    int getCount() const;                                               // РџРѕР»СѓС‡РµРЅРёРµ СЃС‡РµС‚С‡РёРєР°
-    item<T>* getBegin() const;                                          // РџРѕР»СѓС‡РµРЅРёРµ РЅР°С‡Р°Р»Р°
-    item<T>* getEnd() const;                                            // РџРѕР»СѓС‡РµРЅРёРµ РєРѕРЅС†Р°
+    int getCount() const;                                               // Получение счетчика
+    item<T>* getBegin() const;                                          // Получение начала
+    item<T>* getEnd() const;                                            // Получение конца
 };

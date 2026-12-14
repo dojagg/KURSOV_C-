@@ -22,6 +22,16 @@ Person::Person(int id, const char* surname, const char* name, int age, double sa
     this->setContractEnd(contractEnd);                                  // копирование даты контракта
 }
 
+Person::Person(const Person& other)                                     // конструктор копирования
+{
+    this->id = other.id;                                                // уникальный идентификационный номер
+    this->age = other.age;                                              // возраст
+    this->salary = other.salary;                                        // заработная плата
+    this->setSurname(other.surname);                                    // фамилия
+    this->setName(other.name);                                          // имя
+    this->setContractEnd(other.contractEnd);                            // дата окончания контракта
+}
+
 Person::~Person() {}                                                    // виртуальный деструктор
 
 int Person::getId() const                                               // получение идентификатора
@@ -88,9 +98,28 @@ void Person::setContractEnd(const char* contractEnd)                    // устан
         this->contractEnd[0] = '\0';                                    // защита от нулевого указателя
 }
 
-Person* Person::clone() const                                           // клонирование объекта
+std::ostream& operator<<(std::ostream& os, const Person& person)        // вывод базовых полей в поток
 {
-    return new Person(this->id, this->surname, this->name, this->age, this->salary, this->contractEnd); // создание копии
+    os << std::left
+        << std::setw(5) << person.id
+        << std::setw(14) << person.surname
+        << std::setw(12) << person.name
+        << std::setw(8) << person.age
+        << std::setw(12) << std::fixed << std::setprecision(2) << person.salary
+        << std::setw(12) << person.contractEnd;
+    return os;
+}
+
+std::istream& operator>>(std::istream& is, Person& person)              // ввод базовых полей из потока
+{
+    is >> person.id;
+    is >> std::ws;
+    is.getline(person.surname, STR_LEN);
+    is.getline(person.name, STR_LEN);
+    is >> person.age >> person.salary;
+    is >> std::ws;
+    is.getline(person.contractEnd, STR_LEN);
+    return is;
 }
 
 void Person::printInfo() const                                          // форматированный вывод базовых сведений

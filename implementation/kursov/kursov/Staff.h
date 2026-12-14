@@ -11,6 +11,7 @@ public:
     Staff();
     Staff(int id, const char* surname, const char* name, int age, double salary,
         const char* contractEnd, const char* role, const char* title);
+    Staff(const Staff& other);                                          // конструктор копирования
     ~Staff() override;
 
     const char* getRole() const;
@@ -19,6 +20,8 @@ public:
     void setRole(const char* role);
     void setTitle(const char* title);
 
-    Person* clone() const override;                                     // создание копии сотрудника
     void printInfo() const override;                                    // переопределенный вывод данных сотрудника
+    static void printHeader();                                          // заголовок таблицы персонала
+    friend std::ostream& operator<<(std::ostream& os, const Staff& staff); // вывод сотрудника в поток
+    friend std::istream& operator>>(std::istream& is, Staff& staff);    // ввод сотрудника из потока
 };

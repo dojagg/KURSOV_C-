@@ -409,6 +409,68 @@ void saveToBinary(const Queue<Person*>& list)                           // сохра
     fPlayers.close();
 }
 
+void saveToInitText(const Queue<Person*>& list)                         // сохранение базы в стартовые текстовые файлы
+{
+    std::ofstream staffFile(STAFF_INIT_FILE, std::ios::trunc);
+    std::ofstream playersFile(PLAYERS_INIT_FILE, std::ios::trunc);
+
+    if (!staffFile.is_open() || !playersFile.is_open())                 // проверка открытия обоих файлов
+        throw FileException(101, "Ошибка открытия стартовых текстовых файлов!");
+
+    for (Person* person : list)                                         // обход всей очереди персонала
+    {
+        if (person == nullptr)
+            continue;
+
+        if (Staff* st = dynamic_cast<Staff*>(person))                   // запись сотрудника в текстовый файл
+        {
+            staffFile << st->getId() << ';'
+                << st->getSurname() << ';'
+                << st->getName() << ';'
+                << st->getAge() << ';'
+                << std::fixed << std::setprecision(2) << st->getSalary() << ';'
+                << st->getContractEnd() << ';'
+                << st->getRole() << ';'
+                << st->getTitle() << "\n";
+        }
+        else if (FieldPlayer* fp = dynamic_cast<FieldPlayer*>(person))  // запись полевого игрока в текстовый файл
+        {
+            playersFile << fp->getId() << ';'
+                << fp->getSurname() << ';'
+                << fp->getName() << ';'
+                << fp->getAge() << ';'
+                << std::fixed << std::setprecision(2) << fp->getSalary() << ';'
+                << fp->getContractEnd() << ';'
+                << fp->getNumber() << ';'
+                << fp->getMatches() << ';'
+                << (fp->getIsInjured() ? 1 : 0) << ';'
+                << ROLE_FIELD_PLAYER_TEXT << ';'
+                << fp->getPosition() << ';'
+                << fp->getGoals() << ';'
+                << fp->getAssists() << ";0;0\n";
+        }
+        else if (Goalkeeper* gk = dynamic_cast<Goalkeeper*>(person))    // запись вратаря в текстовый файл
+        {
+            playersFile << gk->getId() << ';'
+                << gk->getSurname() << ';'
+                << gk->getName() << ';'
+                << gk->getAge() << ';'
+                << std::fixed << std::setprecision(2) << gk->getSalary() << ';'
+                << gk->getContractEnd() << ';'
+                << gk->getNumber() << ';'
+                << gk->getMatches() << ';'
+                << (gk->getIsInjured() ? 1 : 0) << ';'
+                << ROLE_GOALKEEPER_TEXT << ';'
+                << ROLE_GOALKEEPER_TEXT << ";0;0;"
+                << gk->getConcededGoals() << ';'
+                << gk->getSaves() << "\n";
+        }
+    }
+
+    staffFile.close();                                                  // закрытие текстовых файлов
+    playersFile.close();
+}
+
 FinanceStats collectFinanceStats(const Queue<Person*>& list)            // сбор финансовой статистики клуба
 {
     FinanceStats stats = {};

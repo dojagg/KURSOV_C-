@@ -5,21 +5,21 @@
 #include "Queue.cpp"
 #include <stack>
 
-enum UndoType                                                           // С‚РёРї РІС‹РїРѕР»РЅСЏРµРјРѕР№ РѕРїРµСЂР°С†РёРё
+enum UndoType                                                           // тип выполняемой операции
 {
-    UNDO_ADD,                                                           // РѕРїРµСЂР°С†РёСЏ РґРѕР±Р°РІР»РµРЅРёСЏ
-    UNDO_DELETE,                                                        // РѕРїРµСЂР°С†РёСЏ СѓРґР°Р»РµРЅРёСЏ
-    UNDO_EDIT                                                           // РѕРїРµСЂР°С†РёСЏ СЂРµРґР°РєС‚РёСЂРѕРІР°РЅРёСЏ
+    UNDO_ADD,                                                           // операция добавления
+    UNDO_DELETE,                                                        // операция удаления
+    UNDO_EDIT                                                           // операция редактирования
 };
 
-struct UndoAction                                                       // Р·Р°РїРёСЃСЊ РґР»СЏ СЃС‚РµРєР° РІРѕР·РІСЂР°С‚Р°
+struct UndoAction                                                       // запись для стека возврата
 {
-    UndoType type;                                                      // С‚РёРї СЃРѕС…СЂР°РЅРµРЅРЅРѕРіРѕ РґРµР№СЃС‚РІРёСЏ
-    item<Person*>* queueNode;                                           // СѓР·РµР» СЃРїРёСЃРєР°, Р·Р°С‚СЂРѕРЅСѓС‚С‹Р№ РІ РѕРїРµСЂР°С†РёРё
-    Person* prevSnapshot;                                               // СЃРЅРёРјРѕРє РѕР±СЉРµРєС‚Р° РґРѕ СЂРµРґР°РєС‚РёСЂРѕРІР°РЅРёСЏ
-    int position;                                                       // РёРЅРґРµРєСЃ РїРѕР·РёС†РёРё СѓР·Р»Р°
+    UndoType type;                                                      // тип сохраненного действия
+    item<Person*>* queueNode;                                           // узел списка, затронутый в операции
+    Person* prevSnapshot;                                               // снимок объекта до редактирования
+    int position;                                                       // индекс позиции узла
 
-    UndoAction()                                                        // РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
+    UndoAction()                                                        // конструктор по умолчанию
     {
         this->type = UNDO_EDIT;
         this->queueNode = nullptr;
@@ -27,7 +27,7 @@ struct UndoAction                                                       // Р·Р°Р
         this->position = 0;
     }
 
-    UndoAction(UndoType actionType, item<Person*>* node, Person* snapshot, int pos) // РїР°СЂР°РјРµС‚СЂРёР·РѕРІР°РЅРЅС‹Р№ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ
+    UndoAction(UndoType actionType, item<Person*>* node, Person* snapshot, int pos) // параметризованный конструктор
     {
         this->type = actionType;
         this->queueNode = node;
@@ -36,28 +36,25 @@ struct UndoAction                                                       // Р·Р°Р
     }
 };
 
-void clearInputStream();                                                // РѕС‡РёСЃС‚РєР° Р±СѓС„РµСЂР° РІРІРѕРґР° РїРѕСЃР»Рµ РѕС€РёР±РєРё
-int readIntInRange(const char* prompt, int minVal, int maxVal);         // Р±РµР·РѕРїР°СЃРЅС‹Р№ РІРІРѕРґ С†РµР»РѕРіРѕ С‡РёСЃР»Р° РІ РґРёР°РїР°Р·РѕРЅРµ
-double readPositiveDouble(const char* prompt);                          // Р±РµР·РѕРїР°СЃРЅС‹Р№ РІРІРѕРґ РїРѕР»РѕР¶РёС‚РµР»СЊРЅРѕРіРѕ РґСЂРѕР±РЅРѕРіРѕ С‡РёСЃР»Р°
-void readNonEmptyString(const char* prompt, char* buffer, int maxLen);  // Р±РµР·РѕРїР°СЃРЅС‹Р№ РІРІРѕРґ РЅРµРїСѓСЃС‚РѕР№ СЃС‚СЂРѕРєРё
+#include "Input.h"
 
-void initDefaultClub(ClubInfo& club);                                   // РёРЅРёС†РёР°Р»РёР·Р°С†РёСЏ СЃРІРµРґРµРЅРёР№ Рѕ РєР»СѓР±Рµ
-void showClubInfo(const ClubInfo& club);                                // РІС‹РІРѕРґ РѕР±С‰РµР№ РёРЅС„РѕСЂРјР°С†РёРё Рѕ РєР»СѓР±Рµ
-bool isIdExists(const Queue<Person*>& list, int id);                    // РїСЂРѕРІРµСЂРєР° СѓРЅРёРєР°Р»СЊРЅРѕСЃС‚Рё ID
-bool isNumberUsed(const Queue<Person*>& list, int number);              // РїСЂРѕРІРµСЂРєР° Р·Р°РЅСЏС‚РѕСЃС‚Рё РёРіСЂРѕРІРѕРіРѕ РЅРѕРјРµСЂР°
-double calculateTotalPayroll(const Queue<Person*>& list);               // РїРѕРґСЃС‡РµС‚ РѕР±С‰РµРіРѕ С„РѕРЅРґР° Р·Р°СЂРїР»Р°С‚
+void initDefaultClub(ClubInfo& club);                                   // инициализация сведений о клубе
+void showClubInfo(const ClubInfo& club);                                // вывод общей информации о клубе
+bool isIdExists(const Queue<Person*>& list, int id);                    // проверка уникальности ID
+bool isNumberUsed(const Queue<Person*>& list, int number);              // проверка занятости игрового номера
+double calculateTotalPayroll(const Queue<Person*>& list);               // подсчет общего фонда зарплат
 
-void fillClubList(Queue<Person*>& list, ClubInfo& club);                // РЅР°С‡Р°Р»СЊРЅРѕРµ Р·Р°РїРѕР»РЅРµРЅРёРµ РѕС‡РµСЂРµРґРё
-void showByCategory(const Queue<Person*>& list, int category);          // РІС‹РІРѕРґ СЃРїРёСЃРєРѕРІ СЃ РіСЂСѓРїРїРёСЂРѕРІРєРѕР№ РїРѕ РєР°С‚РµРіРѕСЂРёСЏРј
-void clearClubList(Queue<Person*>& list);                               // РѕСЃРІРѕР±РѕР¶РґРµРЅРёРµ РїР°РјСЏС‚Рё РѕР±СЉРµРєС‚РѕРІ Рё РѕС‡РµСЂРµРґРё
+void fillClubList(Queue<Person*>& list, ClubInfo& club);                // начальное заполнение очереди
+void showByCategory(const Queue<Person*>& list, int category);          // вывод списков с группировкой по категориям
+void clearClubList(Queue<Person*>& list);                               // освобождение памяти объектов и очереди
 
-void addRecord(Queue<Person*>& list, ClubInfo& club, std::stack<UndoAction>& undoStack); // РґРѕР±Р°РІР»РµРЅРёРµ РЅРѕРІРѕР№ Р·Р°РїРёСЃРё РІ РѕС‡РµСЂРµРґСЊ
-void editRecord(Queue<Person*>& list, const ClubInfo& club, std::stack<UndoAction>& undoStack); // СЂРµРґР°РєС‚РёСЂРѕРІР°РЅРёРµ Р·Р°РїРёСЃРё РїРѕ ID
-void deleteRecord(Queue<Person*>& list, ClubInfo& club, std::stack<UndoAction>& undoStack); // СѓРґР°Р»РµРЅРёРµ Р·Р°РїРёСЃРё РїРѕ РєСЂРёС‚РµСЂРёСЋ
-void undoLastOperation(Queue<Person*>& list, ClubInfo& club, std::stack<UndoAction>& undoStack); // РѕС‚РјРµРЅР° РїРѕСЃР»РµРґРЅРµР№ РѕРїРµСЂР°С†РёРё
-void clearUndoStack(std::stack<UndoAction>& undoStack);                 // РѕС‡РёСЃС‚РєР° СЃС‚РµРєР° РІРѕР·РІСЂР°С‚Р° РїСЂРё РІС‹С…РѕРґРµ
+void addRecord(Queue<Person*>& list, ClubInfo& club, std::stack<UndoAction>& undoStack); // добавление новой записи в очередь
+void editRecord(Queue<Person*>& list, const ClubInfo& club, std::stack<UndoAction>& undoStack); // редактирование записи по ID
+void deleteRecord(Queue<Person*>& list, ClubInfo& club, std::stack<UndoAction>& undoStack); // удаление записи по критерию
+void undoLastOperation(Queue<Person*>& list, ClubInfo& club, std::stack<UndoAction>& undoStack); // отмена последней операции
+void clearUndoStack(std::stack<UndoAction>& undoStack);                 // очистка стека возврата при выходе
 
-void searchRecords(const Queue<Person*>& list);                         // РїРѕРёСЃРє Р·Р°РїРёСЃРµР№ РїРѕ РєСЂРёС‚РµСЂРёСЏРј СЃСЂР°РІРЅРµРЅРёСЏ
-void sortRecords(Queue<Person*>& list);                                 // РјРЅРѕРіРѕРєСЂРёС‚РµСЂРёР°Р»СЊРЅР°СЏ СЃРѕСЂС‚РёСЂРѕРІРєР° СЃРїРёСЃРєР°
-void showFinanceSummary(const Queue<Person*>& list, const ClubInfo& club); // РІС‹РІРѕРґ С„РёРЅР°РЅСЃРѕРІС‹С… РїРѕРєР°Р·Р°С‚РµР»РµР№ РєР»СѓР±Р°
-void showMatchSquad(const Queue<Person*>& list);                        // С„РѕСЂРјРёСЂРѕРІР°РЅРёРµ Р·Р°СЏРІРєРё РЅР° РјР°С‚С‡
+void searchRecords(const Queue<Person*>& list);                         // поиск записей по критериям сравнения
+void sortRecords(Queue<Person*>& list);                                 // многокритериальная сортировка списка
+void showFinanceSummary(const Queue<Person*>& list, const ClubInfo& club); // вывод финансовых показателей клуба
+void showMatchSquad(const Queue<Person*>& list);                        // формирование заявки на матч
