@@ -1,0 +1,6 @@
+club_name=Динамо-Минск
+foundation_year=1927
+stadium=Динамо
+address=г. Минск, ул. Кирова 8
+staff_count=8
+total_budget=5500000.00

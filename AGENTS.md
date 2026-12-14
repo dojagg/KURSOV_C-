@@ -2,23 +2,21 @@
 
 ## Область работы (Scope)
 - Реализуем курсовую работу **по `PLAN.md`**: этап I (ООП-иерархия, двунаправленная очередь `Queue<T>`, стек отмены `Stack<T>`, поиск/сортировка/консольные сводки) и этап II (исключения, файловый ввод-вывод, `ClubService`, текстовые отчёты, `logs.txt`, вспомогательный STL) — на базе архитектуры из `TYPST/report.pdf` (`TYPST/report.typ`), текущего кода в `implementation/kursov/kursov/` и паттернов меню/очереди из `.refs/lab4/`.
-- **Запрещено на этапе I (шаги 1–4):**
-  - использовать стандартные контейнеры STL (`std::vector`, `std::list`, `std::queue`, `std::map` и т.д.) и `<algorithm>` — используются только собственные шаблоны `Queue<T>`/`Stack<T>` и C-массивы/`char[]`;
-  - использовать файловый ввод-вывод (`<fstream>`, `ifstream`, `ofstream`, сохранение в `.bin`/`.txt`, `logs.txt`) и вызывать `ClubService`.
-- **На этапе II (шаги 5–6) разрешено по `PLAN.md`:** дорабатывать `ClubService.h/.cpp`, использовать файловый ввод-вывод и вспомогательный STL для сервисных задач, при этом основные структуры данных остаются собственными (`Queue<T>`, `Stack<T>`).
+- **Текущая согласованная архитектура контейнеров:** основная двунаправленная очередь — собственная `Queue<T>` с итератором `QueueIterator<T>`; стек отмены — стандартный `std::stack<UndoAction>` из STL (как указано в пояснительной записке); вспомогательный STL разрешён для сервисных задач (`std::vector`, `std::sort`).
+- **Исключения:** собственная иерархия `InputException`, `FileException`, `ContainerException` от `std::exception` (без общего `AppException`); стандартные `std::runtime_error`/`std::invalid_argument` в новом коде не использовать.
 - Папку `TYPST/` (и `.refs/`) **не редактировать** без прямого указания пользователя.
 
 ## Структура и текущая база кода
 - Решение Visual Studio 2022 (`v143`, `Unicode`, консольное приложение): `implementation/kursov/kursov.sln`, проект `implementation/kursov/kursov/kursov.vcxproj`.
 - Референсные лабы: `.refs/lab3/` (иерархия наследования + массив указателей + `Menu`) и `.refs/lab4/` (шаблонный `Queue.h`, шаблонный `Menu.h`, цикл `main.cpp` с `setlocale(LC_ALL, "Russian")`).
 - Текущие файлы в `implementation/kursov/kursov/`:
-  - `Constants.h` — `STR_LEN` (32), `FULL_NAME_LEN` (64), `MIN_AGE`/`MAX_AGE`, `MIN_NUMBER`/`MAX_NUMBER`, `enum PersonRole`, структуры `ClubInfo`, `StaffRecord`, `PlayerRecord`.
+  - `Constants.h` — `STR_LEN` (32), `FULL_NAME_LEN` (64), `MIN_AGE`/`MAX_AGE`, `MIN_NUMBER`/`MAX_NUMBER`, лимиты и имена файлов, тексты ролей, `enum PersonRole`, структуры `ClubInfo`, `StaffRecord`, `PlayerRecord`.
   - Иерархия классов (3 уровня): `Person` (`Person.h/.cpp`) -> `Staff` (`Staff.h/.cpp`) и абстрактный `Player` (`Player.h/.cpp`, `calculateRating() const = 0`) -> `FieldPlayer` (`FieldPlayer.h/.cpp`), `Goalkeeper` (`GoalKeeper.h/.cpp`).
   - **Нюанс регистра**: файл вратаря называется `GoalKeeper.h`/`GoalKeeper.cpp` (с заглавной `K`), а класс внутри — `Goalkeeper` (со строчной `k`); в коде подключается `#include "Goalkeeper.h"`.
-  - `Queue.h` — шаблонная очередь `struct Queue<T>` (узел `struct item<T>`): `push_back`, `push_front`, `pop_front`, `pop_back`, `find`, `remove`, `detach`, `attachAt`, `getCount`, `getBegin`, `getEnd`. Деструктор `~Queue()` удаляет только узлы `item<T>`, поэтому при хранении `Person*` (или `T*`) объекты нужно освобождать отдельно (как `clearCatalog` в `.refs/lab4/Menu.h`).
-  - `Stack.h` — шаблонный стек `struct Stack<T>` для отмены операций (`push`, `pop`, `top`, `isEmpty`, `getCount`).
-  - `Menu.h`/`Menu.cpp` — валидация ввода, заполнение, просмотр, CRUD, Undo, поиск, сортировка и консольные сводки; `main.cpp` — меню и цикл работы программы.
-  - **Текущий статус:** шаги 1–4 `PLAN.md` выполнены (сборка 0/0); текущий шаг — 5 (исключения, файловый ввод-вывод, `ClubService`), далее шаг 6.
+  - `Queue.h` — шаблонная очередь `struct Queue<T>` (узел `struct item<T>`, итератор `QueueIterator<T>`): `push_back`, `push_front`, `pop_front`, `pop_back`, `find`, `remove`, `detach`, `attachAt`, `begin`, `end`, `getCount`, `getBegin`, `getEnd`. Деструктор `~Queue()` удаляет только узлы `item<T>`, поэтому при хранении `Person*` (или `T*`) объекты нужно освобождать отдельно.
+  - `Exceptions.h`/`Exceptions.cpp` — `InputException`, `FileException`, `ContainerException` с кодом и буфером сообщения.
+  - `Menu.h`/`Menu.cpp` — валидация ввода, заполнение, просмотр, CRUD, Undo (`std::stack`), поиск, сортировка, консольные сводки и журналирование; `ClubService.h/.cpp` — файловое хранение, отчёты, исключения, демо-данные и вспомогательный STL; `main.cpp` — меню, загрузка/сохранение базы.
+  - **Текущий статус:** шаги 1–6 `PLAN.md` выполнены; проведён рефакторинг (STL-стек, итератор очереди, иерархия исключений, вынос констант и демо-данных, динамический год контрактов, `Goalkeeper` как `class`); сборка 0/0, сценарии проверены. Далее — финальная сверка с запиской и живая проверка в Visual Studio.
 
 ## Кодстайл (по `.refs/lab3`, `.refs/lab4` и `implementation/kursov/kursov/`)
 - **Заголовки и пространства имён**: `#pragma once`; без `using namespace std;` (везде явный префикс `std::`).

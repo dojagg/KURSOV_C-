@@ -1,216 +1,63 @@
 #pragma once
 #include <iostream>
+#include "Exceptions.h"
 
 template <class T>
-struct item                                                             // узел динамической двунаправленной очереди
+struct item
 {
-    T data;                                                             // хранимый объект или указатель
-    item<T>* prev;                                                      // указатель на предыдущий узел
-    item<T>* next;                                                      // указатель на следующий узел
+    T data;                                                             // Р”Р°РЅРЅС‹Рµ СѓР·Р»Р°
+    item<T>* prev;                                                      // РЈРєР°Р·Р°С‚РµР»СЊ РЅР° РїСЂРµРґС‹РґСѓС‰РёР№ СѓР·РµР»
+    item<T>* next;                                                      // РЈРєР°Р·Р°С‚РµР»СЊ РЅР° СЃР»РµРґСѓСЋС‰РёР№ СѓР·РµР»
 
-    item(T val)
-    {
-        this->data = val;
-        this->prev = nullptr;
-        this->next = nullptr;
-    }
+    item(T val);                                                        // РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СѓР·Р»Р°
 };
 
 template <class T>
-struct Queue                                                            // шаблонная двунаправленная очередь
+struct QueueIterator
 {
 private:
-    item<T>* begin;                                                     // указатель на начало очереди
-    item<T>* end;                                                       // указатель на конец очереди
-    int count;                                                          // текущее количество элементов в очереди
+    item<T>* current;                                                   // РўРµРєСѓС‰РёР№ СѓР·РµР»
 
 public:
-    Queue()                                                             // конструктор пустой очереди
-    {
-        this->begin = nullptr;
-        this->end = nullptr;
-        this->count = 0;
-    }
+    QueueIterator(item<T>* node = nullptr);                             // РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РёС‚РµСЂР°С‚РѕСЂР°
+    T& operator*() const;                                               // Р”РѕСЃС‚СѓРї Рє РґР°РЅРЅС‹Рј
+    QueueIterator& operator++();                                        // РџСЂРµС„РёРєСЃРЅС‹Р№ РёРЅРєСЂРµРјРµРЅС‚
+    QueueIterator operator++(int);                                      // РџРѕСЃС‚С„РёРєСЃРЅС‹Р№ РёРЅРєСЂРµРјРµРЅС‚
+    bool operator==(const QueueIterator& other) const;                  // РЎСЂР°РІРЅРµРЅРёРµ РЅР° СЂР°РІРµРЅСЃС‚РІРѕ
+    bool operator!=(const QueueIterator& other) const;                  // РЎСЂР°РІРЅРµРЅРёРµ РЅР° РЅРµСЂР°РІРµРЅСЃС‚РІРѕ
+    item<T>* getNode() const;                                           // РџРѕР»СѓС‡РµРЅРёРµ СѓРєР°Р·Р°С‚РµР»СЏ РЅР° СѓР·РµР»
+};
 
-    ~Queue()                                                            // деструктор с очисткой памяти всех узлов
-    {
-        while (this->begin != nullptr)
-        {
-            this->pop_front();
-        }
-    }
+template <class T>
+struct Queue
+{
+private:
+    item<T>* head;                                                      // РЈРєР°Р·Р°С‚РµР»СЊ РЅР° РЅР°С‡Р°Р»Рѕ РѕС‡РµСЂРµРґРё
+    item<T>* tail;                                                      // РЈРєР°Р·Р°С‚РµР»СЊ РЅР° РєРѕРЅРµС† РѕС‡РµСЂРµРґРё
+    int count;                                                          // РљРѕР»РёС‡РµСЃС‚РІРѕ СЌР»РµРјРµРЅС‚РѕРІ РІ РѕС‡РµСЂРµРґРё
 
-    Queue(const Queue&) = delete;                                       // запрет копирования очереди
-    Queue& operator=(const Queue&) = delete;                            // запрет присваивания очереди
+public:
+    Queue();                                                            // РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
+    ~Queue();                                                           // Р”РµСЃС‚СЂСѓРєС‚РѕСЂ
 
-    void push_back(T node)                                              // добавление элемента в конец очереди
-    {
-        item<T>* newNode = new item<T>(node);
-        if (this->begin == nullptr)
-        {
-            this->begin = this->end = newNode;
-        }
-        else
-        {
-            this->end->next = newNode;
-            newNode->prev = this->end;
-            this->end = newNode;
-        }
-        this->count++;
-    }
+    Queue(const Queue&) = delete;                                       // Р—Р°РїСЂРµС‚ РєРѕРїРёСЂРѕРІР°РЅРёСЏ
+    Queue& operator=(const Queue&) = delete;                            // Р—Р°РїСЂРµС‚ РїСЂРёСЃРІР°РёРІР°РЅРёСЏ
 
-    void push_front(T node)                                             // добавление элемента в начало очереди
-    {
-        item<T>* newNode = new item<T>(node);
-        if (this->begin == nullptr)
-        {
-            this->begin = this->end = newNode;
-        }
-        else
-        {
-            this->begin->prev = newNode;
-            newNode->next = this->begin;
-            this->begin = newNode;
-        }
-        this->count++;
-    }
+    void push_back(T node);                                             // Р”РѕР±Р°РІР»РµРЅРёРµ РІ РєРѕРЅРµС†
+    void push_front(T node);                                            // Р”РѕР±Р°РІР»РµРЅРёРµ РІ РЅР°С‡Р°Р»Рѕ
+    bool remove(T node);                                                // РЈРґР°Р»РµРЅРёРµ СѓР·Р»Р°
+    item<T>* find(T node) const;                                        // РџРѕРёСЃРє СѓР·Р»Р°
+    void pop_back();                                                    // РЈРґР°Р»РµРЅРёРµ СЃ РєРѕРЅС†Р°
+    void pop_front();                                                   // РЈРґР°Р»РµРЅРёРµ СЃ РЅР°С‡Р°Р»Р°
+    void show() const;                                                  // Р’С‹РІРѕРґ СЌР»РµРјРµРЅС‚РѕРІ
 
-    void pop_front()                                                    // удаление элемента из начала очереди
-    {
-        if (this->begin != nullptr)
-        {
-            item<T>* temp = this->begin->next;
-            delete this->begin;
-            this->begin = temp;
+    item<T>* detach(item<T>* node);                                     // РћС‚СЃРѕРµРґРёРЅРµРЅРёРµ СѓР·Р»Р°
+    void attachAt(int index, item<T>* node);                            // Р’СЃС‚Р°РІРєР° СѓР·Р»Р° РїРѕ РёРЅРґРµРєСЃСѓ
 
-            if (this->begin != nullptr)
-                this->begin->prev = nullptr;
-            else
-                this->end = nullptr;
+    QueueIterator<T> begin() const;                                     // РС‚РµСЂР°С‚РѕСЂ РЅР°С‡Р°Р»Р°
+    QueueIterator<T> end() const;                                       // РС‚РµСЂР°С‚РѕСЂ РєРѕРЅС†Р°
 
-            this->count--;
-        }
-    }
-
-    void pop_back()                                                     // удаление элемента из конца очереди
-    {
-        if (this->end != nullptr)
-        {
-            item<T>* temp = this->end->prev;
-            delete this->end;
-            this->end = temp;
-
-            if (this->end != nullptr)
-                this->end->next = nullptr;
-            else
-                this->begin = nullptr;
-
-            this->count--;
-        }
-    }
-
-    item<T>* find(T node) const                                         // поиск узла по значению данных
-    {
-        item<T>* cur = this->begin;
-        while (cur != nullptr && cur->data != node)
-            cur = cur->next;
-
-        return cur;
-    }
-
-    bool remove(T node)                                                 // удаление конкретного узла из очереди
-    {
-        item<T>* cur = this->find(node);
-        if (cur == nullptr)
-            return false;
-
-        if (cur == this->begin)
-            this->pop_front();
-        else if (cur == this->end)
-            this->pop_back();
-        else
-        {
-            item<T>* prev = cur->prev;
-            item<T>* next = cur->next;
-            delete cur;
-            prev->next = next;
-            next->prev = prev;
-            this->count--;
-        }
-
-        return true;
-    }
-
-    item<T>* detach(item<T>* node)                                      // отсоединение узла без удаления
-    {
-        if (node == nullptr)
-            return nullptr;
-
-        if (node->prev != nullptr)
-            node->prev->next = node->next;
-        else
-            this->begin = node->next;
-
-        if (node->next != nullptr)
-            node->next->prev = node->prev;
-        else
-            this->end = node->prev;
-
-        node->prev = nullptr;
-        node->next = nullptr;
-        this->count--;
-        return node;
-    }
-
-    void attachAt(int index, item<T>* node)                             // возврат узла на заданную позицию
-    {
-        if (node == nullptr)
-            return;
-
-        if (index < 0)
-            index = 0;
-        if (index > this->count)
-            index = this->count;
-
-        if (this->begin == nullptr)
-        {
-            this->begin = this->end = node;
-        }
-        else if (index == 0)
-        {
-            node->next = this->begin;
-            this->begin->prev = node;
-            this->begin = node;
-        }
-        else
-        {
-            item<T>* cur = this->begin;
-            for (int i = 0; i < index - 1 && cur->next != nullptr; i++)
-                cur = cur->next;
-
-            node->next = cur->next;
-            node->prev = cur;
-            if (cur->next != nullptr)
-                cur->next->prev = node;
-            else
-                this->end = node;
-            cur->next = node;
-        }
-        this->count++;
-    }
-
-    int getCount() const
-    {
-        return this->count;
-    }
-
-    item<T>* getBegin() const
-    {
-        return this->begin;
-    }
-
-    item<T>* getEnd() const
-    {
-        return this->end;
-    }
+    int getCount() const;                                               // РџРѕР»СѓС‡РµРЅРёРµ СЃС‡РµС‚С‡РёРєР°
+    item<T>* getBegin() const;                                          // РџРѕР»СѓС‡РµРЅРёРµ РЅР°С‡Р°Р»Р°
+    item<T>* getEnd() const;                                            // РџРѕР»СѓС‡РµРЅРёРµ РєРѕРЅС†Р°
 };

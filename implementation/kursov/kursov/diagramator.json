@@ -1,0 +1,306 @@
+{
+  "version": 2,
+  "output": "D:\\2kurs_c++\\KURSACH\\TYPST\\diagram._copytyp.typ",
+  "autoExport": true,
+  "style": {
+    "styleVersion": 2,
+    "name": "GOST",
+    "font": [
+      "Times New Roman",
+      "Liberation Serif",
+      "serif"
+    ],
+    "fontSize": 13.0,
+    "nameFontSize": 14.0,
+    "stereotypeFontSize": 11.0,
+    "lineHeight": 18.0,
+    "paddingX": 8.0,
+    "paddingY": 4.0,
+    "borderWidth": 1.0,
+    "cornerRadius": 0.0,
+    "nameBold": true,
+    "kindBadge": false,
+    "colors": {
+      "text": "#000000",
+      "border": "#000000",
+      "fill": "#ffffff",
+      "headerFill": "#ffffff",
+      "edge": "#000000",
+      "badge": "#add1b2"
+    },
+    "orthogonalEdges": true,
+    "edgeMergeTargets": true,
+    "edgeEditable": false,
+    "edgeClearance": 12.0,
+    "edgePortSpacing": 20.0,
+    "edgeBendPenalty": 24.0,
+    "edgeSourceSide": "top",
+    "edgeTargetSide": "bottom",
+    "edgeWidth": 1.0,
+    "arrowSize": 12.0,
+    "edgeDashLength": 6.0,
+    "edgeDashGap": 4.0,
+    "interfaceHidesAttributes": true,
+    "showStereotype": true,
+    "templateNotation": "corner",
+    "memberIconStyle": "text",
+    "showMethodParams": true,
+    "showMethodReturnType": true
+  },
+  "positions": {
+    "class_field_player": {
+      "x": -1871.2894337726816,
+      "y": 448.2740325720755
+    },
+    "class_person": {
+      "x": -682.8793934885402,
+      "y": -440.6455550637305
+    },
+    "class_player": {
+      "x": -1098.7268557743953,
+      "y": 80.56964930329616
+    },
+    "class_staff": {
+      "x": -219.6944832054138,
+      "y": 78.86248517820152
+    },
+    "struct_club_info": {
+      "x": -1641.6905256321645,
+      "y": -414.285446554376
+    },
+    "struct_goalkeeper": {
+      "x": -783.4534189574777,
+      "y": 448.9252593416668
+    },
+    "struct_player_record": {
+      "x": -1365.6759530799195,
+      "y": -411.08766440442133
+    },
+    "struct_queue": {
+      "x": 639.8478742093919,
+      "y": 77.25082789232434
+    },
+    "struct_stack": {
+      "x": -1809.2774000003085,
+      "y": 8.424818956492643
+    },
+    "struct_staff_record": {
+      "x": -1569.266182442775,
+      "y": 46.683170929635736
+    },
+    "struct_undo_action": {
+      "x": 42.3275249023572,
+      "y": -174.3041630880162
+    },
+    "structitem": {
+      "x": 597.869138518175,
+      "y": -173.00673485079278
+    },
+    "structstack_item": {
+      "x": -1810.6809569593636,
+      "y": -184.87790951707652
+    }
+  },
+  "collapsed": {
+    "class_field_player": {
+      "attributes": false,
+      "methods": false
+    },
+    "class_person": {
+      "attributes": false,
+      "methods": false
+    },
+    "class_player": {
+      "attributes": false,
+      "methods": false
+    },
+    "class_staff": {
+      "attributes": false,
+      "methods": false
+    },
+    "struct_club_info": {
+      "attributes": false,
+      "methods": false
+    },
+    "struct_goalkeeper": {
+      "attributes": false,
+      "methods": false
+    },
+    "struct_player_record": {
+      "attributes": false,
+      "methods": false
+    },
+    "struct_queue": {
+      "attributes": false,
+      "methods": false
+    },
+    "struct_stack": {
+      "attributes": false,
+      "methods": false
+    },
+    "struct_staff_record": {
+      "attributes": false,
+      "methods": false
+    },
+    "struct_undo_action": {
+      "attributes": false,
+      "methods": false
+    },
+    "structitem": {
+      "attributes": false,
+      "methods": false
+    },
+    "structstack_item": {
+      "attributes": false,
+      "methods": false
+    }
+  },
+  "hidden": {
+    "class_field_player": false,
+    "class_person": false,
+    "class_player": false,
+    "class_staff": false,
+    "struct_club_info": false,
+    "struct_goalkeeper": false,
+    "struct_player_record": false,
+    "struct_queue": false,
+    "struct_stack": false,
+    "struct_staff_record": false,
+    "struct_undo_action": false,
+    "structitem": false,
+    "structstack_item": false
+  },
+  "hiddenRelationTypes": [],
+  "connections": [
+    {
+      "source": "class_field_player",
+      "target": "class_person",
+      "type": "dependency",
+      "anchors": {
+        "target": {
+          "side": "bottom",
+          "offset": 0.16009549988572536
+        }
+      }
+    },
+    {
+      "source": "class_player",
+      "target": "class_person",
+      "type": "inheritance",
+      "anchors": {
+        "target": {
+          "side": "bottom",
+          "offset": 0.08487657789243108
+        }
+      }
+    },
+    {
+      "source": "class_staff",
+      "target": "class_person",
+      "type": "inheritance",
+      "anchors": {
+        "source": {
+          "side": "top",
+          "offset": 0.23032327685231435
+        },
+        "target": {
+          "side": "bottom",
+          "offset": 0.8119931957836762
+        }
+      }
+    },
+    {
+      "source": "struct_goalkeeper",
+      "target": "class_person",
+      "type": "dependency",
+      "anchors": {
+        "target": {
+          "side": "bottom",
+          "offset": 0.277102888997231
+        }
+      }
+    },
+    {
+      "source": "struct_goalkeeper",
+      "target": "class_player",
+      "type": "inheritance",
+      "anchors": {
+        "target": {
+          "side": "bottom",
+          "offset": 0.6588442203444851
+        }
+      }
+    },
+    {
+      "source": "struct_queue",
+      "target": "structitem",
+      "type": "association",
+      "anchors": {
+        "target": {
+          "side": "bottom",
+          "offset": 0.8576668665929991
+        }
+      }
+    },
+    {
+      "source": "struct_stack",
+      "target": "structstack_item",
+      "type": "association",
+      "anchors": {
+        "target": {
+          "side": "bottom",
+          "offset": 0.6342273345718036
+        }
+      }
+    },
+    {
+      "source": "struct_undo_action",
+      "target": "class_person",
+      "type": "association",
+      "anchors": {
+        "source": {
+          "side": "bottom",
+          "offset": 0.4638866741200816
+        }
+      }
+    },
+    {
+      "source": "struct_undo_action",
+      "target": "structitem",
+      "type": "association",
+      "anchors": {
+        "source": {
+          "side": "bottom",
+          "offset": 0.6812533848348108
+        },
+        "target": {
+          "side": "bottom",
+          "offset": 0.25
+        }
+      }
+    },
+    {
+      "source": "structitem",
+      "target": "structitem",
+      "type": "association",
+      "anchors": {
+        "target": {
+          "side": "bottom",
+          "offset": 0.5
+        }
+      }
+    },
+    {
+      "source": "structstack_item",
+      "target": "structstack_item",
+      "type": "association",
+      "anchors": {
+        "target": {
+          "side": "bottom",
+          "offset": 0.31321678873776454
+        }
+      }
+    }
+  ],
+  "notes": []
+}

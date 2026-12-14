@@ -1,6 +1,7 @@
 #include <iostream>
 #include <clocale>
 #include "Menu.h"
+#include "ClubService.h"
 #include <windows.h>
 
 int main()
@@ -13,21 +14,67 @@ int main()
     do
     {
         ClubInfo club;
-        initDefaultClub(club);
+        initDefaultClub(club);                                          // значения по умолчанию
         Queue<Person*> clubList;
-        Stack<UndoAction> undoStack;
+        std::stack<UndoAction> undoStack;
 
         std::cout << "\n=======================================================\n";
         std::cout << "  ИС «Сведения об игроках футбольной команды»\n";
         std::cout << "=======================================================\n";
+
+        try
+        {
+            loadClubInfo(club);                                         // чтение/автосоздание club_info.txt
+        }
+        catch (const std::exception& infoError)
+        {
+            std::cout << "Реквизиты клуба: используются значения по умолчанию ("
+                << infoError.what() << ").\n";
+        }
+
+        bool isLoaded = false;
+        try
+        {
+            loadFromBinary(clubList);                                   // загрузка сохранённой базы
+            isLoaded = true;
+            std::cout << "Состав клуба загружен из бинарных файлов.\n";
+            logAction("Загрузка состава из бинарных файлов");           // запись события в журнал
+        }
+        catch (const std::exception& binaryError)
+        {
+            clearClubList(clubList);                                    // очистка частичных данных
+            while (clubList.getBegin() != nullptr)
+                clubList.pop_front();
+            std::cout << "Бинарная база недоступна (" << binaryError.what() << ").\n";
+        }
+
+        if (!isLoaded)
+        {
+            try
+            {
+                loadFromInitText(clubList);                             // загрузка из *_init.txt
+                isLoaded = true;
+                std::cout << "Состав клуба загружен из стартовых текстовых файлов.\n";
+                logAction("Загрузка состава из стартовых текстовых файлов"); // запись в журнал
+            }
+            catch (const std::exception& textError)
+            {
+                clearClubList(clubList);                                // очистка частичных данных
+                while (clubList.getBegin() != nullptr)
+                    clubList.pop_front();
+                std::cout << "Стартовые файлы недоступны (" << textError.what() << ").\n";
+            }
+        }
+
+        if (!isLoaded)                                                  // резервный ручной ввод
+        {
+            std::cout << "Требуется ручное заполнение начального состава.\n";
+            fillClubList(clubList, club);
+            logAction("Ручное заполнение состава");                     // запись события в журнал
+        }
+
+        club.staff_count = clubList.getCount();                         // актуализация численности
         showClubInfo(club);
-
-        std::cout << "Выберите режим начального заполнения:\n";
-        std::cout << "1. Ручной ввод с клавиатуры\n";
-        std::cout << "2. Демонстрационное автозаполнение (8 персон)\n";
-        int fillMode = readIntInRange("Ваш выбор: ", 1, 2);
-
-        fillClubList(clubList, club, fillMode);
 
         int menuChoice = 0;
         do
@@ -42,8 +89,10 @@ int main()
             std::cout << "7. Многокритериальная сортировка\n";
             std::cout << "8. Финансовая сводка\n";
             std::cout << "9. Заявка на матч\n";
+            std::cout << "10. Заявка на матч в файл (match_squad.txt)\n";
+            std::cout << "11. Финансовый отчёт в файл (finance_report.txt)\n";
             std::cout << "0. Выход\n";
-            menuChoice = readIntInRange("Выберите действие: ", 0, 9);
+            menuChoice = readIntInRange("Выберите действие: ", 0, 11);
 
             if (menuChoice == 1)
             {
@@ -88,8 +137,46 @@ int main()
             {
                 showMatchSquad(clubList);                               // заявка на матч
             }
+            else if (menuChoice == 10)
+            {
+                try
+                {
+                    generateMatchSquad(clubList);                       // файл match_squad.txt
+                    std::cout << "Заявка сохранена в match_squad.txt.\n";
+                    logAction("Формирование заявки в файл match_squad.txt");
+                }
+                catch (const std::exception& reportError)
+                {
+                    std::cout << "Ошибка формирования заявки: " << reportError.what() << "\n";
+                }
+            }
+            else if (menuChoice == 11)
+            {
+                try
+                {
+                    generateFinanceReport(clubList, club);              // файл finance_report.txt
+                    std::cout << "Отчёт сохранён в finance_report.txt.\n";
+                    logAction("Формирование финансового отчёта в файл finance_report.txt");
+                }
+                catch (const std::exception& reportError)
+                {
+                    std::cout << "Ошибка формирования отчёта: " << reportError.what() << "\n";
+                }
+            }
 
         } while (menuChoice != 0);
+
+        try
+        {
+            saveToBinary(clubList);                                     // сохранение базы клуба
+            saveClubInfo(club);                                         // сохранение реквизитов
+            std::cout << "Данные клуба сохранены в файлы.\n";
+            logAction("Сохранение базы клуба");                         // запись события в журнал
+        }
+        catch (const std::exception& saveError)
+        {
+            std::cout << "Ошибка сохранения данных: " << saveError.what() << "\n";
+        }
 
         clearUndoStack(undoStack);
         clearClubList(clubList);

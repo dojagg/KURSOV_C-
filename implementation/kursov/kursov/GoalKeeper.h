@@ -1,7 +1,7 @@
 #pragma once
 #include "Player.h"
 
-struct Goalkeeper : public Player                                        // класс вратаря команды
+class Goalkeeper : public Player                                       // класс вратаря команды
 {
 private:
     int concededGoals;                                                  // количество пропущенных мячей
