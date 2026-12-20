@@ -108,7 +108,7 @@ template <class T>
 void Queue<T>::pop_front()                                              // Удаление элемента из начала очереди
 {
     if (this->head == nullptr)
-        throw ContainerException(201, "Попытка извлечения из пустой очереди");
+        throw ContainerException(CONTAINER_EMPTY_FRONT, "Попытка извлечения из пустой очереди");
 
     item<T>* temp = this->head->next;
     delete this->head;
@@ -126,14 +126,15 @@ template <class T>
 void Queue<T>::pop_back()                                               // Удаление элемента из конца очереди
 {
     if (this->tail == nullptr)
-        throw ContainerException(202, "Попытка извлечения из пустой очереди с конца");
+        throw ContainerException(CONTAINER_EMPTY_BACK, "Попытка извлечения из пустой очереди с конца");
 
     item<T>* temp = this->tail->prev;
     delete this->tail;
     this->tail = temp;
 
     if (this->tail != nullptr)
-        this->tail->next = nullptr;    else
+        this->tail->next = nullptr;
+    else
         this->head = nullptr;
 
     this->count--;

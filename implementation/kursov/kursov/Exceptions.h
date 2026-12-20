@@ -1,38 +1,67 @@
 #pragma once
 #include <exception>
 
-class InputException : public std::exception                      // исключение ошибочного пользовательского ввода
+enum ErrorCode                                                          // коды ошибок программы
 {
-private:
-    int errorCode;                                                      // числовой код ошибки ввода
-    char message[128];                                                  // текст сообщения об ошибке
+    INPUT_EMPTY = 1,                                                    // пустая строка ввода
+    INPUT_INVALID_CHARS,                                                // недопустимые символы
+    INPUT_TOO_LONG,                                                     // слишком длинная строка
+    INPUT_INVALID_NUMBER,                                               // некорректное число
+    INPUT_OUT_OF_RANGE,                                                 // значение вне диапазона
+    INPUT_INVALID_DATE,                                                 // некорректная дата
+    INPUT_INVALID_ROLE,                                                 // недопустимая роль
+    INPUT_DUPLICATE_ID,                                                 // повторяющийся ID
+    INPUT_DUPLICATE_NUMBER,                                             // занятый игровой номер
+    INPUT_BUDGET_EXCEEDED,                                              // превышен бюджет
+    INPUT_NULL_ARGUMENT,                                                // нулевой указатель
+    INPUT_INVALID_FORMAT,                                               // ошибка формата записи
+    INPUT_EOF,                                                          // конец ввода
+    FILE_OPEN = 101,                                                    // ошибка открытия файла
+    FILE_READ,                                                          // ошибка чтения файла
+    FILE_FORMAT,                                                        // ошибка формата файла
+    FILE_WRITE,                                                         // ошибка записи файла
+    CONTAINER_EMPTY_FRONT = 201,                                        // извлечение из пустого начала
+    CONTAINER_EMPTY_BACK                                                // извлечение из пустого конца
+};
+
+class Exception : public std::exception                                 // базовое исключение курсовой работы
+{
+protected:
+    int errorCode;                                                      // числовой код ошибки
+    char message[80];                                                   // текст сообщения об ошибке
 
 public:
-    InputException(int code, const char* text);                         // конструктор с кодом и сообщением
+    Exception(int code, const char* text);                              // конструктор с кодом и сообщением
     const char* what() const noexcept override;                         // текст ошибки для вывода
     int getCode() const noexcept;                                       // получение кода ошибки
 };
 
-class FileException : public std::exception                       // исключение ошибок файлового обмена
+class InputException : public Exception                                 // исключение ошибок пользовательского ввода
 {
 private:
-    int errorCode;                                                      // числовой код файловой ошибки
-    char message[128];                                                  // текст сообщения об ошибке
+    char field[32];                                                     // имя поля, где возникла ошибка
 
 public:
-    FileException(int code, const char* text);                          // конструктор с кодом и сообщением
-    const char* what() const noexcept override;                         // текст ошибки для вывода
-    int getCode() const noexcept;                                       // получение кода ошибки
+    InputException(int code, const char* text, const char* fieldName = ""); // конструктор с полем
+    const char* getField() const noexcept;                              // получение имени поля
 };
 
-class ContainerException : public std::exception                  // исключение ошибок работы контейнера
+class FileException : public Exception                                  // исключение ошибок файлового обмена
 {
 private:
-    int errorCode;                                                      // числовой код ошибки контейнера
-    char message[128];                                                  // текст сообщения об ошибке
+    char fileName[260];                                                 // имя файла, где возникла ошибка
 
 public:
-    ContainerException(int code, const char* text);                     // конструктор с кодом и сообщением
-    const char* what() const noexcept override;                         // текст ошибки для вывода
-    int getCode() const noexcept;                                       // получение кода ошибки
+    FileException(int code, const char* text, const char* fileNameValue = ""); // конструктор с файлом
+    const char* getFileName() const noexcept;                           // получение имени файла
+};
+
+class ContainerException : public Exception                             // исключение ошибок контейнера
+{
+private:
+    int index;                                                          // индекс проблемного элемента
+
+public:
+    ContainerException(int code, const char* text, int indexValue = -1); // конструктор с индексом
+    int getIndex() const noexcept;                                      // получение индекса
 };

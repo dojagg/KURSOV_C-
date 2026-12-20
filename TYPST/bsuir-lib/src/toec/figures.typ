@@ -1,6 +1,6 @@
 #let lab-figure(
   body,
-  caption: none,
+  caption: 1cm,
   above: 0em,
   ..args // собираем остальные аргументы
 ) = {

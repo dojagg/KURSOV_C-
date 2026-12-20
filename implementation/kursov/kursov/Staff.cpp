@@ -1,4 +1,5 @@
 #include "Staff.h"
+#include "Validation.h"
 #include <cstring>
 #include <iomanip>
 
@@ -10,45 +11,41 @@ Staff::Staff() : Person()                                               // конст
 
 Staff::Staff(int id, const char* surname, const char* name, int age, double salary,
     const char* contractEnd, const char* role, const char* title)       // параметризованный конструктор
-    : Person(id, surname, name, age, salary, contractEnd)               // передача параметров в базовый конструктор
+    : Person(id, surname, name, age, salary, contractEnd)
 {
-    this->setRole(role);                                                // копирование категории
-    this->setTitle(title);                                              // копирование должности
+    this->setRole(role);                                                // проверка и копирование категории
+    this->setTitle(title);                                              // проверка и копирование должности
 }
 
 Staff::Staff(const Staff& other)                                       // конструктор копирования
-    : Person(other)                                                     // копирование базовых полей
+    : Person(other)
 {
-    this->setRole(other.role);                                          // копирование категории
-    this->setTitle(other.title);                                        // копирование должности
+    strncpy_s(this->role, other.role, _TRUNCATE);                       // копирование категории
+    strncpy_s(this->title, other.title, _TRUNCATE);                     // копирование должности
 }
 
 Staff::~Staff() {}                                                      // деструктор сотрудника
 
 const char* Staff::getRole() const                                      // получение категории
 {
-    return this->role;                                                  // возврат указателя на строку
+    return this->role;
 }
 
 const char* Staff::getTitle() const                                     // получение должности
 {
-    return this->title;                                                 // возврат указателя на строку
+    return this->title;
 }
 
 void Staff::setRole(const char* role)                                   // установка категории
 {
-    if (role != nullptr)
-        strncpy_s(this->role, STR_LEN, role, _TRUNCATE);                // безопасное копирование строки
-    else
-        this->role[0] = '\0';                                           // защита от нулевого указателя
+    validation::checkRole(role, "role");
+    strncpy_s(this->role, role, _TRUNCATE);
 }
 
 void Staff::setTitle(const char* title)                                 // установка должности
 {
-    if (title != nullptr)
-        strncpy_s(this->title, STR_LEN, title, _TRUNCATE);              // безопасное копирование строки
-    else
-        this->title[0] = '\0';                                          // защита от нулевого указателя
+    validation::checkTitleText(title, "title");
+    strncpy_s(this->title, title, _TRUNCATE);
 }
 
 void Staff::printHeader()                                               // заголовок таблицы персонала
@@ -68,26 +65,10 @@ void Staff::printHeader()                                               // загол
     std::cout << "\n";
 }
 
-std::ostream& operator<<(std::ostream& os, const Staff& staff)          // вывод сотрудника в поток
-{
-    os << static_cast<const Person&>(staff)
-        << std::setw(12) << staff.role
-        << staff.title << "\n";
-    return os;
-}
-
-std::istream& operator>>(std::istream& is, Staff& staff)                // ввод сотрудника из потока
-{
-    is >> static_cast<Person&>(staff);
-    is.getline(staff.role, STR_LEN);
-    is.getline(staff.title, STR_LEN);
-    return is;
-}
-
 void Staff::printInfo() const                                           // вывод сведений о сотруднике
 {
-    Person::printInfo();                                                // вызов вывода базовых полей
-    std::cout << std::setw(12) << this->role                            // категория
-        << this->title                                                  // должность
-        << std::endl;                                                   // завершение строки таблицы
+    Person::printInfo();
+    std::cout << std::setw(12) << this->role
+        << this->title
+        << std::endl;
 }

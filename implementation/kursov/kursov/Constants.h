@@ -17,11 +17,10 @@ const int MAX_ASSISTS = 1000;                                           // макси
 const int MAX_CONCEDED = 1000;                                          // максимальное количество пропущенных м€чей
 const int MAX_SAVES = 5000;                                             // максимальное количество отраженных ударов
 
+const int FILE_PATH_LEN = 260;                                          // максимальна€ длина пути к файлу
 const char CLUB_INFO_FILE[] = "club_info.txt";                          // файл реквизитов клуба
-const char STAFF_INIT_FILE[] = "staff_init.txt";                        // стартовый файл сотрудников
-const char PLAYERS_INIT_FILE[] = "players_init.txt";                    // стартовый файл игроков
-const char STAFF_BIN_FILE[] = "staff.bin";                              // бинарный файл сотрудников
-const char PLAYERS_BIN_FILE[] = "players.bin";                          // бинарный файл игроков
+const char CLUB_INIT_FILE[] = "club_init.txt";                          // текстовый файл базы персон
+const char CLUB_BIN_FILE[] = "club_data.bin";                           // бинарный файл базы персон
 const char LOG_FILE[] = "logs.txt";                                     // файл системного журнала
 const char MATCH_SQUAD_FILE[] = "match_squad.txt";                      // файл за€вки на матч
 const char FINANCE_REPORT_FILE[] = "finance_report.txt";                // файл финансового отчета

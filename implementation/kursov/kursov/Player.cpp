@@ -1,4 +1,6 @@
 #include "Player.h"
+#include "Validation.h"
+#include <cstring>
 #include <iomanip>
 
 Player::Player() : Person()                                             // конструктор по умолчанию
@@ -10,15 +12,15 @@ Player::Player() : Person()                                             // конст
 
 Player::Player(int id, const char* surname, const char* name, int age, double salary,
     const char* contractEnd, int number, int matches, bool isInjured)   // параметризованный конструктор
-    : Person(id, surname, name, age, salary, contractEnd)               // передача общих полей в базу
+    : Person(id, surname, name, age, salary, contractEnd)
 {
-    this->number = number;                                              // сохранение игрового номера
-    this->matches = matches;                                            // сохранение числа матчей
-    this->isInjured = isInjured;                                        // сохранение статуса здоровья
+    this->setNumber(number);
+    this->setMatches(matches);
+    this->setIsInjured(isInjured);
 }
 
 Player::Player(const Player& other)                                    // конструктор копирования
-    : Person(other)                                                     // копирование базовых полей
+    : Person(other)
 {
     this->number = other.number;                                        // игровой номер
     this->matches = other.matches;                                      // количество матчей
@@ -29,40 +31,42 @@ Player::~Player() {}                                                    // дестр
 
 int Player::getNumber() const                                           // получение игрового номера
 {
-    return this->number;                                                // возврат значения поля
+    return this->number;
 }
 
 int Player::getMatches() const                                          // получение количества матчей
 {
-    return this->matches;                                               // возврат значения поля
+    return this->matches;
 }
 
 bool Player::getIsInjured() const                                       // получение статуса здоровья
 {
-    return this->isInjured;                                             // возврат значения поля
+    return this->isInjured;
 }
 
 void Player::setNumber(int number)                                      // установка игрового номера
 {
-    this->number = number;                                              // сохранение нового значения
+    validation::checkRange(number, MIN_NUMBER, MAX_NUMBER, "number");
+    this->number = number;
 }
 
 void Player::setMatches(int matches)                                    // установка количества матчей
 {
-    this->matches = matches;                                            // сохранение нового значения
+    validation::checkRange(matches, 0, MAX_MATCHES, "matches");
+    this->matches = matches;
 }
 
 void Player::setIsInjured(bool status)                                  // установка статуса здоровья
 {
-    this->isInjured = status;                                           // сохранение нового значения
+    this->isInjured = status;
 }
 
 void Player::printInfo() const                                          // вывод общих сведений об игроке
 {
-    Person::printInfo();                                                // печать базовых данных персоны
-    std::cout << std::setw(6) << this->number                           // игровой номер
-        << std::setw(6) << this->matches                                // количество матчей
-        << std::setw(12) << (this->isInjured ? "Травмирован" : "Здоров"); // статус здоровья
+    Person::printInfo();
+    std::cout << std::setw(6) << this->number
+        << std::setw(6) << this->matches
+        << std::setw(12) << (this->isInjured ? "Травмирован" : "Здоров");
 }
 
 void Player::printHeader(bool isGoalkeeper)                             // заголовок таблицы игроков
@@ -85,20 +89,4 @@ void Player::printHeader(bool isGoalkeeper)                             // загол
     for (int i = 0; i < 126; i++)
         std::cout << '-';
     std::cout << "\n";
-}
-
-std::ostream& operator<<(std::ostream& os, const Player& player)        // вывод игрока в поток
-{
-    os << static_cast<const Person&>(player)
-        << std::setw(6) << player.number
-        << std::setw(6) << player.matches
-        << std::setw(12) << (player.isInjured ? "Травмирован" : "Здоров");
-    return os;
-}
-
-std::istream& operator>>(std::istream& is, Player& player)              // ввод игрока из потока
-{
-    is >> static_cast<Person&>(player);
-    is >> player.number >> player.matches >> player.isInjured;
-    return is;
 }

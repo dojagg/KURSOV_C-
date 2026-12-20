@@ -1,56 +1,55 @@
 #include "Exceptions.h"
 #include <cstring>
 
-InputException::InputException(int code, const char* text)            // создание исключения ввода
+Exception::Exception(int code, const char* text) : errorCode(code)      // создание базового исключения
 {
-    this->errorCode = code;
     this->message[0] = '\0';
     if (text != nullptr)
         strncpy_s(this->message, text, _TRUNCATE);
 }
 
-const char* InputException::what() const noexcept                     // возврат сообщения об ошибке ввода
+const char* Exception::what() const noexcept                            // возврат сообщения об ошибке
 {
     return this->message;
 }
 
-int InputException::getCode() const noexcept                          // возврат кода ошибки ввода
+int Exception::getCode() const noexcept                                 // возврат кода ошибки
 {
     return this->errorCode;
 }
 
-FileException::FileException(int code, const char* text)               // создание файлового исключения
+InputException::InputException(int code, const char* text, const char* fieldName) // создание исключения ввода
+    : Exception(code, text)
 {
-    this->errorCode = code;
-    this->message[0] = '\0';
-    if (text != nullptr)
-        strncpy_s(this->message, text, _TRUNCATE);
+    this->field[0] = '\0';
+    if (fieldName != nullptr)
+        strncpy_s(this->field, fieldName, _TRUNCATE);
 }
 
-const char* FileException::what() const noexcept                      // возврат сообщения о файловой ошибке
+const char* InputException::getField() const noexcept                   // возврат имени поля
 {
-    return this->message;
+    return this->field;
 }
 
-int FileException::getCode() const noexcept                           // возврат кода файловой ошибки
+FileException::FileException(int code, const char* text, const char* fileNameValue) // создание файлового исключения
+    : Exception(code, text)
 {
-    return this->errorCode;
+    this->fileName[0] = '\0';
+    if (fileNameValue != nullptr)
+        strncpy_s(this->fileName, fileNameValue, _TRUNCATE);
 }
 
-ContainerException::ContainerException(int code, const char* text)     // создание исключения контейнера
+const char* FileException::getFileName() const noexcept                 // возврат имени файла
 {
-    this->errorCode = code;
-    this->message[0] = '\0';
-    if (text != nullptr)
-        strncpy_s(this->message, text, _TRUNCATE);
+    return this->fileName;
 }
 
-const char* ContainerException::what() const noexcept                 // возврат сообщения об ошибке контейнера
+ContainerException::ContainerException(int code, const char* text, int indexValue) // создание исключения контейнера
+    : Exception(code, text), index(indexValue)
 {
-    return this->message;
 }
 
-int ContainerException::getCode() const noexcept                      // возврат кода ошибки контейнера
+int ContainerException::getIndex() const noexcept                       // возврат индекса элемента
 {
-    return this->errorCode;
+    return this->index;
 }

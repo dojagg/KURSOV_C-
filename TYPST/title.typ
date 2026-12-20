@@ -33,16 +33,16 @@
   ).value
 
   args.discipline = fetch-field(
-    args.at("discipline", default: "Программирование на\nязыках высокого уровня"),
+    args.at("discipline", default: "Программирование на языках высокого уровня"),
     ("value*",),
     hint: "дисциплины"
   ).value
 
-  args.approver = fetch-field(
-    args.at("approver", default: (name: "А. М. Ковальчук")),
-    ("name*",),
-    hint: "допускающего к защите"
-  )
+  // args.approver = fetch-field(
+  //   args.at("approver", default: (name: "А. М. Ковальчук")),
+  //   ("name*",),
+  //   hint: "допускающего к защите"
+  // )
 
   args.work = fetch-field(
     args.at("work", default: (
@@ -60,7 +60,7 @@
   )
 
   args.manager = fetch-field(
-    args.at("manager", default: (name: "А. М. Ковальчук")),
+    args.at("manager", default: (name: "старший преподаватель Ковальчук А. М.")),
     ("name*",),
     hint: "руководителя"
   )
@@ -120,24 +120,24 @@
 
   v(2fr)
 
-  align(right)[
-    #block(width: 6.5cm, align(left)[
-      К ЗАЩИТЕ ДОПУСТИТЬ \
-      #grid(
-        columns: (1fr, auto),
-        align: bottom,
-        column-gutter: 0.5em,
-        line(length: 100%, stroke: 0.5pt),
-        approver.name
-      )
-    ])
-  ]
+  // align(right)[
+  //   #block(width: 6.5cm, align(left)[
+  //     К ЗАЩИТЕ ДОПУСТИТЬ \
+  //     #grid(
+  //       columns: (1fr, auto),
+  //       align: bottom,
+  //       column-gutter: 0.5em,
+  //       line(length: 100%, stroke: 0.5pt),
+  //       approver.name
+  //     )
+  //   ])
+  // ]
 
-  v(2fr)
+  v(1fr)
 
   align(center)[
     ПОЯСНИТЕЛЬНАЯ ЗАПИСКА \
-    к курсовой работе \
+    к курсовому проекту \
     на тему \
     \
     #upper(work.topic) \
@@ -145,19 +145,16 @@
     #work.code
   ]
 
-  v(3fr)
+ v(2fr)
 
-  pad(right: 1cm)[
-    #grid(
-      columns: (1fr, auto),
-      row-gutter: 2em,
+  pad(left: 9.8cm)[
+    #box(width: 8cm)[
 
-      [Студент],
-      [#student.name \ (гр. #student.group)],
-
-      [Руководитель],
-      [#manager.name]
-    )
+        Студент: гр. #student.group #student.name \ \
+        //#v(1cm)
+        Руководитель: #manager.name
+      
+    ]
   ]
 
   v(2fr)

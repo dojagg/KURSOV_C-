@@ -30,7 +30,7 @@
     },
     "orthogonalEdges": true,
     "edgeMergeTargets": true,
-    "edgeEditable": false,
+    "edgeEditable": true,
     "edgeClearance": 12.0,
     "edgePortSpacing": 20.0,
     "edgeBendPenalty": 24.0,
@@ -48,53 +48,113 @@
     "showMethodReturnType": true
   },
   "positions": {
+    "class_container_exception": {
+      "x": -1728.0287659909134,
+      "y": 1057.9701634242583
+    },
     "class_field_player": {
-      "x": -1871.2894337726816,
-      "y": 448.2740325720755
+      "x": -1997.161791975219,
+      "y": 518.2511641128614
+    },
+    "class_file": {
+      "x": 17.39029351364519,
+      "y": 420.6170780652492
+    },
+    "class_file_bin": {
+      "x": 109.76931792927736,
+      "y": 849.0277805887582
+    },
+    "class_file_exception": {
+      "x": -2055.065312037162,
+      "y": -188.4272902355937
+    },
+    "class_file_txt": {
+      "x": 461.5347116234148,
+      "y": 852.0984178454211
+    },
+    "class_goalkeeper": {
+      "x": -903.534682186872,
+      "y": 605.6084499063124
+    },
+    "class_input_exception": {
+      "x": -1364.471190987261,
+      "y": 1056.155190453842
+    },
+    "class_line_tokenizer": {
+      "x": -1039.7562231847692,
+      "y": 1057.1390557961925
     },
     "class_person": {
-      "x": -682.8793934885402,
-      "y": -440.6455550637305
+      "x": -710.603130410487,
+      "y": -746.4281029097494
     },
     "class_player": {
-      "x": -1098.7268557743953,
-      "y": 80.56964930329616
+      "x": -1283.1015251534136,
+      "y": 41.00254438930821
     },
     "class_staff": {
-      "x": -219.6944832054138,
-      "y": 78.86248517820152
+      "x": -435.9788398803788,
+      "y": 44.551141837401346
     },
     "struct_club_info": {
-      "x": -1641.6905256321645,
-      "y": -414.285446554376
+      "x": -2029.9460605015704,
+      "y": 191.74139441157757
+    },
+    "struct_finance_stats": {
+      "x": -1461.8323820953103,
+      "y": -127.5851189379846
     },
     "struct_goalkeeper": {
       "x": -783.4534189574777,
       "y": 448.9252593416668
     },
+    "struct_goalkeeper_query": {
+      "x": -853.5151523137861,
+      "y": 927.7283598416026
+    },
+    "struct_person_fields": {
+      "x": -2022.194574677976,
+      "y": 1051.592549285244
+    },
     "struct_player_record": {
-      "x": -1365.6759530799195,
-      "y": -411.08766440442133
+      "x": -1764.600662750213,
+      "y": -193.3905476549853
+    },
+    "struct_position_query": {
+      "x": -1519.4958919974115,
+      "y": 872.9408621409306
     },
     "struct_queue": {
-      "x": 639.8478742093919,
-      "y": 77.25082789232434
+      "x": 531.2866698979321,
+      "y": 295.821160747464
+    },
+    "struct_queue_iterator": {
+      "x": 480.52767932151505,
+      "y": -19.60555636074247
+    },
+    "struct_role_query": {
+      "x": -292.0582822932969,
+      "y": 424.0594223396797
     },
     "struct_stack": {
       "x": -1809.2774000003085,
       "y": 8.424818956492643
     },
     "struct_staff_record": {
-      "x": -1569.266182442775,
-      "y": 46.683170929635736
+      "x": -1766.742486858146,
+      "y": 198.88614899256712
+    },
+    "struct_surname_query": {
+      "x": -1181.7784248281764,
+      "y": -200.9804192016923
     },
     "struct_undo_action": {
-      "x": 42.3275249023572,
-      "y": -174.3041630880162
+      "x": -65.17716450535812,
+      "y": -476.023033562944
     },
     "structitem": {
-      "x": 597.869138518175,
-      "y": -173.00673485079278
+      "x": 404.52492817236646,
+      "y": -274.9858358427856
     },
     "structstack_item": {
       "x": -1810.6809569593636,
@@ -102,7 +162,39 @@
     }
   },
   "collapsed": {
+    "class_container_exception": {
+      "attributes": false,
+      "methods": false
+    },
     "class_field_player": {
+      "attributes": false,
+      "methods": false
+    },
+    "class_file": {
+      "attributes": false,
+      "methods": false
+    },
+    "class_file_bin": {
+      "attributes": false,
+      "methods": false
+    },
+    "class_file_exception": {
+      "attributes": false,
+      "methods": false
+    },
+    "class_file_txt": {
+      "attributes": false,
+      "methods": false
+    },
+    "class_goalkeeper": {
+      "attributes": false,
+      "methods": false
+    },
+    "class_input_exception": {
+      "attributes": false,
+      "methods": false
+    },
+    "class_line_tokenizer": {
       "attributes": false,
       "methods": false
     },
@@ -122,7 +214,19 @@
       "attributes": false,
       "methods": false
     },
+    "struct_finance_stats": {
+      "attributes": false,
+      "methods": false
+    },
     "struct_goalkeeper": {
+      "attributes": false,
+      "methods": false
+    },
+    "struct_goalkeeper_query": {
+      "attributes": false,
+      "methods": false
+    },
+    "struct_person_fields": {
       "attributes": false,
       "methods": false
     },
@@ -130,7 +234,19 @@
       "attributes": false,
       "methods": false
     },
+    "struct_position_query": {
+      "attributes": false,
+      "methods": false
+    },
     "struct_queue": {
+      "attributes": false,
+      "methods": false
+    },
+    "struct_queue_iterator": {
+      "attributes": false,
+      "methods": false
+    },
+    "struct_role_query": {
       "attributes": false,
       "methods": false
     },
@@ -139,6 +255,10 @@
       "methods": false
     },
     "struct_staff_record": {
+      "attributes": false,
+      "methods": false
+    },
+    "struct_surname_query": {
       "attributes": false,
       "methods": false
     },
@@ -156,16 +276,31 @@
     }
   },
   "hidden": {
+    "class_container_exception": false,
     "class_field_player": false,
+    "class_file": false,
+    "class_file_bin": false,
+    "class_file_exception": false,
+    "class_file_txt": false,
+    "class_goalkeeper": false,
+    "class_input_exception": false,
+    "class_line_tokenizer": false,
     "class_person": false,
     "class_player": false,
     "class_staff": false,
     "struct_club_info": false,
+    "struct_finance_stats": false,
     "struct_goalkeeper": false,
+    "struct_goalkeeper_query": false,
+    "struct_person_fields": false,
     "struct_player_record": false,
+    "struct_position_query": false,
     "struct_queue": false,
+    "struct_queue_iterator": false,
+    "struct_role_query": false,
     "struct_stack": false,
     "struct_staff_record": false,
+    "struct_surname_query": false,
     "struct_undo_action": false,
     "structitem": false,
     "structstack_item": false
@@ -180,32 +315,6 @@
         "target": {
           "side": "bottom",
           "offset": 0.16009549988572536
-        }
-      }
-    },
-    {
-      "source": "class_player",
-      "target": "class_person",
-      "type": "inheritance",
-      "anchors": {
-        "target": {
-          "side": "bottom",
-          "offset": 0.08487657789243108
-        }
-      }
-    },
-    {
-      "source": "class_staff",
-      "target": "class_person",
-      "type": "inheritance",
-      "anchors": {
-        "source": {
-          "side": "top",
-          "offset": 0.23032327685231435
-        },
-        "target": {
-          "side": "bottom",
-          "offset": 0.8119931957836762
         }
       }
     },
@@ -232,17 +341,6 @@
       }
     },
     {
-      "source": "struct_queue",
-      "target": "structitem",
-      "type": "association",
-      "anchors": {
-        "target": {
-          "side": "bottom",
-          "offset": 0.8576668665929991
-        }
-      }
-    },
-    {
       "source": "struct_stack",
       "target": "structstack_item",
       "type": "association",
@@ -254,6 +352,154 @@
       }
     },
     {
+      "source": "structstack_item",
+      "target": "structstack_item",
+      "type": "association",
+      "anchors": {
+        "target": {
+          "side": "bottom",
+          "offset": 0.31321678873776454
+        }
+      }
+    },
+    {
+      "source": "class_file",
+      "target": "struct_queue",
+      "type": "dependency",
+      "anchors": {
+        "target": {
+          "side": "bottom",
+          "offset": 0.5
+        }
+      }
+    },
+    {
+      "source": "class_file_bin",
+      "target": "class_file",
+      "type": "inheritance",
+      "anchors": {
+        "source": {
+          "side": "top",
+          "offset": 0.31577738099465985
+        }
+      }
+    },
+    {
+      "source": "class_file_bin",
+      "target": "struct_queue",
+      "type": "dependency",
+      "anchors": {
+        "target": {
+          "side": "bottom",
+          "offset": 0.19033025691312264
+        }
+      }
+    },
+    {
+      "source": "class_file_txt",
+      "target": "class_file",
+      "type": "inheritance",
+      "anchors": {
+        "source": {
+          "side": "top",
+          "offset": 0.2831595521786608
+        },
+        "target": {
+          "side": "bottom",
+          "offset": 0.8344100402721422
+        }
+      }
+    },
+    {
+      "source": "class_file_txt",
+      "target": "struct_queue",
+      "type": "dependency",
+      "anchors": {
+        "source": {
+          "side": "top",
+          "offset": 0.75
+        },
+        "target": {
+          "side": "bottom",
+          "offset": 0.6337668255588282
+        }
+      }
+    },
+    {
+      "source": "class_goalkeeper",
+      "target": "class_player",
+      "type": "inheritance",
+      "anchors": {
+        "target": {
+          "side": "bottom",
+          "offset": 0.5786667664109147
+        }
+      }
+    },
+    {
+      "source": "class_player",
+      "target": "class_person",
+      "type": "inheritance",
+      "anchors": {
+        "target": {
+          "side": "bottom",
+          "offset": 0.4631368382732312
+        }
+      }
+    },
+    {
+      "source": "class_staff",
+      "target": "class_person",
+      "type": "inheritance",
+      "anchors": {
+        "source": {
+          "side": "top",
+          "offset": 0.23032327685231435
+        },
+        "target": {
+          "side": "bottom",
+          "offset": 0.650914333929043
+        }
+      }
+    },
+    {
+      "source": "struct_finance_stats",
+      "target": "class_person",
+      "type": "association",
+      "anchors": {
+        "target": {
+          "side": "bottom",
+          "offset": 0.25
+        }
+      }
+    },
+    {
+      "source": "struct_queue",
+      "target": "structitem",
+      "type": "association",
+      "anchors": {
+        "source": {
+          "side": "top",
+          "offset": 0.06663387698822598
+        },
+        "target": {
+          "side": "bottom",
+          "offset": 0.392849243955964
+        }
+      }
+    },
+    {
+      "source": "struct_surname_query",
+      "target": "class_person",
+      "type": "dependency",
+      "anchors": {
+        "target": {
+          "side": "bottom",
+          "offset": 0.05192798964946176
+        }
+      }
+    },
+    {
       "source": "struct_undo_action",
       "target": "class_person",
       "type": "association",
@@ -261,6 +507,10 @@
         "source": {
           "side": "bottom",
           "offset": 0.4638866741200816
+        },
+        "target": {
+          "side": "bottom",
+          "offset": 0.8957380919569664
         }
       }
     },
@@ -286,18 +536,7 @@
       "anchors": {
         "target": {
           "side": "bottom",
-          "offset": 0.5
-        }
-      }
-    },
-    {
-      "source": "structstack_item",
-      "target": "structstack_item",
-      "type": "association",
-      "anchors": {
-        "target": {
-          "side": "bottom",
-          "offset": 0.31321678873776454
+          "offset": 0.7075160779458621
         }
       }
     }

@@ -757,22 +757,19 @@
       <text
          id="text77"
          xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,190.70477,390.321)"><tspan
+         transform="matrix(1.3333333,0,0,1.3333333,172.55536,396.44421)"><tspan
            id="tspan77"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
-           y="0">cur =</tspan></text>
+           y="0">it = list.begin()</tspan></text>
     </g>
     <g
        id="g78">
-      <text
-         id="text78"
-         xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,173.63316,402.56743)"><tspan
-           id="tspan78"
-           style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
-           x="0"
-           y="0">list.getBegin()</tspan></text>
+      <path
+         id="path78"
+         d="M 0,0 V 38"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,170.59528,368.02107)" />
     </g>
     <g
        id="g79">
@@ -780,68 +777,64 @@
          id="path79"
          d="M 0,0 V 38"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,170.59528,368.02107)" />
+         transform="matrix(1.3333333,0,0,1.3333333,230.32861,368.02107)" />
     </g>
     <g
        id="g80">
-      <path
-         id="path80"
-         d="M 0,0 V 38"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,230.32861,368.02107)" />
+      <text
+         id="text80"
+         xml:space="preserve"
+         transform="matrix(1.3333333,0,0,1.3333333,112.80681,385.24435)"><tspan
+           id="tspan80"
+           style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
+           x="0"
+           y="0">Иниц. </tspan></text>
     </g>
     <g
        id="g81">
       <text
          id="text81"
          xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,112.80681,379.82093)"><tspan
+         transform="matrix(1.3333333,0,0,1.3333333,97.72822,396.09107)"><tspan
            id="tspan81"
            style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
-           y="0">Иниц. </tspan></text>
+           dx="0 0 0 0 0 -0.16044922 -0.081738278"
+           y="0">итератора</tspan></text>
     </g>
     <g
        id="g82">
       <text
          id="text82"
          xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,98.838247,390.66768)"><tspan
+         transform="matrix(1.3333333,0,0,1.3333333,104.39241,406.93787)"><tspan
            id="tspan82"
-           style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
-           x="0"
-           dx="0 0 -0.093847662 0 0 -0.16044922"
-           y="0">указателя</tspan></text>
-    </g>
-    <g
-       id="g83">
-      <text
-         id="text83"
-         xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,98.38212,401.51453)"><tspan
-           id="tspan83"
-           style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
-           x="0"
-           dx="0 0 0 0 0 -0.24824218 0 0.05449219"
-           y="0">на начало</tspan></text>
-    </g>
-    <g
-       id="g84">
-      <text
-         id="text84"
-         xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,104.39241,412.3612)"><tspan
-           id="tspan84"
            style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 -0.16044922 0 0 0 -0.081738278"
            y="0">очереди</tspan></text>
     </g>
     <g
+       id="g83">
+      <path
+         id="path83"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,139.12861,369.3544)" />
+    </g>
+    <g
+       id="g84">
+      <path
+         id="path84"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,139.12861,417.3544)" />
+    </g>
+    <g
        id="g85">
       <path
          id="path85"
-         d="M 0,0 H -3.5"
+         d="M 0,0 V 36"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,139.12861,369.3544)" />
     </g>
@@ -849,235 +842,235 @@
        id="g86">
       <path
          id="path86"
-         d="M 0,0 H -3.5"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,139.12861,417.3544)" />
-    </g>
-    <g
-       id="g87">
-      <path
-         id="path87"
-         d="M 0,0 V 36"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,139.12861,369.3544)" />
-    </g>
-    <g
-       id="g88">
-      <path
-         id="path88"
          d="M 0,0 H 18"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.8, 2;stroke-dashoffset:0;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,139.12861,393.3544)" />
     </g>
     <g
-       id="g89">
+       id="g87">
       <path
-         id="path89"
+         id="path87"
          d="M 0,0 V 20"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,200.46193,418.68773)" />
     </g>
     <g
-       id="g90">
+       id="g88">
       <path
-         id="path90"
+         id="path88"
          d="M 0,0 H 5 L 2.5,3.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,197.1286,440.68771)" />
     </g>
     <g
-       id="g91">
+       id="g89">
       <path
-         id="path91"
+         id="path89"
          d="M 28,0 56,19 28,38 0,19 Z"
          style="fill:#ffffff icc-color(sRGB, 1, 1, 1);fill-opacity:1;fill-rule:nonzero;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,163.12861,445.35437)" />
+    </g>
+    <g
+       id="g90">
+      <text
+         id="text90"
+         xml:space="preserve"
+         transform="matrix(1.3333333,0,0,1.3333333,192.51629,467.65437)"><tspan
+           id="tspan90"
+           style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
+           x="0"
+           y="0">it !=</tspan></text>
+    </g>
+    <g
+       id="g91">
+      <text
+         id="text91"
+         xml:space="preserve"
+         transform="matrix(1.3333333,0,0,1.3333333,181.67223,479.90072)"><tspan
+           id="tspan91"
+           style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
+           x="0"
+           y="0">list.end()?</tspan></text>
     </g>
     <g
        id="g92">
       <text
          id="text92"
          xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,189.15073,467.65437)"><tspan
-           id="tspan92"
-           style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
-           x="0"
-           y="0">cur !=</tspan></text>
-    </g>
-    <g
-       id="g93">
-      <text
-         id="text93"
-         xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,185.94696,479.90072)"><tspan
-           id="tspan93"
-           style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
-           x="0"
-           y="0">nullptr?</tspan></text>
-    </g>
-    <g
-       id="g94">
-      <text
-         id="text94"
-         xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,123.12861,464.426)"><tspan
-           id="tspan94"
+           id="tspan92"
            style="font-variant:normal;font-weight:normal;font-size:6.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">Да</tspan></text>
     </g>
     <g
-       id="g95">
+       id="g93">
       <path
-         id="path95"
+         id="path93"
          d="M 0,0 H 74"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,64.461947,470.68771)" />
     </g>
     <g
-       id="g96">
+       id="g94">
       <path
-         id="path96"
+         id="path94"
          d="M 0,0 V 320"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,64.461947,44.021067)" />
     </g>
     <g
-       id="g97">
+       id="g95">
       <path
-         id="path97"
+         id="path95"
          d="M 0,0 H 318"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,64.461947,44.021067)" />
     </g>
     <g
-       id="g98">
+       id="g96">
       <path
-         id="path98"
+         id="path96"
          d="M 0,0 V 11"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,488.46196,44.021067)" />
     </g>
     <g
-       id="g99">
+       id="g97">
       <path
-         id="path99"
+         id="path97"
          d="M 0,0 H 5 L 2.5,3.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,485.12863,54.021067)" />
     </g>
     <g
-       id="g100">
+       id="g98">
       <text
-         id="text100"
+         id="text98"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,207.1286,505.75933)"><tspan
-           id="tspan100"
+           id="tspan98"
            style="font-variant:normal;font-weight:normal;font-size:6.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">Нет</tspan></text>
     </g>
     <g
-       id="g101">
+       id="g99">
       <path
-         id="path101"
+         id="path99"
          d="M 0,0 V 20"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,200.46193,496.02104)" />
     </g>
     <g
-       id="g102">
+       id="g100">
       <path
-         id="path102"
+         id="path100"
          d="M 0,0 H 5 L 2.5,3.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,197.1286,518.02104)" />
     </g>
     <g
-       id="g103">
+       id="g101">
       <path
-         id="path103"
+         id="path101"
          d="M 0,0 H 56 V 38 H 0 Z"
          style="fill:#ffffff icc-color(sRGB, 1, 1, 1);fill-opacity:1;fill-rule:nonzero;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,163.12861,522.68771)" />
     </g>
     <g
-       id="g104">
+       id="g102">
       <text
-         id="text104"
+         id="text102"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,175.15007,544.98771)"><tspan
-           id="tspan104"
+           id="tspan102"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 0 0 0 -0.12646484"
            y="0">fStaff.close();</tspan></text>
     </g>
     <g
-       id="g105">
+       id="g103">
       <text
-         id="text105"
+         id="text103"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,171.30667,557.23405)"><tspan
-           id="tspan105"
+           id="tspan103"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">fPlayers.close()</tspan></text>
     </g>
     <g
-       id="g106">
+       id="g104">
       <path
-         id="path106"
+         id="path104"
          d="M 0,0 V 38"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,170.59528,522.68771)" />
     </g>
     <g
-       id="g107">
+       id="g105">
       <path
-         id="path107"
+         id="path105"
          d="M 0,0 V 38"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,230.32861,522.68771)" />
+    </g>
+    <g
+       id="g106">
+      <text
+         id="text106"
+         xml:space="preserve"
+         transform="matrix(1.3333333,0,0,1.3333333,99.241893,539.91097)"><tspan
+           id="tspan106"
+           style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
+           x="0"
+           y="0">Закрытие</tspan></text>
+    </g>
+    <g
+       id="g107">
+      <text
+         id="text107"
+         xml:space="preserve"
+         transform="matrix(1.3333333,0,0,1.3333333,97.4941,550.75777)"><tspan
+           id="tspan107"
+           style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
+           x="0"
+           y="0">бинарных</tspan></text>
     </g>
     <g
        id="g108">
       <text
          id="text108"
          xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,99.241893,539.91097)"><tspan
-           id="tspan108"
-           style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
-           x="0"
-           y="0">Закрытие</tspan></text>
-    </g>
-    <g
-       id="g109">
-      <text
-         id="text109"
-         xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,97.4941,550.75777)"><tspan
-           id="tspan109"
-           style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
-           x="0"
-           y="0">бинарных</tspan></text>
-    </g>
-    <g
-       id="g110">
-      <text
-         id="text110"
-         xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,106.85061,561.60453)"><tspan
-           id="tspan110"
+           id="tspan108"
            style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">файлов</tspan></text>
     </g>
     <g
+       id="g109">
+      <path
+         id="path109"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,139.12861,524.02104)" />
+    </g>
+    <g
+       id="g110">
+      <path
+         id="path110"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,139.12861,572.02104)" />
+    </g>
+    <g
        id="g111">
       <path
          id="path111"
-         d="M 0,0 H -3.5"
+         d="M 0,0 V 36"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,139.12861,524.02104)" />
     </g>
@@ -1085,256 +1078,254 @@
        id="g112">
       <path
          id="path112"
-         d="M 0,0 H -3.5"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,139.12861,572.02104)" />
-    </g>
-    <g
-       id="g113">
-      <path
-         id="path113"
-         d="M 0,0 V 36"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,139.12861,524.02104)" />
-    </g>
-    <g
-       id="g114">
-      <path
-         id="path114"
          d="M 0,0 H 18"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.8, 2;stroke-dashoffset:0;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,139.12861,548.02104)" />
     </g>
     <g
-       id="g115">
+       id="g113">
       <path
-         id="path115"
+         id="path113"
          d="M 0,0 V 39"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,200.46193,573.35437)" />
     </g>
     <g
-       id="g116">
+       id="g114">
       <path
-         id="path116"
+         id="path114"
          d="M 0,0 H 44"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,200.46193,625.35437)" />
     </g>
     <g
-       id="g117">
+       id="g115">
       <path
-         id="path117"
+         id="path115"
          d="M 0,0 V 5 L 3.5,2.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,254.46193,622.02104)" />
     </g>
     <g
-       id="g118">
+       id="g116">
       <text
-         id="text118"
+         id="text116"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,245.79527,309.75933)"><tspan
-           id="tspan118"
+           id="tspan116"
            style="font-variant:normal;font-weight:normal;font-size:6.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">Да</tspan></text>
     </g>
     <g
-       id="g119">
+       id="g117">
       <path
-         id="path119"
+         id="path117"
          d="M 0,0 H 44"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,237.79527,316.02107)" />
     </g>
     <g
-       id="g120">
+       id="g118">
       <path
-         id="path120"
+         id="path118"
          d="M 0,0 V 97"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,296.46193,316.02107)" />
     </g>
     <g
-       id="g121">
+       id="g119">
       <path
-         id="path121"
+         id="path119"
          d="M 0,0 H 5 L 2.5,3.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,293.1286,440.68771)" />
     </g>
     <g
-       id="g122">
+       id="g120">
       <path
-         id="path122"
+         id="path120"
          d="M 5.5,0 H 56 L 50.5,38 H 0 Z"
          style="fill:#ffffff icc-color(sRGB, 1, 1, 1);fill-opacity:1;fill-rule:nonzero;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,259.1286,445.35437)" />
+    </g>
+    <g
+       id="g121">
+      <text
+         id="text121"
+         xml:space="preserve"
+         transform="matrix(1.3333333,0,0,1.3333333,283.24123,461.5312)"><tspan
+           id="tspan121"
+           style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
+           x="0"
+           y="0">«throw</tspan></text>
+    </g>
+    <g
+       id="g122">
+      <text
+         id="text122"
+         xml:space="preserve"
+         transform="matrix(1.3333333,0,0,1.3333333,270.28257,473.77755)"><tspan
+           id="tspan122"
+           style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
+           x="0"
+           y="0">FileException</tspan></text>
     </g>
     <g
        id="g123">
       <text
          id="text123"
          xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,278.02541,461.5312)"><tspan
+         transform="matrix(1.3333333,0,0,1.3333333,284.02053,486.02387)"><tspan
            id="tspan123"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
-           dx="0 0 0 0 0 0 -0.10595703"
-           y="0">«Ошибка</tspan></text>
+           y="0">(101)»</tspan></text>
     </g>
     <g
        id="g124">
-      <text
-         id="text124"
-         xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,277.73147,473.77755)"><tspan
-           id="tspan124"
-           style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
-           x="0"
-           dx="0 -0.092285164"
-           y="0">открытия</tspan></text>
-    </g>
-    <g
-       id="g125">
-      <text
-         id="text125"
-         xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,279.67059,486.02387)"><tspan
-           id="tspan125"
-           style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
-           x="0"
-           y="0">файлов»</tspan></text>
-    </g>
-    <g
-       id="g126">
       <path
-         id="path126"
+         id="path124"
          d="M 0,0 V 87"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,296.46193,496.02104)" />
     </g>
     <g
-       id="g128">
+       id="g126">
       <path
-         id="path128"
+         id="path126"
          d="M 0,0 H 5 L 2.5,3.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,293.1286,607.35437)" />
     </g>
     <g
-       id="g129">
+       id="g127">
       <path
-         id="path129"
+         id="path127"
          d="M 0,9.6 C 0,4.2980666 4.2980666,0 9.6,0 H 46.4 C 51.701935,0 56,4.2980666 56,9.6 v 0.8 C 56,15.701934 51.701935,20 46.4,20 H 9.6 C 4.2980666,20 0,15.701934 0,10.4 Z"
          style="fill:#ffffff icc-color(sRGB, 1, 1, 1);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,259.1286,612.02104)" />
     </g>
     <g
-       id="g130">
+       id="g128">
       <path
-         id="path130"
+         id="path128"
          d="M 9.6,0 H 46.4 C 51.701935,0 56,4.2980666 56,9.6 v 0.8 C 56,15.701934 51.701935,20 46.4,20 H 9.6 C 4.2980666,20 0,15.701934 0,10.4 V 9.6 C 0,4.2980666 4.2980666,0 9.6,0"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,259.1286,612.02104)" />
     </g>
     <g
-       id="g131">
+       id="g129">
       <text
-         id="text131"
+         id="text129"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,282.60451,628.66493)"><tspan
-           id="tspan131"
+           id="tspan129"
            style="font-variant:normal;font-weight:700;font-size:7.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 -0.37353516"
            y="0">Конец</tspan></text>
     </g>
     <g
-       id="g132">
+       id="g130">
       <path
-         id="path132"
+         id="path130"
          d="M 28,0 56,19 28,38 0,19 Z"
          style="fill:#ffffff icc-color(sRGB, 1, 1, 1);fill-opacity:1;fill-rule:nonzero;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,451.12863,58.687733)" />
     </g>
     <g
-       id="g133">
+       id="g131">
       <text
-         id="text133"
+         id="text131"
          xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,470.95756,76.695867)"><tspan
-           id="tspan133"
+         transform="matrix(1.3333333,0,0,1.3333333,472.45089,76.695867)"><tspan
+           id="tspan131"
            style="font-variant:normal;font-weight:normal;font-size:5.6px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 -0.073828131"
-           y="0">Элемент —</tspan></text>
+           y="0">Элемент –</tspan></text>
     </g>
     <g
-       id="g134">
+       id="g132">
       <text
-         id="text134"
+         id="text132"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,472.15231,86.49288)"><tspan
-           id="tspan134"
+           id="tspan132"
            style="font-variant:normal;font-weight:normal;font-size:5.6px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 -0.073828131 0.068359368 -0.073828131 -0.35273436"
            y="0">сотрудник</tspan></text>
     </g>
     <g
-       id="g135">
+       id="g133">
       <text
-         id="text135"
+         id="text133"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,477.03955,96.29)"><tspan
-           id="tspan135"
+           id="tspan133"
            style="font-variant:normal;font-weight:normal;font-size:5.6px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 0.068359368"
            y="0">штаба?</tspan></text>
     </g>
     <g
-       id="g136">
+       id="g134">
       <text
-         id="text136"
+         id="text134"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,387.00777,81.334347)"><tspan
-           id="tspan136"
+           id="tspan134"
            style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 0 0 -0.036328129 0 0 -0.093847662"
            y="0">Проверка</tspan></text>
     </g>
     <g
-       id="g137">
+       id="g135">
       <text
-         id="text137"
+         id="text135"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,386.34579,92.181107)"><tspan
-           id="tspan137"
+           id="tspan135"
            style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">типа </tspan></text>
     </g>
     <g
-       id="g138">
+       id="g136">
       <text
-         id="text138"
+         id="text136"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,404.54216,92.181107)"><tspan
-           id="tspan138"
+           id="tspan136"
            style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 0 0 -0.11201172"
            y="0">Staff</tspan></text>
     </g>
     <g
+       id="g137">
+      <path
+         id="path137"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,427.12863,60.021067)" />
+    </g>
+    <g
+       id="g138">
+      <path
+         id="path138"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,427.12863,108.02107)" />
+    </g>
+    <g
        id="g139">
       <path
          id="path139"
-         d="M 0,0 H -3.5"
+         d="M 0,0 V 36"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,427.12863,60.021067)" />
     </g>
@@ -1342,124 +1333,124 @@
        id="g140">
       <path
          id="path140"
-         d="M 0,0 H -3.5"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,427.12863,108.02107)" />
-    </g>
-    <g
-       id="g141">
-      <path
-         id="path141"
-         d="M 0,0 V 36"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,427.12863,60.021067)" />
-    </g>
-    <g
-       id="g142">
-      <path
-         id="path142"
          d="M 0,0 H 18"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.8, 2;stroke-dashoffset:0;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,427.12863,84.021067)" />
     </g>
     <g
-       id="g143">
+       id="g141">
       <text
-         id="text143"
+         id="text141"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,495.12863,119.09267)"><tspan
-           id="tspan143"
+           id="tspan141"
            style="font-variant:normal;font-weight:normal;font-size:6.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">Нет</tspan></text>
     </g>
     <g
-       id="g144">
+       id="g142">
       <path
-         id="path144"
+         id="path142"
          d="M 0,0 V 20"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,488.46196,109.3544)" />
     </g>
     <g
-       id="g145">
+       id="g143">
       <path
-         id="path145"
+         id="path143"
          d="M 0,0 H 5 L 2.5,3.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,485.12863,131.3544)" />
     </g>
     <g
-       id="g146">
+       id="g144">
       <path
-         id="path146"
+         id="path144"
          d="M 28,0 56,19 28,38 0,19 Z"
          style="fill:#ffffff icc-color(sRGB, 1, 1, 1);fill-opacity:1;fill-rule:nonzero;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,451.12863,136.02107)" />
     </g>
     <g
-       id="g147">
+       id="g145">
       <text
-         id="text147"
+         id="text145"
          xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,470.3324,158.84103)"><tspan
-           id="tspan147"
+         transform="matrix(1.3333333,0,0,1.3333333,471.87907,158.84103)"><tspan
+           id="tspan145"
            style="font-variant:normal;font-weight:normal;font-size:5.8px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 -0.076464847"
-           y="0">Элемент —</tspan></text>
+           y="0">Элемент –</tspan></text>
     </g>
     <g
-       id="g148">
+       id="g146">
       <text
-         id="text148"
+         id="text146"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,469.45903,168.988)"><tspan
-           id="tspan148"
+           id="tspan146"
            style="font-variant:normal;font-weight:normal;font-size:5.8px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 -0.1444336 0 0 0 -0.076464847"
            y="0">футболист?</tspan></text>
     </g>
     <g
-       id="g149">
+       id="g147">
       <text
-         id="text149"
+         id="text147"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,387.00777,158.66768)"><tspan
-           id="tspan149"
+           id="tspan147"
            style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 0 0 -0.036328129 0 0 -0.093847662"
            y="0">Проверка</tspan></text>
     </g>
     <g
-       id="g150">
+       id="g148">
       <text
-         id="text150"
+         id="text148"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,381.14685,169.51444)"><tspan
-           id="tspan150"
+           id="tspan148"
            style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">типа </tspan></text>
     </g>
     <g
-       id="g151">
+       id="g149">
       <text
-         id="text151"
+         id="text149"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,399.3432,169.51444)"><tspan
-           id="tspan151"
+           id="tspan149"
            style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">Player</tspan></text>
     </g>
     <g
+       id="g150">
+      <path
+         id="path150"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,427.12863,137.3544)" />
+    </g>
+    <g
+       id="g151">
+      <path
+         id="path151"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,427.12863,185.3544)" />
+    </g>
+    <g
        id="g152">
       <path
          id="path152"
-         d="M 0,0 H -3.5"
+         d="M 0,0 V 36"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,427.12863,137.3544)" />
     </g>
@@ -1467,181 +1458,181 @@
        id="g153">
       <path
          id="path153"
-         d="M 0,0 H -3.5"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,427.12863,185.3544)" />
-    </g>
-    <g
-       id="g154">
-      <path
-         id="path154"
-         d="M 0,0 V 36"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,427.12863,137.3544)" />
-    </g>
-    <g
-       id="g155">
-      <path
-         id="path155"
          d="M 0,0 H 18"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.8, 2;stroke-dashoffset:0;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,427.12863,161.3544)" />
     </g>
     <g
-       id="g156">
+       id="g154">
       <text
-         id="text156"
+         id="text154"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,495.12863,196.426)"><tspan
-           id="tspan156"
+           id="tspan154"
            style="font-variant:normal;font-weight:normal;font-size:6.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">Да</tspan></text>
     </g>
     <g
-       id="g157">
+       id="g155">
       <path
-         id="path157"
+         id="path155"
          d="M 0,0 V 20"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,488.46196,186.68773)" />
     </g>
     <g
-       id="g158">
+       id="g156">
       <path
-         id="path158"
+         id="path156"
          d="M 0,0 H 5 L 2.5,3.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,485.12863,208.68773)" />
     </g>
     <g
-       id="g159">
+       id="g157">
       <path
-         id="path159"
+         id="path157"
          d="M 0,0 H 56 V 38 H 0 Z"
          style="fill:#ffffff icc-color(sRGB, 1, 1, 1);fill-opacity:1;fill-rule:nonzero;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,451.12863,213.3544)" />
     </g>
     <g
-       id="g160">
+       id="g158">
       <text
-         id="text160"
+         id="text158"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,465.38155,223.408)"><tspan
-           id="tspan160"
+           id="tspan158"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 -0.092285164 0 -0.092285164"
            y="0">Заполнение </tspan></text>
     </g>
     <g
-       id="g161">
+       id="g159">
       <text
-         id="text161"
+         id="text159"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,462.4968,235.65433)"><tspan
-           id="tspan161"
+           id="tspan159"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 0 0 0 0 0 0 -0.092285164"
            y="0">общих полей </tspan></text>
     </g>
     <g
-       id="g162">
+       id="g160">
       <text
-         id="text162"
+         id="text160"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,463.06417,247.90076)"><tspan
-           id="tspan162"
+           id="tspan160"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">PlayerRecord</tspan></text>
     </g>
     <g
-       id="g163">
+       id="g161">
       <text
-         id="text163"
+         id="text161"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,464.4496,260.14707)"><tspan
-           id="tspan163"
+           id="tspan161"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">rec (</tspan></text>
     </g>
     <g
-       id="g164">
+       id="g162">
       <text
-         id="text164"
+         id="text162"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,481.28423,260.14707)"><tspan
-           id="tspan164"
+           id="tspan162"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 -0.092285164"
            y="0">поля </tspan></text>
     </g>
     <g
-       id="g165">
+       id="g163">
       <text
-         id="text165"
+         id="text163"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,502.10648,260.14707)"><tspan
-           id="tspan165"
+           id="tspan163"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">pl)</tspan></text>
     </g>
     <g
-       id="g166">
+       id="g164">
       <text
-         id="text166"
+         id="text164"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,366.39507,236.17436)"><tspan
-           id="tspan166"
+           id="tspan164"
            style="font-variant:normal;font-weight:normal;font-size:5.8px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 -0.076464847"
            y="0">Запись </tspan></text>
     </g>
     <g
-       id="g167">
+       id="g165">
       <text
-         id="text167"
+         id="text165"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,390.76941,236.17436)"><tspan
-           id="tspan167"
+           id="tspan165"
            style="font-variant:normal;font-weight:normal;font-size:5.8px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">ID, </tspan></text>
     </g>
     <g
-       id="g168">
+       id="g166">
       <text
-         id="text168"
+         id="text166"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,402.79611,236.17436)"><tspan
-           id="tspan168"
+           id="tspan166"
            style="font-variant:normal;font-weight:normal;font-size:5.8px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">ФИО,</tspan></text>
     </g>
     <g
-       id="g169">
+       id="g167">
       <text
-         id="text169"
+         id="text167"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,370.82963,246.32133)"><tspan
-           id="tspan169"
+           id="tspan167"
            style="font-variant:normal;font-weight:normal;font-size:5.8px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 -0.11044922"
            y="0">номера, оклада</tspan></text>
     </g>
     <g
+       id="g168">
+      <path
+         id="path168"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,427.12863,214.68773)" />
+    </g>
+    <g
+       id="g169">
+      <path
+         id="path169"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,427.12863,262.68773)" />
+    </g>
+    <g
        id="g170">
       <path
          id="path170"
-         d="M 0,0 H -3.5"
+         d="M 0,0 V 36"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,427.12863,214.68773)" />
     </g>
@@ -1649,114 +1640,114 @@
        id="g171">
       <path
          id="path171"
-         d="M 0,0 H -3.5"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,427.12863,262.68773)" />
-    </g>
-    <g
-       id="g172">
-      <path
-         id="path172"
-         d="M 0,0 V 36"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,427.12863,214.68773)" />
-    </g>
-    <g
-       id="g173">
-      <path
-         id="path173"
          d="M 0,0 H 18"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.8, 2;stroke-dashoffset:0;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,427.12863,238.68773)" />
     </g>
     <g
-       id="g174">
+       id="g172">
       <path
-         id="path174"
+         id="path172"
          d="M 0,0 V 20"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,488.46196,264.02107)" />
     </g>
     <g
-       id="g175">
+       id="g173">
       <path
-         id="path175"
+         id="path173"
          d="M 0,0 H 5 L 2.5,3.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,485.12863,286.02107)" />
     </g>
     <g
-       id="g176">
+       id="g174">
       <path
-         id="path176"
+         id="path174"
          d="M 28,0 56,19 28,38 0,19 Z"
          style="fill:#ffffff icc-color(sRGB, 1, 1, 1);fill-opacity:1;fill-rule:nonzero;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,451.12863,290.68773)" />
     </g>
     <g
-       id="g177">
+       id="g175">
       <text
-         id="text177"
+         id="text175"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,467.97123,313.50769)"><tspan
-           id="tspan177"
+           id="tspan175"
            style="font-variant:normal;font-weight:normal;font-size:5.8px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 -0.076464847 0 0 0 -0.076464847 0 0 -0.03964844"
            y="0">Это полевой</tspan></text>
     </g>
     <g
-       id="g178">
+       id="g176">
       <text
-         id="text178"
+         id="text176"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,477.34525,323.65467)"><tspan
-           id="tspan178"
+           id="tspan176"
            style="font-variant:normal;font-weight:normal;font-size:5.8px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">игрок?</tspan></text>
     </g>
     <g
-       id="g179">
+       id="g177">
       <text
-         id="text179"
+         id="text177"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,387.00777,307.91101)"><tspan
-           id="tspan179"
+           id="tspan177"
            style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 0 0 -0.036328129 0 0 -0.093847662"
            y="0">Проверка</tspan></text>
     </g>
     <g
-       id="g180">
+       id="g178">
       <text
-         id="text180"
+         id="text178"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,388.92107,318.75773)"><tspan
-           id="tspan180"
+           id="tspan178"
            style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 -0.081738278 0 0 -0.04238281 0 -0.15439454"
            y="0">полевого</tspan></text>
     </g>
     <g
-       id="g181">
+       id="g179">
       <text
-         id="text181"
+         id="text179"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,396.8204,329.60453)"><tspan
-           id="tspan181"
+           id="tspan179"
            style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 0 0 0 -0.093847662"
            y="0">игрока</tspan></text>
     </g>
     <g
+       id="g180">
+      <path
+         id="path180"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,427.12863,292.02107)" />
+    </g>
+    <g
+       id="g181">
+      <path
+         id="path181"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,427.12863,340.02107)" />
+    </g>
+    <g
        id="g182">
       <path
          id="path182"
-         d="M 0,0 H -3.5"
+         d="M 0,0 V 36"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,427.12863,292.02107)" />
     </g>
@@ -1764,114 +1755,114 @@
        id="g183">
       <path
          id="path183"
-         d="M 0,0 H -3.5"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,427.12863,340.02107)" />
-    </g>
-    <g
-       id="g184">
-      <path
-         id="path184"
-         d="M 0,0 V 36"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,427.12863,292.02107)" />
-    </g>
-    <g
-       id="g185">
-      <path
-         id="path185"
          d="M 0,0 H 18"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.8, 2;stroke-dashoffset:0;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,427.12863,316.02107)" />
     </g>
     <g
-       id="g186">
+       id="g184">
       <text
-         id="text186"
+         id="text184"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,495.12863,351.09267)"><tspan
-           id="tspan186"
+           id="tspan184"
            style="font-variant:normal;font-weight:normal;font-size:6.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">Нет</tspan></text>
     </g>
     <g
-       id="g187">
+       id="g185">
       <path
-         id="path187"
+         id="path185"
          d="M 0,0 V 20"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,488.46196,341.3544)" />
     </g>
     <g
-       id="g188">
+       id="g186">
       <path
-         id="path188"
+         id="path186"
          d="M 0,0 H 5 L 2.5,3.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,485.12863,363.3544)" />
     </g>
     <g
-       id="g189">
+       id="g187">
       <path
-         id="path189"
+         id="path187"
          d="M 28,0 56,19 28,38 0,19 Z"
          style="fill:#ffffff icc-color(sRGB, 1, 1, 1);fill-opacity:1;fill-rule:nonzero;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,451.12863,368.02107)" />
     </g>
     <g
-       id="g190">
+       id="g188">
       <text
-         id="text190"
+         id="text188"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,481.2812,390.40773)"><tspan
-           id="tspan190"
+           id="tspan188"
            style="font-variant:normal;font-weight:normal;font-size:6.8px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 -0.08964844"
            y="0">Это</tspan></text>
     </g>
     <g
-       id="g191">
+       id="g189">
       <text
-         id="text191"
+         id="text189"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,471.76517,402.30413)"><tspan
-           id="tspan191"
+           id="tspan189"
            style="font-variant:normal;font-weight:normal;font-size:6.8px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 0 -0.17597656 0.083007812"
            y="0">вратарь?</tspan></text>
     </g>
     <g
-       id="g192">
+       id="g190">
       <text
-         id="text192"
+         id="text190"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,387.00777,390.66768)"><tspan
-           id="tspan192"
+           id="tspan190"
            style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 0 0 -0.036328129 0 0 -0.093847662"
            y="0">Проверка</tspan></text>
     </g>
     <g
-       id="g193">
+       id="g191">
       <text
-         id="text193"
+         id="text191"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,393.65177,401.51453)"><tspan
-           id="tspan193"
+           id="tspan191"
            style="font-variant:normal;font-weight:normal;font-size:6.2px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 0 -0.16044922 0.075683586"
            y="0">вратаря</tspan></text>
     </g>
     <g
+       id="g192">
+      <path
+         id="path192"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,427.12863,369.3544)" />
+    </g>
+    <g
+       id="g193">
+      <path
+         id="path193"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,427.12863,417.3544)" />
+    </g>
+    <g
        id="g194">
       <path
          id="path194"
-         d="M 0,0 H -3.5"
+         d="M 0,0 V 36"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,427.12863,369.3544)" />
     </g>
@@ -1879,111 +1870,111 @@
        id="g195">
       <path
          id="path195"
-         d="M 0,0 H -3.5"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,427.12863,417.3544)" />
-    </g>
-    <g
-       id="g196">
-      <path
-         id="path196"
-         d="M 0,0 V 36"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,427.12863,369.3544)" />
-    </g>
-    <g
-       id="g197">
-      <path
-         id="path197"
          d="M 0,0 H 18"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.8, 2;stroke-dashoffset:0;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,427.12863,393.3544)" />
     </g>
     <g
-       id="g198">
+       id="g196">
       <text
-         id="text198"
+         id="text196"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,495.12863,428.426)"><tspan
-           id="tspan198"
+           id="tspan196"
            style="font-variant:normal;font-weight:normal;font-size:6.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">Нет</tspan></text>
     </g>
     <g
-       id="g199">
+       id="g197">
       <path
-         id="path199"
+         id="path197"
          d="M 0,0 V 78"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,488.46196,418.68773)" />
     </g>
     <g
-       id="g200">
+       id="g198">
       <path
-         id="path200"
+         id="path198"
          d="M 0,0 H 5 L 2.5,3.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,485.12863,518.02104)" />
     </g>
     <g
-       id="g201">
+       id="g199">
       <path
-         id="path201"
+         id="path199"
          d="M 5.5,0 H 56 L 50.5,38 H 0 Z"
          style="fill:#ffffff icc-color(sRGB, 1, 1, 1);fill-opacity:1;fill-rule:nonzero;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,451.12863,522.68771)" />
+    </g>
+    <g
+       id="g200">
+      <text
+         id="text200"
+         xml:space="preserve"
+         transform="matrix(1.3333333,0,0,1.3333333,459.26396,545.63769)"><tspan
+           id="tspan200"
+           style="font-variant:normal;font-weight:normal;font-size:5.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
+           x="0"
+           y="0">fPlayers.write(&amp;rec,</tspan></text>
+    </g>
+    <g
+       id="g201">
+      <text
+         id="text201"
+         xml:space="preserve"
+         transform="matrix(1.3333333,0,0,1.3333333,456.08859,555.25984)"><tspan
+           id="tspan201"
+           style="font-variant:normal;font-weight:normal;font-size:5.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
+           x="0"
+           y="0">sizeof(PlayerRecord))</tspan></text>
     </g>
     <g
        id="g202">
       <text
          id="text202"
          xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,459.26396,545.63769)"><tspan
-           id="tspan202"
-           style="font-variant:normal;font-weight:normal;font-size:5.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
-           x="0"
-           y="0">fPlayers.write(&amp;rec,</tspan></text>
-    </g>
-    <g
-       id="g203">
-      <text
-         id="text203"
-         xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,456.08859,555.25984)"><tspan
-           id="tspan203"
-           style="font-variant:normal;font-weight:normal;font-size:5.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
-           x="0"
-           y="0">sizeof(PlayerRecord))</tspan></text>
-    </g>
-    <g
-       id="g204">
-      <text
-         id="text204"
-         xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,368.38656,545.50769)"><tspan
-           id="tspan204"
+           id="tspan202"
            style="font-variant:normal;font-weight:normal;font-size:5.8px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 -0.076464847 0 0 0 0 0 0 0 0 0 -0.08779297"
            y="0">Запись игрока в</tspan></text>
     </g>
     <g
-       id="g205">
+       id="g203">
       <text
-         id="text205"
+         id="text203"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,369.104,555.65471)"><tspan
-           id="tspan205"
+           id="tspan203"
            style="font-variant:normal;font-weight:normal;font-size:5.8px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">бинарный файл</tspan></text>
     </g>
     <g
+       id="g204">
+      <path
+         id="path204"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,427.12863,524.02104)" />
+    </g>
+    <g
+       id="g205">
+      <path
+         id="path205"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,427.12863,572.02104)" />
+    </g>
+    <g
        id="g206">
       <path
          id="path206"
-         d="M 0,0 H -3.5"
+         d="M 0,0 V 36"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,427.12863,524.02104)" />
     </g>
@@ -1991,103 +1982,102 @@
        id="g207">
       <path
          id="path207"
-         d="M 0,0 H -3.5"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,427.12863,572.02104)" />
-    </g>
-    <g
-       id="g208">
-      <path
-         id="path208"
-         d="M 0,0 V 36"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,427.12863,524.02104)" />
-    </g>
-    <g
-       id="g209">
-      <path
-         id="path209"
          d="M 0,0 H 18"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.8, 2;stroke-dashoffset:0;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,427.12863,548.02104)" />
     </g>
     <g
-       id="g210">
+       id="g208">
       <path
-         id="path210"
+         id="path208"
          d="M 0,0 V 78"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,488.46196,573.35437)" />
     </g>
     <g
-       id="g211">
+       id="g209">
       <path
-         id="path211"
+         id="path209"
          d="M 0,0 H 5 L 2.5,3.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,485.12863,672.68771)" />
     </g>
     <g
-       id="g212">
+       id="g210">
       <path
-         id="path212"
+         id="path210"
          d="M 0,0 H 56 V 38 H 0 Z"
          style="fill:#ffffff icc-color(sRGB, 1, 1, 1);fill-opacity:1;fill-rule:nonzero;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,451.12863,677.35437)" />
     </g>
     <g
-       id="g213">
+       id="g211">
       <text
-         id="text213"
+         id="text211"
          xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,459.45253,705.77755)"><tspan
-           id="tspan213"
+         transform="matrix(1.3333333,0,0,1.3333333,480.6052,705.77755)"><tspan
+           id="tspan211"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
-           dx="0 0 0 0 0 0 0 0 0 -0.14013672"
-           y="0">cur = cur-&gt;next</tspan></text>
+           y="0">++it</tspan></text>
     </g>
     <g
-       id="g214">
+       id="g212">
       <text
-         id="text214"
+         id="text212"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,387.40645,695.10087)"><tspan
-           id="tspan214"
+           id="tspan212"
            style="font-variant:normal;font-weight:normal;font-size:5.8px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 0 0 -0.076464847 -0.22089843 -0.16708985"
            y="0">Переход к</tspan></text>
     </g>
     <g
-       id="g215">
+       id="g213">
       <text
-         id="text215"
+         id="text213"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,378.11365,705.24784)"><tspan
-           id="tspan215"
+           id="tspan213"
            style="font-variant:normal;font-weight:normal;font-size:5.8px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 0 -0.076464847"
            y="0">следующему</tspan></text>
     </g>
     <g
-       id="g216">
+       id="g214">
       <text
-         id="text216"
+         id="text214"
          xml:space="preserve"
-         transform="matrix(1.3333333,0,0,1.3333333,377.62276,715.3948)"><tspan
-           id="tspan216"
+         transform="matrix(1.3333333,0,0,1.3333333,390.382,715.3948)"><tspan
+           id="tspan214"
            style="font-variant:normal;font-weight:normal;font-size:5.8px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
-           dx="0 0 0 0 0 0 -0.15009765 0 0 0 -0.076464847"
-           y="0">узлу очереди</tspan></text>
+           dx="0 -0.10478515 0 0 0 0 0 -0.076464847"
+           y="0">элементу</tspan></text>
+    </g>
+    <g
+       id="g215">
+      <path
+         id="path215"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,427.12863,678.68771)" />
+    </g>
+    <g
+       id="g216">
+      <path
+         id="path216"
+         d="M 0,0 H -3.5"
+         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         transform="matrix(1.3333333,0,0,1.3333333,427.12863,726.68771)" />
     </g>
     <g
        id="g217">
       <path
          id="path217"
-         d="M 0,0 H -3.5"
+         d="M 0,0 V 36"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,427.12863,678.68771)" />
     </g>
@@ -2095,411 +2085,395 @@
        id="g218">
       <path
          id="path218"
-         d="M 0,0 H -3.5"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,427.12863,726.68771)" />
-    </g>
-    <g
-       id="g219">
-      <path
-         id="path219"
-         d="M 0,0 V 36"
-         style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-         transform="matrix(1.3333333,0,0,1.3333333,427.12863,678.68771)" />
-    </g>
-    <g
-       id="g220">
-      <path
-         id="path220"
          d="M 0,0 H 18"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:0.8, 2;stroke-dashoffset:0;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,427.12863,702.68771)" />
     </g>
     <g
-       id="g221">
+       id="g219">
       <path
-         id="path221"
+         id="path219"
          d="M 0,0 V 8"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,488.46196,728.02104)" />
     </g>
     <g
-       id="g222">
+       id="g220">
       <path
-         id="path222"
+         id="path220"
          d="M 0,0 H -309"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,488.46196,738.68771)" />
     </g>
     <g
-       id="g223">
+       id="g221">
       <path
-         id="path223"
+         id="path221"
          d="M 0,0 V -226"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,76.461947,738.68771)" />
     </g>
     <g
-       id="g224">
+       id="g222">
       <path
-         id="path224"
+         id="path222"
          d="M 0,0 H 93"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,76.461947,437.3544)" />
     </g>
     <g
-       id="g225">
+       id="g223">
       <path
-         id="path225"
+         id="path223"
          d="M 0,0 V 5 L 3.5,2.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,195.79527,434.02107)" />
     </g>
     <g
-       id="g226">
+       id="g224">
       <text
-         id="text226"
+         id="text224"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,533.79529,77.759333)"><tspan
-           id="tspan226"
+           id="tspan224"
            style="font-variant:normal;font-weight:normal;font-size:6.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">Да</tspan></text>
     </g>
     <g
-       id="g227">
+       id="g225">
       <path
-         id="path227"
+         id="path225"
          d="M 0,0 H 44"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,525.79529,84.021067)" />
     </g>
     <g
-       id="g228">
+       id="g226">
       <path
-         id="path228"
+         id="path226"
          d="M 0,0 V 39"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,584.46196,84.021067)" />
     </g>
     <g
-       id="g229">
+       id="g227">
       <path
-         id="path229"
+         id="path227"
          d="M 0,0 H 5 L 2.5,3.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,581.12863,131.3544)" />
     </g>
     <g
-       id="g230">
+       id="g228">
       <path
-         id="path230"
+         id="path228"
          d="M 0,0 H 56 V 38 H 0 Z"
          style="fill:#ffffff icc-color(sRGB, 1, 1, 1);fill-opacity:1;fill-rule:nonzero;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,547.12863,136.02107)" />
     </g>
     <g
-       id="g231">
+       id="g229">
       <text
-         id="text231"
+         id="text229"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,548.54821,158.321)"><tspan
-           id="tspan231"
+           id="tspan229"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 -0.092285164 0 -0.092285164 0 0 0 0 0 0 0 0 -0.092285164"
            y="0">Заполнение полей</tspan></text>
     </g>
     <g
-       id="g232">
+       id="g230">
       <text
-         id="text232"
+         id="text230"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,555.13579,170.56743)"><tspan
-           id="tspan232"
+           id="tspan230"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 0 0 -0.12646484"
            y="0">StaffRecord rec</tspan></text>
     </g>
     <g
-       id="g233">
+       id="g231">
       <path
-         id="path233"
+         id="path231"
          d="M 0,0 V 20"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,584.46196,186.68773)" />
     </g>
     <g
-       id="g234">
+       id="g232">
       <path
-         id="path234"
+         id="path232"
          d="M 0,0 H 5 L 2.5,3.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,581.12863,208.68773)" />
     </g>
     <g
-       id="g235">
+       id="g233">
       <path
-         id="path235"
+         id="path233"
          d="M 5.5,0 H 56 L 50.5,38 H 0 Z"
          style="fill:#ffffff icc-color(sRGB, 1, 1, 1);fill-opacity:1;fill-rule:nonzero;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,547.12863,213.3544)" />
     </g>
     <g
-       id="g236">
+       id="g234">
       <text
-         id="text236"
+         id="text234"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,554.84413,229.5312)"><tspan
-           id="tspan236"
+           id="tspan234"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 -0.092285164"
            y="0">Запись данных</tspan></text>
     </g>
     <g
-       id="g237">
+       id="g235">
       <text
-         id="text237"
+         id="text235"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,558.70413,241.77755)"><tspan
-           id="tspan237"
+           id="tspan235"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 -0.092285164 0.085449219 -0.092285164 -0.44091797 0 0 0 -0.10595703"
            y="0">сотрудника в</tspan></text>
     </g>
     <g
-       id="g238">
+       id="g236">
       <text
-         id="text238"
+         id="text236"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,569.1244,254.02387)"><tspan
-           id="tspan238"
+           id="tspan236"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 0 0 -0.12646484"
            y="0">staff.bin</tspan></text>
     </g>
     <g
-       id="g239">
+       id="g237">
       <path
-         id="path239"
+         id="path237"
          d="M 0,0 V 6"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,584.46196,264.02107)" />
     </g>
     <g
-       id="g240">
+       id="g238">
       <path
-         id="path240"
+         id="path238"
          d="M 0,0 H 38"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,584.46196,272.02107)" />
     </g>
     <g
-       id="g241">
+       id="g239">
       <path
-         id="path241"
+         id="path239"
          d="M 0,0 V 294"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,635.12863,272.02107)" />
     </g>
     <g
-       id="g242">
+       id="g240">
       <path
-         id="path242"
+         id="path240"
          d="M 0,0 H -110"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,635.12863,664.02104)" />
     </g>
     <g
-       id="g243">
+       id="g241">
       <path
-         id="path243"
+         id="path241"
          d="M 3.5,0 V 5 L 0,2.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,488.46196,660.68771)" />
     </g>
     <g
-       id="g244">
+       id="g242">
       <text
-         id="text244"
+         id="text242"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,531.12863,309.75933)"><tspan
-           id="tspan244"
+           id="tspan242"
            style="font-variant:normal;font-weight:normal;font-size:6.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">Да</tspan></text>
     </g>
     <g
-       id="g245">
+       id="g243">
       <path
-         id="path245"
+         id="path243"
          d="M 0,0 H 16"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,525.79529,316.02107)" />
     </g>
     <g
-       id="g246">
+       id="g244">
       <path
-         id="path246"
+         id="path244"
          d="M 0,0 V 5 L 3.5,2.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,542.46196,312.68773)" />
     </g>
     <g
-       id="g247">
+       id="g245">
       <path
-         id="path247"
+         id="path245"
          d="M 0,0 H 56 V 38 H 0 Z"
          style="fill:#ffffff icc-color(sRGB, 1, 1, 1);fill-opacity:1;fill-rule:nonzero;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,547.12863,290.68773)" />
     </g>
     <g
-       id="g248">
+       id="g246">
       <text
-         id="text248"
+         id="text246"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,561.38155,306.86453)"><tspan
-           id="tspan248"
+           id="tspan246"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 -0.092285164 0 -0.092285164"
            y="0">Заполнение</tspan></text>
     </g>
     <g
-       id="g249">
+       id="g247">
       <text
-         id="text249"
+         id="text247"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,553.82328,319.11088)"><tspan
-           id="tspan249"
+           id="tspan247"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 -0.092285164 0 0 0 0 0 -0.092285164 0 0 -0.047851559 0 -0.17431641"
            y="0">полей полевого</tspan></text>
     </g>
     <g
-       id="g250">
+       id="g248">
       <text
-         id="text250"
+         id="text248"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,571.11592,331.3572)"><tspan
-           id="tspan250"
+           id="tspan248"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 0 0 0 -0.10595703"
            y="0">игрока</tspan></text>
     </g>
     <g
-       id="g251">
+       id="g249">
       <path
-         id="path251"
+         id="path249"
          d="M 0,0 H 4"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,621.79529,316.02107)" />
     </g>
     <g
-       id="g252">
+       id="g250">
       <text
-         id="text252"
+         id="text250"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,531.12863,387.09267)"><tspan
-           id="tspan252"
+           id="tspan250"
            style="font-variant:normal;font-weight:normal;font-size:6.5px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            y="0">Да</tspan></text>
     </g>
     <g
-       id="g253">
+       id="g251">
       <path
-         id="path253"
+         id="path251"
          d="M 0,0 H 16"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,525.79529,393.3544)" />
     </g>
     <g
-       id="g254">
+       id="g252">
       <path
-         id="path254"
+         id="path252"
          d="M 0,0 V 5 L 3.5,2.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,542.46196,390.02107)" />
     </g>
     <g
-       id="g255">
+       id="g253">
       <path
-         id="path255"
+         id="path253"
          d="M 0,0 H 56 V 38 H 0 Z"
          style="fill:#ffffff icc-color(sRGB, 1, 1, 1);fill-opacity:1;fill-rule:nonzero;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,547.12863,368.02107)" />
     </g>
     <g
-       id="g256">
+       id="g254">
       <text
-         id="text256"
+         id="text254"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,561.38155,384.19787)"><tspan
-           id="tspan256"
+           id="tspan254"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 -0.092285164 0 -0.092285164"
            y="0">Заполнение</tspan></text>
     </g>
     <g
-       id="g257">
+       id="g255">
       <text
-         id="text257"
+         id="text255"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,572.79529,396.44421)"><tspan
-           id="tspan257"
+           id="tspan255"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 -0.092285164"
            y="0">полей</tspan></text>
     </g>
     <g
-       id="g258">
+       id="g256">
       <text
-         id="text258"
+         id="text256"
          xml:space="preserve"
          transform="matrix(1.3333333,0,0,1.3333333,569.3272,408.69053)"><tspan
-           id="tspan258"
+           id="tspan256"
            style="font-variant:normal;font-weight:normal;font-size:7px;font-family:'Times New Roman';writing-mode:lr-tb;fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
            x="0"
            dx="0 0 0 -0.18115234 0.085449219"
            y="0">вратаря</tspan></text>
     </g>
     <g
-       id="g259">
+       id="g257">
       <path
-         id="path259"
+         id="path257"
          d="M 0,0 H 4"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,621.79529,393.3544)" />
     </g>
     <g
-       id="g260">
+       id="g258">
       <path
-         id="path260"
+         id="path258"
          d="M 0,0 V 116"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,627.12863,316.02107)" />
     </g>
     <g
-       id="g261">
+       id="g259">
       <path
-         id="path261"
+         id="path259"
          d="M 0,0 H -104"
          style="fill:none;stroke:#000000 icc-color(sGry, 0);stroke-width:0.8;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
          transform="matrix(1.3333333,0,0,1.3333333,627.12863,470.68771)" />
     </g>
     <g
-       id="g262">
+       id="g260">
       <path
-         id="path262"
+         id="path260"
          d="M 3.5,0 V 5 L 0,2.5 Z"
          style="fill:#000000 icc-color(sGry, 0);fill-opacity:1;fill-rule:nonzero;stroke:none"
          transform="matrix(1.3333333,0,0,1.3333333,488.46196,467.35437)" />

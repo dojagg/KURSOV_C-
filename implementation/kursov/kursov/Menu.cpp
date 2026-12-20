@@ -1,15 +1,24 @@
 #include "Menu.h"
 #include "Input.h"
+#include "Algorithm.h"
 #include "Staff.h"
 #include "FieldPlayer.h"
 #include "GoalKeeper.h"
 #include "ClubService.h"
+#include "Exceptions.h"
+#include "File.h"
 #include <iostream>
 #include <iomanip>
 #include <cstring>
 #include <cstdio>
-#include <limits>
 #include <vector>
+
+void showAppHeader()                                                   // вывод заголовка программы
+{
+    std::cout << "\n=======================================================\n";
+    std::cout << "  ИС «Сведения об игроках футбольной команды»\n";
+    std::cout << "=======================================================\n";
+}
 
 static Person* findById(const Queue<Person*>& list, int id)            // поиск записи по уникальному ID
 {
@@ -249,8 +258,8 @@ static Person* readNewPerson(const Queue<Person*>& list, const ClubInfo& club) /
     char surname[STR_LEN] = {};
     char name[STR_LEN] = {};
     char contractEnd[STR_LEN] = {};
-    readNonEmptyString("Введите фамилию: ", surname, STR_LEN);
-    readNonEmptyString("Введите имя: ", name, STR_LEN);
+    readValidatedString("Введите фамилию: ", surname, STR_LEN, validation::checkPersonText, "surname");
+    readValidatedString("Введите имя: ", name, STR_LEN, validation::checkPersonText, "name");
     int age = readIntWithBounds("Введите возраст", MIN_AGE, MAX_AGE);
 
     double salary = 0.0;
@@ -263,13 +272,15 @@ static Person* readNewPerson(const Queue<Person*>& list, const ClubInfo& club) /
         std::cout << "Ошибка: превышен общий бюджет клуба (" << club.total_budget
             << " BYN). Текущий зарплатный фонд: " << currentPayroll << " BYN!\n";
     }
-    readNonEmptyString("Введите дату окончания контракта (ДД.ММ.ГГГГ): ", contractEnd, STR_LEN);
+    readValidatedString("Введите дату окончания контракта (ДД.ММ.ГГГГ): ", contractEnd, STR_LEN,
+        validation::checkDate, "contractEnd");
 
     if (roleChoice == 1 || roleChoice == 2)
     {
         const char* roleStr = (roleChoice == 1) ? ROLE_MANAGEMENT_TEXT : ROLE_COACH_TEXT;
         char title[STR_LEN] = {};
-        readNonEmptyString("Введите должность / категорию лицензии: ", title, STR_LEN);
+        readValidatedString("Введите должность / категорию лицензии: ", title, STR_LEN,
+            validation::checkTitleText, "title");
         return new Staff(id, surname, name, age, salary, contractEnd, roleStr, title);
     }
 
@@ -288,9 +299,10 @@ static Person* readNewPerson(const Queue<Person*>& list, const ClubInfo& club) /
     if (roleChoice == 3)
     {
         char position[STR_LEN] = {};
-        readNonEmptyString("Введите амплуа (Защитник/Полузащитник/Нападающий): ", position, STR_LEN);
-        int goals = readIntWithBounds("Введите количество забитых мячей", 0, MAX_GOALS);
-        int assists = readIntWithBounds("Введите количество передач", 0, MAX_ASSISTS);
+        readValidatedString("Введите амплуа (Защитник/Полузащитник/Нападающий): ", position, STR_LEN,
+            validation::checkPersonText, "position");
+        int goals = readIntWithBounds("Введите забитые мячи", 0, MAX_GOALS);
+        int assists = readIntWithBounds("Введите голевые передачи", 0, MAX_ASSISTS);
         return new FieldPlayer(id, surname, name, age, salary, contractEnd,
             number, matches, isInjured, position, goals, assists);
     }
@@ -307,18 +319,28 @@ void fillClubList(Queue<Person*>& list, ClubInfo& club)                 // напол
     for (int i = 0; i < count; i++)
     {
         std::cout << "\n--- Ввод данных персоны #" << (i + 1) << " ---\n";
-        list.push_back(readNewPerson(list, club));                      // общий сценарий ввода
-        club.staff_count = list.getCount();
-        std::cout << "Персона успешно добавлена в очередь!\n";
+        try
+        {
+            Person* newPerson = readNewPerson(list, club);              // общий сценарий ввода
+            list.push_back(newPerson);
+            club.staff_count = list.getCount();
+            std::cout << "Персона успешно добавлена в очередь!\n";
+        }
+        catch (const Exception& error)
+        {
+            std::cout << "Ошибка ввода записи: " << error.what() << "\n";
+        }
     }
 }
 
-void clearClubList(Queue<Person*>& list)                               // освобождение памяти объектов перед уничтожением очереди
+void clearClubList(Queue<Person*>& list)                               // освобождение памяти объектов и узлов очереди
 {
     for (Person* person : list)
     {
         delete person;
     }
+    while (list.getBegin() != nullptr)
+        list.pop_front();                                               // удаление узлов без повторного удаления данных
 }
 
 void addRecord(Queue<Person*>& list, ClubInfo& club, std::stack<UndoAction>& undoStack) // добавление новой записи в очередь
@@ -331,43 +353,49 @@ void addRecord(Queue<Person*>& list, ClubInfo& club, std::stack<UndoAction>& und
     }
 
     std::cout << "\n--- Добавление новой записи ---\n";
-    Person* newPerson = readNewPerson(list, club);                      // общий сценарий ввода
+    Person* newPerson = nullptr;
+    try
+    {
+        newPerson = readNewPerson(list, club);                          // общий сценарий ввода
+    }
+    catch (const Exception& inputError)
+    {
+        std::cout << "Ошибка ввода записи: " << inputError.what() << "\n";
+        return;
+    }
 
     int insertMode = readIntInRange("Куда добавить запись (1 - в конец, 2 - в начало): ", 1, 2);
+    bool insertAtFront = (insertMode == 2);
 
-    if (insertMode == 2)
+    Player* newPlayer = dynamic_cast<Player*>(newPerson);
+    if (newPlayer != nullptr)
     {
-        list.push_front(newPerson);                                     // вставка в начало очереди
+        try
+        {
+            registerPlayer(list, club, newPlayer, insertAtFront);       // регистрация через ClubService
+        }
+        catch (const Exception& registrationError)
+        {
+            delete newPlayer;                                           // объект не попал в очередь
+            club.staff_count = list.getCount();
+            std::cout << "Ошибка регистрации: " << registrationError.what() << "\n";
+            return;
+        }
     }
     else
     {
-        Player* newPlayer = dynamic_cast<Player*>(newPerson);
-        if (newPlayer != nullptr)
-        {
-            try
-            {
-                registerPlayer(list, club, newPlayer);                  // регистрация через ClubService
-            }
-            catch (const std::exception& registrationError)
-            {
-                delete newPlayer;                                       // объект не попал в очередь
-                club.staff_count = list.getCount();
-                std::cout << "Ошибка регистрации: " << registrationError.what() << "\n";
-                return;
-            }
-        }
+        if (insertAtFront)
+            list.push_front(newPerson);                                 // вставка сотрудника в начало очереди
         else
-        {
-            list.push_back(newPerson);                                  // сотрудник добавляется напрямую
-        }
+            list.push_back(newPerson);                                  // вставка сотрудника в конец очереди
+        club.staff_count = list.getCount();
     }
 
     item<Person*>* addedNode = list.find(newPerson);                    // узел для возможной отмены
     undoStack.push(UndoAction(UNDO_ADD, addedNode, nullptr, 0));
 
-    club.staff_count = list.getCount();
     std::cout << "Запись успешно добавлена "
-        << (insertMode == 2 ? "в начало" : "в конец") << " очереди!\n";
+        << (insertAtFront ? "в начало" : "в конец") << " очереди!\n";
     logAction("Добавление записи");                                     // фиксация события в журнале
 }
 
@@ -442,14 +470,16 @@ void editRecord(Queue<Person*>& list, const ClubInfo& club, std::stack<UndoActio
         if (choice == 1)
         {
             char surname[STR_LEN] = {};
-            readNonEmptyString("Введите новую фамилию: ", surname, STR_LEN);
+            readValidatedString("Введите новую фамилию: ", surname, STR_LEN,
+                validation::checkPersonText, "surname");
             target->setSurname(surname);
             std::cout << "Фамилия успешно изменена!\n";
         }
         else if (choice == 2)
         {
             char name[STR_LEN] = {};
-            readNonEmptyString("Введите новое имя: ", name, STR_LEN);
+            readValidatedString("Введите новое имя: ", name, STR_LEN,
+                validation::checkPersonText, "name");
             target->setName(name);
             std::cout << "Имя успешно изменено!\n";
         }
@@ -479,7 +509,8 @@ void editRecord(Queue<Person*>& list, const ClubInfo& club, std::stack<UndoActio
         else if (choice == 5)
         {
             char contractEnd[STR_LEN] = {};
-            readNonEmptyString("Введите новую дату контракта (ДД.ММ.ГГГГ): ", contractEnd, STR_LEN);
+            readValidatedString("Введите новую дату контракта (ДД.ММ.ГГГГ): ", contractEnd, STR_LEN,
+                validation::checkDate, "contractEnd");
             target->setContractEnd(contractEnd);
             std::cout << "Дата контракта успешно изменена!\n";
         }
@@ -507,7 +538,8 @@ void editRecord(Queue<Person*>& list, const ClubInfo& club, std::stack<UndoActio
         else if (choice == 7 && st != nullptr)
         {
             char title[STR_LEN] = {};
-            readNonEmptyString("Введите новую должность / лицензию: ", title, STR_LEN);
+            readValidatedString("Введите новую должность / лицензию: ", title, STR_LEN,
+                validation::checkTitleText, "title");
             st->setTitle(title);
             std::cout << "Должность успешно изменена!\n";
         }
@@ -526,7 +558,8 @@ void editRecord(Queue<Person*>& list, const ClubInfo& club, std::stack<UndoActio
         else if (choice == 9 && fp != nullptr)
         {
             char position[STR_LEN] = {};
-            readNonEmptyString("Введите новое амплуа: ", position, STR_LEN);
+            readValidatedString("Введите новое амплуа: ", position, STR_LEN,
+                validation::checkPersonText, "position");
             fp->setPosition(position);
             std::cout << "Амплуа успешно изменено!\n";
         }
@@ -728,17 +761,10 @@ struct GoalkeeperQuery                                                  // преди
 template <class T, class Predicate>
 static int searchAndPrint(const Queue<Person*>& list, const Predicate& predicate) // шаблонный поиск и вывод совпадений
 {
-    int foundCount = 0;
-    for (Person* person : list)
-    {
-        T* item = dynamic_cast<T*>(person);
-        if (item != nullptr && predicate(item))
-        {
-            printRecord(person);                                        // вывод найденной записи
-            foundCount++;
-        }
-    }
-    return foundCount;
+    std::vector<T*> matches = Algorithm::findAll<Person, T>(list, predicate); // отбор через Algorithm
+    for (std::size_t i = 0; i < matches.size(); i++)
+        printRecord(matches[i]);                                        // вывод найденной записи
+    return static_cast<int>(matches.size());
 }
 
 void searchRecords(const Queue<Person*>& list)                          // поиск записей по заданному параметру
@@ -802,20 +828,25 @@ void searchRecords(const Queue<Person*>& list)                          // поиск
     logAction(message);                                                 // фиксация поиска в журнале
 }
 
-static bool isSwapNeeded(const Person* first, const Person* second, int criterion) // нужен ли обмен элементов
+struct PersonCompare                                                    // компаратор для сортировки персон
 {
-    if (criterion == 1)                                                 // возраст по возрастанию
-        return first->getAge() > second->getAge();
+    int criterion;                                                      // выбранный критерий сортировки
 
-    if (criterion == 2)                                                 // оклад по убыванию
-        return first->getSalary() < second->getSalary();
+    bool operator()(Person* const& first, Person* const& second) const  // сравнение двух записей
+    {
+        if (criterion == 1)                                             // возраст по возрастанию
+            return first->getAge() < second->getAge();
 
-    const Player* pl1 = dynamic_cast<const Player*>(first);             // рейтинг есть только у игроков
-    const Player* pl2 = dynamic_cast<const Player*>(second);
-    double rating1 = (pl1 != nullptr) ? pl1->calculateRating() : 0.0;   // у сотрудников рейтинг нулевой
-    double rating2 = (pl2 != nullptr) ? pl2->calculateRating() : 0.0;
-    return rating1 < rating2;                                           // рейтинг по убыванию
-}
+        if (criterion == 2)                                             // оклад по убыванию
+            return first->getSalary() > second->getSalary();
+
+        const Player* pl1 = dynamic_cast<const Player*>(first);         // рейтинг есть только у игроков
+        const Player* pl2 = dynamic_cast<const Player*>(second);
+        double rating1 = (pl1 != nullptr) ? pl1->calculateRating() : 0.0; // у сотрудников рейтинг нулевой
+        double rating2 = (pl2 != nullptr) ? pl2->calculateRating() : 0.0;
+        return rating1 > rating2;                                       // рейтинг по убыванию
+    }
+};
 
 void sortRecords(Queue<Person*>& list)                                  // сортировка очереди по выбранному критерию
 {
@@ -838,33 +869,8 @@ void sortRecords(Queue<Person*>& list)                                  // сорти
         return;
     }
 
-    int count = list.getCount();                                        // количество записей
-    item<Person*>** nodes = new item<Person*>*[count];                  // массив узлов для перестановки
-
-    int index = 0;
-    while (list.getBegin() != nullptr)                                  // отсоединение всех узлов очереди
-    {
-        nodes[index] = list.detach(list.getBegin());                    // данные при этом не меняются
-        index++;
-    }
-
-    for (int i = 0; i < count - 1; i++)                                 // пузырьковая сортировка узлов
-    {
-        for (int j = 0; j < count - i - 1; j++)
-        {
-            if (isSwapNeeded(nodes[j]->data, nodes[j + 1]->data, criterion))
-            {
-                item<Person*>* temp = nodes[j];                         // временная переменная для обмена
-                nodes[j] = nodes[j + 1];
-                nodes[j + 1] = temp;
-            }
-        }
-    }
-
-    for (int i = 0; i < count; i++)                                     // возврат узлов в новом порядке
-        list.attachAt(list.getCount(), nodes[i]);
-
-    delete[] nodes;                                                     // освобождение вспомогательного массива
+    PersonCompare compare = { criterion };
+    Algorithm::sortQueue<Person*>(list, compare);                      // сортировка через Algorithm и std::sort
     std::cout << "Сортировка выполнена успешно!\n";
     showByCategory(list, 1);                                            // показ отсортированного состава
 }
@@ -897,7 +903,7 @@ void showFinanceSummary(const Queue<Person*>& list, const ClubInfo& club) // кон
 
 void showMatchSquad(const Queue<Person*>& list)                         // консольная заявка на матч
 {
-    std::vector<Player*> squad = buildMatchSquad(list);                 // единый отбор и сортировка состава
+    std::vector<Player*> squad = Algorithm::buildMatchSquad(list);      // единый отбор и сортировка состава
 
     if (squad.empty())
     {
@@ -925,4 +931,193 @@ void showMatchSquad(const Queue<Person*>& list)                         // консо
             << std::fixed << std::setprecision(2) << squad[i]->calculateRating() << "\n";
     }
     std::cout << "Всего в заявке: " << limit << " игроков.\n";
+}
+
+void loadClubData(Queue<Person*>& list, ClubInfo& club)                 // выбор источника и загрузка состава
+{
+    FileTxt<Person*> textFile(CLUB_INIT_FILE);                          // текстовый файл базы персон
+    FileBin<Person*> binaryFile(CLUB_BIN_FILE);                         // бинарный файл базы персон
+    std::cout << "\nВыберите источник начальных данных:\n";
+    std::cout << "1. Ввести с клавиатуры\n";
+    std::cout << "2. Загрузить из текстового файла\n";
+    std::cout << "3. Загрузить из бинарного файла\n";
+    int sourceChoice = readIntInRange("Ваш выбор: ", 1, 3);             // источник начальных данных
+
+    bool isLoaded = false;
+    if (sourceChoice == 2)
+    {
+        try
+        {
+            textFile.load(list);                                        // загрузка из club_init.txt
+            isLoaded = true;
+            std::cout << "Состав клуба загружен из текстового файла.\n";
+            logAction("Загрузка состава из текстового файла");          // запись в журнал
+        }
+        catch (const Exception& textError)
+        {
+            clearClubList(list);                                        // очистка частичных данных
+            std::cout << "Текстовый файл недоступен (" << textError.what() << ").\n";
+        }
+    }
+    else if (sourceChoice == 3)
+    {
+        try
+        {
+            binaryFile.load(list);                                      // загрузка из club_data.bin
+            isLoaded = true;
+            std::cout << "Состав клуба загружен из бинарного файла.\n";
+            logAction("Загрузка состава из бинарного файла");           // запись события в журнал
+        }
+        catch (const Exception& binaryError)
+        {
+            clearClubList(list);                                        // очистка частичных данных
+            std::cout << "Бинарный файл недоступен (" << binaryError.what() << ").\n";
+        }
+    }
+
+    if (!isLoaded)                                                      // ручной ввод при отсутствии данных
+    {
+        if (sourceChoice != 1)
+            std::cout << "Требуется ручное заполнение начального состава.\n";
+        fillClubList(list, club);
+        logAction("Ручное заполнение состава");                         // запись события в журнал
+    }
+}
+
+void runMainMenu(Queue<Person*>& list, ClubInfo& club, std::stack<UndoAction>& undoStack) // главный цикл меню
+{
+    int menuChoice = 0;
+    do
+    {
+        std::cout << "\n---------------- ГЛАВНОЕ МЕНЮ ----------------\n";
+        std::cout << "1. Просмотр списков персонала и игроков\n";
+        std::cout << "2. Добавление новой записи\n";
+        std::cout << "3. Редактирование записи по ID\n";
+        std::cout << "4. Удаление записи\n";
+        std::cout << "5. Отмена последней операции (Undo)\n";
+        std::cout << "6. Поиск по параметрам\n";
+        std::cout << "7. Многокритериальная сортировка\n";
+        std::cout << "8. Финансовая сводка\n";
+        std::cout << "9. Заявка на матч\n";
+        std::cout << "10. Заявка на матч в файл (match_squad.txt)\n";
+        std::cout << "11. Финансовый отчёт в файл (finance_report.txt)\n";
+        std::cout << "0. Выход\n";
+        menuChoice = readIntInRange("Выберите действие: ", 0, 11);
+
+        if (menuChoice == 1)
+        {
+            std::cout << "\nВыберите категорию для просмотра:\n";
+            std::cout << "1. Все сотрудники и игроки\n";
+            std::cout << "2. Руководство клуба\n";
+            std::cout << "3. Тренерский штаб\n";
+            std::cout << "4. Полевые игроки\n";
+            std::cout << "5. Вратари команды\n";
+            int catChoice = readIntInRange("Ваш выбор: ", 1, 5);
+            showByCategory(list, catChoice);
+        }
+        else if (menuChoice == 2)
+        {
+            addRecord(list, club, undoStack);
+        }
+        else if (menuChoice == 3)
+        {
+            try
+            {
+                editRecord(list, club, undoStack);
+            }
+            catch (const Exception& editError)
+            {
+                std::cout << "Ошибка редактирования: " << editError.what() << "\n";
+            }
+        }
+        else if (menuChoice == 4)
+        {
+            deleteRecord(list, club, undoStack);
+        }
+        else if (menuChoice == 5)
+        {
+            undoLastOperation(list, club, undoStack);
+        }
+        else if (menuChoice == 6)
+        {
+            searchRecords(list);                                        // поиск по параметрам
+        }
+        else if (menuChoice == 7)
+        {
+            sortRecords(list);                                          // сортировка состава
+        }
+        else if (menuChoice == 8)
+        {
+            showFinanceSummary(list, club);                             // финансовая сводка
+        }
+        else if (menuChoice == 9)
+        {
+            showMatchSquad(list);                                       // заявка на матч
+        }
+        else if (menuChoice == 10)
+        {
+            try
+            {
+                generateMatchSquad(list);                               // файл match_squad.txt
+                std::cout << "Заявка сохранена в match_squad.txt.\n";
+                logAction("Формирование заявки в файл match_squad.txt");
+            }
+            catch (const Exception& reportError)
+            {
+                std::cout << "Ошибка формирования заявки: " << reportError.what() << "\n";
+            }
+        }
+        else if (menuChoice == 11)
+        {
+            try
+            {
+                generateFinanceReport(list, club);                      // файл finance_report.txt
+                std::cout << "Отчёт сохранён в finance_report.txt.\n";
+                logAction("Формирование финансового отчёта в файл finance_report.txt");
+            }
+            catch (const Exception& reportError)
+            {
+                std::cout << "Ошибка формирования отчёта: " << reportError.what() << "\n";
+            }
+        }
+
+    } while (menuChoice != 0);
+}
+
+void saveClubData(const Queue<Person*>& list, const ClubInfo& club)   // сохранение состава в выбранном формате
+{
+    FileTxt<Person*> textFile(CLUB_INIT_FILE);                          // текстовый файл базы персон
+    FileBin<Person*> binaryFile(CLUB_BIN_FILE);                         // бинарный файл базы персон
+
+    std::cout << "\nСохранить данные перед выходом?\n";
+    std::cout << "1. В текстовый файл\n";
+    std::cout << "2. В бинарный файл\n";
+    std::cout << "3. В оба формата\n";
+    std::cout << "0. Не сохранять\n";
+    int saveChoice = readIntInRange("Ваш выбор: ", 0, 3);               // формат сохранения данных
+
+    try
+    {
+        if (saveChoice == 1 || saveChoice == 3)
+        {
+            textFile.save(list);                                        // сохранение в club_init.txt
+            std::cout << "Данные сохранены в текстовый файл.\n";
+            logAction("Сохранение базы клуба в текстовый файл");
+        }
+        if (saveChoice == 2 || saveChoice == 3)
+        {
+            binaryFile.save(list);                                      // сохранение в club_data.bin
+            std::cout << "Данные сохранены в бинарный файл.\n";
+            logAction("Сохранение базы клуба в бинарный файл");
+        }
+        if (saveChoice != 0)
+        {
+            saveClubInfo(club);                                         // сохранение реквизитов
+            logAction("Сохранение реквизитов клуба");                   // запись события в журнал
+        }
+    }
+    catch (const Exception& saveError)
+    {
+        std::cout << "Ошибка сохранения данных: " << saveError.what() << "\n";
+    }
 }

@@ -4,6 +4,7 @@
 #include "Queue.h"
 #include "Queue.cpp"
 #include <stack>
+#include "Input.h"
 
 enum UndoType                                                           // тип выполняемой операции
 {
@@ -36,8 +37,8 @@ struct UndoAction                                                       // запис
     }
 };
 
-#include "Input.h"
 
+void showAppHeader();                                                   // вывод заголовка программы
 void initDefaultClub(ClubInfo& club);                                   // инициализация сведений о клубе
 void showClubInfo(const ClubInfo& club);                                // вывод общей информации о клубе
 bool isIdExists(const Queue<Person*>& list, int id);                    // проверка уникальности ID
@@ -47,6 +48,10 @@ double calculateTotalPayroll(const Queue<Person*>& list);               // подсч
 void fillClubList(Queue<Person*>& list, ClubInfo& club);                // начальное заполнение очереди
 void showByCategory(const Queue<Person*>& list, int category);          // вывод списков с группировкой по категориям
 void clearClubList(Queue<Person*>& list);                               // освобождение памяти объектов и очереди
+
+void loadClubData(Queue<Person*>& list, ClubInfo& club);                // выбор источника и загрузка состава
+void runMainMenu(Queue<Person*>& list, ClubInfo& club, std::stack<UndoAction>& undoStack); // главный цикл меню
+void saveClubData(const Queue<Person*>& list, const ClubInfo& club);    // сохранение состава в выбранном формате
 
 void addRecord(Queue<Person*>& list, ClubInfo& club, std::stack<UndoAction>& undoStack); // добавление новой записи в очередь
 void editRecord(Queue<Person*>& list, const ClubInfo& club, std::stack<UndoAction>& undoStack); // редактирование записи по ID

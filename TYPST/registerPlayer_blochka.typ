@@ -194,7 +194,7 @@
     #node-process(cx(2), cy(5), [
       #text(size: 5.5pt)[
         currentPayroll = 0;\
-        cur = list.getBegin()
+        it = list.begin()
       ]
     ])
     #comment-bracket-left(36pt, cy(5), 42pt, 34pt, [#text(size: 6pt)[Иниц. суммы\ зарплат и\ указателя]], cx(2) - bw/2)
@@ -202,8 +202,8 @@
 
     // Цикл while (F02)
     #node-decision(cx(2), cy(6), [
-      cur !=\
-      nullptr?
+      it !=\
+      list.end()?
     ])
 
     // Вход в тело цикла (Да -> влево по X=4, вверх на Y=-1pt в Столбец 05)
@@ -271,7 +271,7 @@
 
     #node-io(cx(3), cy(8), [
       Генерация\
-      исключения\
+      InputException\
       (throw)
     ])
     
@@ -302,7 +302,7 @@
     // БЛОК 2: Проверка типа Player (C05)
     #node-decision(cx(5), cy(3), [
       #text(size: 5.8pt)[
-        Элемент —\
+        Элемент –\
         игрок?
       ]
     ])
@@ -335,7 +335,7 @@
     #node-process(cx(5), cy(5), [
       #text(size: 5.4pt)[
         currentPayroll +=\
-        cur->data->\
+        (\*it)->\
         getSalary()
       ]
     ])
@@ -344,7 +344,7 @@
 
     // БЛОК 5: Переход к следующему узлу (F05)
     #node-process(cx(5), cy(6), [
-      cur = cur->next
+      ++it
     ])
     #comment-bracket-left(cx(4), cy(6), 48pt, 34pt, [#text(size: 6pt)[Переход к\ следующему\ узлу]], cx(5) - bw/2)
 

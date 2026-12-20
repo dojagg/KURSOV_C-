@@ -178,16 +178,15 @@
     #arrow-v(cx(2), cy(4) + bh/2, cy(5) - bh/2)
 
     #node-function(cx(2), cy(5), [
-      cur =\
-      list.getBegin()
+      it = list.begin()
     ])
-    #comment-bracket-left(40pt, cy(5), 44pt, 36pt, [#text(size: 6.2pt)[Иниц. указателя\ на начало\ очереди]], cx(2) - bw/2)
+    #comment-bracket-left(40pt, cy(5), 44pt, 36pt, [#text(size: 6.2pt)[Иниц. итератора\ очереди]], cx(2) - bw/2)
     #arrow-v(cx(2), cy(5) + bh/2, cy(6) - bh/2)
 
     // Цикл обхода очереди (F02)
     #node-decision(cx(2), cy(6), [
-      cur !=\
-      nullptr?
+      it !=\
+      list.end()?
     ])
 
     // Вход в тело цикла (Да -> влево по X=6, вверх на Y=-1pt в Столбец 05)
@@ -220,9 +219,9 @@
     #arrow-v(cx(3), cy(4), cy(6) - bh/2)
 
     #node-io(cx(3), cy(6), [
-      "Ошибка\
-      открытия\
-      файлов"
+      "throw\
+      FileException\
+      (101)"
     ])
 
     #line-v(cx(3), cy(6) + bh/2, cy(8) - 10pt)
@@ -237,7 +236,7 @@
     // ==========================================
     #node-decision(cx(5), cy(1), [
       #text(size: 5.6pt)[
-        Элемент —\
+        Элемент –\
         сотрудник\
         штаба?
       ]
@@ -248,7 +247,7 @@
 
     #node-decision(cx(5), cy(2), [
       #text(size: 5.8pt)[
-        Элемент —\
+        Элемент –\
         футболист?
       ]
     ])
@@ -299,9 +298,9 @@
     #arrow-v(cx(5), cy(7) + bh/2, cy(9) - bh/2)
 
     #node-process(cx(5), cy(9), [
-      cur = cur->next
+      ++it
     ])
-    #comment-bracket-left(cx(4), cy(9), 52pt, 36pt, [#text(size: 5.8pt)[Переход к\ следующему\ узлу очереди]], cx(5) - bw/2)
+    #comment-bracket-left(cx(4), cy(9), 52pt, 36pt, [#text(size: 5.8pt)[Переход к\ следующему\ элементу]], cx(5) - bw/2)
 
     // Возврат цикла обхода по X = 15pt в зазор над cur != nullptr?
     #line-v(cx(5), cy(9) + bh/2, 9 * dy - 2pt)

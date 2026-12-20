@@ -1,29 +1,16 @@
 #include "File.h"
-#include "ClubService.h"
+#include <cstring>
 
-template <class T>
-void FileTxt<T>::load(Queue<T>& list) const                           // загрузка из стартовых текстовых файлов
+FileBase::FileBase(const char* name)                                    // инициализация имени файла
 {
-    loadFromInitText(list);
+    this->fileName[0] = '\0';
+    if (name != nullptr)
+        strncpy_s(this->fileName, name, _TRUNCATE);
 }
 
-template <class T>
-void FileTxt<T>::save(const Queue<T>& list) const                     // сохранение в стартовые текстовые файлы
-{
-    saveToInitText(list);
-}
+FileBase::~FileBase() {}                                                // виртуальный деструктор
 
-template <class T>
-void FileBin<T>::load(Queue<T>& list) const                           // загрузка из бинарных файлов
+const char* FileBase::getFileName() const noexcept                      // возврат имени файла
 {
-    loadFromBinary(list);
+    return this->fileName;
 }
-
-template <class T>
-void FileBin<T>::save(const Queue<T>& list) const                     // сохранение в бинарные файлы
-{
-    saveToBinary(list);
-}
-
-template class FileTxt<Person*>;
-template class FileBin<Person*>;

@@ -133,8 +133,10 @@
     <ClInclude Include="Staff.h" />
     <ClInclude Include="Menu.h" />
     <ClInclude Include="Exceptions.h" />
+    <ClInclude Include="Validation.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="File.h" />
+    <ClInclude Include="Algorithm.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="FieldPlayer.cpp" />
@@ -146,8 +148,10 @@
     <ClCompile Include="Menu.cpp" />
     <ClCompile Include="Queue.cpp" />
     <ClCompile Include="Exceptions.cpp" />
+    <ClCompile Include="Validation.cpp" />
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="File.cpp" />
+    <ClCompile Include="Algorithm.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

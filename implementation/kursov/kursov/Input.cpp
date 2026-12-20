@@ -1,5 +1,5 @@
-#pragma once
 #include "Input.h"
+#include "Exceptions.h"
 
 void clearInputStream()                                                 // очистка буфера ввода после ошибки
 {
@@ -7,29 +7,47 @@ void clearInputStream()                                                 // очист
     std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
 }
 
-int readIntInRange(const char* prompt, int minVal, int maxVal)         // безопасный ввод целого числа в диапазоне
+bool readLine(const char* prompt, char* buffer, int maxLen)             // чтение строки с консоли
 {
-    int val = 0;
     while (true)
     {
         std::cout << prompt;
-        if (std::cin >> val)
-        {
-            if (val >= minVal && val <= maxVal)
-            {
-                clearInputStream();
-                return val;
-            }
-            std::cout << "Ошибка: введите число в диапазоне от "
-                << minVal << " до " << maxVal << "!\n";
-        }
-        else
+        if (!std::cin.getline(buffer, maxLen))
         {
             if (std::cin.eof())
-                return minVal;
-            std::cout << "Ошибка: некорректный ввод, повторите попытку ввода!\n";
+            {
+                std::cin.clear();
+                buffer[0] = '\0';
+                return false;                                           // конец ввода
+            }
+            std::cin.clear();
+            std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            std::cout << "Ошибка: слишком длинная строка, повторите ввод!\n";
+            continue;
         }
-        clearInputStream();
+
+        size_t length = strlen(buffer);
+        if (length > 0 && buffer[length - 1] == '\r')
+            buffer[length - 1] = '\0';                                  // удаление символа возврата каретки
+        return true;
+    }
+}
+
+int readIntInRange(const char* prompt, int minVal, int maxVal)         // безопасный ввод целого числа в диапазоне
+{
+    char line[64] = {};
+    while (true)
+    {
+        if (!readLine(prompt, line, sizeof(line)))
+            return minVal;
+        try
+        {
+            return validation::parseInt(line, minVal, maxVal, "value");
+        }
+        catch (const InputException& error)
+        {
+            std::cout << "Ошибка: " << error.what() << "!\n";
+        }
     }
 }
 
@@ -40,28 +58,21 @@ int readIntWithBounds(const char* label, int minVal, int maxVal)        // promp
     return readIntInRange(prompt, minVal, maxVal);
 }
 
-double readPositiveDouble(const char* prompt)                          // безопасный ввод положительного дробного числа
+double readPositiveDouble(const char* prompt)                           // безопасный ввод положительного дробного числа
 {
-    double val = 0.0;
+    char line[64] = {};
     while (true)
     {
-        std::cout << prompt;
-        if (std::cin >> val)
+        if (!readLine(prompt, line, sizeof(line)))
+            return 0.0;
+        try
         {
-            if (val > 0.0)
-            {
-                clearInputStream();
-                return val;
-            }
-            std::cout << "Ошибка: число должно быть больше нуля!\n";
+            return validation::parseDouble(line, true, "salary");
         }
-        else
+        catch (const InputException& error)
         {
-            if (std::cin.eof())
-                return 0.0;
-            std::cout << "Ошибка: некорректный ввод, повторите попытку!\n";
+            std::cout << "Ошибка: " << error.what() << "!\n";
         }
-        clearInputStream();
     }
 }
 
@@ -69,29 +80,39 @@ void readNonEmptyString(const char* prompt, char* buffer, int maxLen)  // безопа
 {
     while (true)
     {
-        std::cout << prompt;
-        if (std::cin.getline(buffer, maxLen))
+        if (!readLine(prompt, buffer, maxLen))
+            return;
+
+        bool hasNonSpace = false;
+        for (size_t i = 0; buffer[i] != '\0'; i++)
         {
-            size_t len = strlen(buffer);
-            bool hasNonSpace = false;
-            for (size_t i = 0; i < len; i++)
+            if (buffer[i] != ' ' && buffer[i] != '\t')
             {
-                if (buffer[i] != ' ' && buffer[i] != '\t')
-                {
-                    hasNonSpace = true;
-                    break;
-                }
+                hasNonSpace = true;
+                break;
             }
-            if (hasNonSpace)
-                return;
-            std::cout << "Ошибка: строка не может быть пустой!\n";
         }
-        else
+        if (hasNonSpace)
+            return;
+        std::cout << "Ошибка: строка не может быть пустой!\n";
+    }
+}
+
+void readValidatedString(const char* prompt, char* buffer, int maxLen,  // ввод строки с проверкой предметных правил
+    TextValidator validator, const char* fieldName)
+{
+    while (true)
+    {
+        if (!readLine(prompt, buffer, maxLen))
+            return;
+        try
         {
-            if (std::cin.eof())
-                return;
-            clearInputStream();
-            std::cout << "Ошибка: критическая ошибка чтения строки!\n";
+            validator(buffer, fieldName);
+            return;
+        }
+        catch (const InputException& error)
+        {
+            std::cout << "Ошибка: " << error.what() << "!\n";
         }
     }
 }
