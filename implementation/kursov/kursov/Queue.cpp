@@ -175,10 +175,16 @@ bool Queue<T>::remove(T node)                                           // Удале
 }
 
 template <class T>
-item<T>* Queue<T>::detach(item<T>* node)                                // Отсоединение узла
+item<T>* Queue<T>::detach(item<T>* node)                                // Отсоединение узла с проверкой принадлежности
 {
     if (node == nullptr)
         return nullptr;
+
+    item<T>* current = this->head;                                      // поиск узла в очереди
+    while (current != nullptr && current != node)
+        current = current->next;
+    if (current == nullptr)
+        throw ContainerException(CONTAINER_NODE_NOT_FOUND, "Узел не принадлежит очереди");
 
     if (node->prev != nullptr)
         node->prev->next = node->next;

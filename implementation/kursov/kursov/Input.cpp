@@ -1,13 +1,7 @@
 #include "Input.h"
 #include "Exceptions.h"
 
-void clearInputStream()                                                 // очистка буфера ввода после ошибки
-{
-    std::cin.clear();
-    std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
-}
-
-bool readLine(const char* prompt, char* buffer, int maxLen)             // чтение строки с консоли
+static bool readLine(const char* prompt, char* buffer, int maxLen)         // чтение строки с консоли
 {
     while (true)
     {
@@ -18,7 +12,7 @@ bool readLine(const char* prompt, char* buffer, int maxLen)             // чтени
             {
                 std::cin.clear();
                 buffer[0] = '\0';
-                return false;                                           // конец ввода
+                return false;                                       // конец ввода
             }
             std::cin.clear();
             std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
@@ -28,50 +22,91 @@ bool readLine(const char* prompt, char* buffer, int maxLen)             // чтени
 
         size_t length = strlen(buffer);
         if (length > 0 && buffer[length - 1] == '\r')
-            buffer[length - 1] = '\0';                                  // удаление символа возврата каретки
+            buffer[length - 1] = '\0';                              // удаление символа возврата каретки
         return true;
     }
 }
 
-int readIntInRange(const char* prompt, int minVal, int maxVal)         // безопасный ввод целого числа в диапазоне
+static bool readLineRest()                                                 // остаток строки после числа: только пробелы до '\n'
 {
-    char line[64] = {};
+    bool clean = true;
+    char c = 0;
+    while (std::cin.get(c))
+    {
+        if (c == '\n')
+            break;
+        if (c != ' ' && c != '\t' && c != '\r')
+            clean = false;                                          // лишние символы после числа
+    }
+    return clean;
+}
+
+static void skipLine()                                                     // пропуск остатка строки после ошибки
+{
+    std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+}
+
+int readIntInRange(const char* label, int minVal, int maxVal)          // ввод целого числа напрямую из потока ввода
+{
+    char prompt[160] = {};
+    sprintf_s(prompt, "%s (%d - %d): ", label, minVal, maxVal);
+
+    int value = 0;
     while (true)
     {
-        if (!readLine(prompt, line, sizeof(line)))
-            return minVal;
-        try
+        std::cout << prompt;
+        if (std::cin >> value)                                          // число читается потоком, не строкой
         {
-            return validation::parseInt(line, minVal, maxVal, "value");
+            if (!readLineRest())
+            {
+                std::cout << "Ошибка: лишние символы после числа, повторите ввод!\n";
+                continue;
+            }
+            if (value >= minVal && value <= maxVal)
+                return value;
+            std::cout << "Ошибка: значение должно быть от " << minVal << " до " << maxVal << "!\n";
         }
-        catch (const InputException& error)
+        else
         {
-            std::cout << "Ошибка: " << error.what() << "!\n";
+            if (std::cin.eof())
+            {
+                std::cin.clear();
+                return minVal;                                          // конец ввода
+            }
+            std::cin.clear();
+            skipLine();
+            std::cout << "Ошибка: введите целое число!\n";
         }
     }
 }
 
-int readIntWithBounds(const char* label, int minVal, int maxVal)        // prompt с автоматически генерируемым диапазоном
-{
-    char prompt[160] = {};
-    sprintf_s(prompt, "%s (%d - %d): ", label, minVal, maxVal);
-    return readIntInRange(prompt, minVal, maxVal);
-}
-
 double readPositiveDouble(const char* prompt)                           // безопасный ввод положительного дробного числа
 {
-    char line[64] = {};
+    double value = 0.0;
     while (true)
     {
-        if (!readLine(prompt, line, sizeof(line)))
-            return 0.0;
-        try
+        std::cout << prompt;
+        if (std::cin >> value)                                          // число читается потоком, не строкой
         {
-            return validation::parseDouble(line, true, "salary");
+            if (!readLineRest())
+            {
+                std::cout << "Ошибка: лишние символы после числа, повторите ввод!\n";
+                continue;
+            }
+            if (std::isfinite(value) && value > 0.0)
+                return value;
+            std::cout << "Ошибка: число должно быть положительным!\n";
         }
-        catch (const InputException& error)
+        else
         {
-            std::cout << "Ошибка: " << error.what() << "!\n";
+            if (std::cin.eof())
+            {
+                std::cin.clear();
+                return 0.0;                                             // конец ввода
+            }
+            std::cin.clear();
+            skipLine();
+            std::cout << "Ошибка: введите дробное число!\n";
         }
     }
 }

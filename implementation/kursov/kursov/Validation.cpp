@@ -6,58 +6,55 @@
 #include <cstring>
 #include <cstdio>
 
-namespace
+static bool isCyrillicLetter(unsigned char c)                              // проверка русской буквы CP1251
 {
-    bool isCyrillicLetter(unsigned char c)                              // проверка русской буквы CP1251
-    {
-        return (c >= 0xC0 && c <= 0xFF) || c == 0xA8 || c == 0xB8;
-    }
+    return (c >= 0xC0 && c <= 0xFF) || c == 0xA8 || c == 0xB8;
+}
 
-    bool isLatinLetter(unsigned char c)                                 // проверка латинской буквы
-    {
-        return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
-    }
+static bool isLatinLetter(unsigned char c)                                 // проверка латинской буквы
+{
+    return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
+}
 
-    bool isDigit(unsigned char c)                                       // проверка десятичной цифры
-    {
-        return c >= '0' && c <= '9';
-    }
+static bool isDigit(unsigned char c)                                       // проверка десятичной цифры
+{
+    return c >= '0' && c <= '9';
+}
 
-    void checkTextBase(const char* value, int maxLen, const char* field) // общая проверка длины и пустоты
-    {
-        if (value == nullptr)
-            throw InputException(INPUT_NULL_ARGUMENT, "Передан нулевой указатель строки", field);
-        if (value[0] == '\0')
-            throw InputException(INPUT_EMPTY, "Строка не может быть пустой", field);
-        if (strlen(value) >= static_cast<size_t>(maxLen))
-            throw InputException(INPUT_TOO_LONG, "Слишком длинная строка", field);
-    }
+static void checkTextBase(const char* value, int maxLen, const char* field) // общая проверка длины и пустоты
+{
+    if (value == nullptr)
+        throw InputException(INPUT_NULL_ARGUMENT, "Передан нулевой указатель строки", field);
+    if (value[0] == '\0')
+        throw InputException(INPUT_EMPTY, "Строка не может быть пустой", field);
+    if (strlen(value) >= static_cast<size_t>(maxLen))
+        throw InputException(INPUT_TOO_LONG, "Слишком длинная строка", field);
+}
 
-    void checkLettersAndPunctuation(const char* value, const char* field, bool allowParentheses, bool allowDot) // общий фильтр символов
+static void checkLettersAndPunctuation(const char* value, const char* field, bool allowParentheses, bool allowDot) // общий фильтр символов
+{
+    for (size_t i = 0; value[i] != '\0'; i++)
     {
-        for (size_t i = 0; value[i] != '\0'; i++)
-        {
-            unsigned char c = static_cast<unsigned char>(value[i]);
-            if (isCyrillicLetter(c) || isLatinLetter(c) || c == ' ' || c == '-')
-                continue;
-            if (allowParentheses && (c == '(' || c == ')'))
-                continue;
-            if (allowDot && c == '.')
-                continue;
-            throw InputException(INPUT_INVALID_CHARS, "Недопустимые символы в текстовом поле", field);
-        }
+        unsigned char c = static_cast<unsigned char>(value[i]);
+        if (isCyrillicLetter(c) || isLatinLetter(c) || c == ' ' || c == '-')
+            continue;
+        if (allowParentheses && (c == '(' || c == ')'))
+            continue;
+        if (allowDot && c == '.')
+            continue;
+        throw InputException(INPUT_INVALID_CHARS, "Недопустимые символы в текстовом поле", field);
     }
+}
 
-    bool hasLetter(const char* value)                                   // проверка наличия хотя бы одной буквы
+static bool hasLetter(const char* value)                                   // проверка наличия хотя бы одной буквы
+{
+    for (size_t i = 0; value[i] != '\0'; i++)
     {
-        for (size_t i = 0; value[i] != '\0'; i++)
-        {
-            unsigned char c = static_cast<unsigned char>(value[i]);
-            if (isCyrillicLetter(c) || isLatinLetter(c))
-                return true;
-        }
-        return false;
+        unsigned char c = static_cast<unsigned char>(value[i]);
+        if (isCyrillicLetter(c) || isLatinLetter(c))
+            return true;
     }
+    return false;
 }
 
 namespace validation

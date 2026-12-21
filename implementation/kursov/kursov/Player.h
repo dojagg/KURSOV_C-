@@ -26,6 +26,4 @@ public:
     virtual double calculateRating() const = 0;                         // метод расчета рейтинга полезности
     void printInfo() const override;
     static void printHeader(bool isGoalkeeper);                         // заголовок таблицы игроков
-    friend std::ostream& operator<<(std::ostream& os, const Player& player); // вывод игрока в поток
-    friend std::istream& operator>>(std::istream& is, Player& player);  // ввод игрока из потока
 };

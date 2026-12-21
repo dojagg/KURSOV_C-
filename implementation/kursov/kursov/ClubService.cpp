@@ -1,5 +1,4 @@
 #include "ClubService.h"
-#include "Algorithm.h"
 #include "Exceptions.h"
 #include "Validation.h"
 #include "Staff.h"
@@ -9,6 +8,7 @@
 #include <iomanip>
 #include <cstring>
 #include <vector>
+#include <algorithm>
 #include <ctime>
 #include <cstdio>
 
@@ -72,13 +72,15 @@ void loadClubInfo(ClubInfo& club)                                       // чтени
         if (line[0] == '\0' || line[0] == '#')
             continue;
 
-        char* separator = strchr(line, '=');                            // разделитель ключ=значение
+        char* separator = strchr(line, ' ');                            // колонки таблицы разделены пробелами
         if (separator == nullptr)
             continue;
 
         *separator = '\0';
         const char* key = line;
         const char* value = separator + 1;
+        while (*value == ' ')                                           // пропуск пробелов между колонками
+            value++;
 
         try
         {
@@ -125,12 +127,12 @@ void saveClubInfo(const ClubInfo& club)                                 // сохра
     if (!outFile.is_open())
         throwFileOpenError(CLUB_INFO_FILE);
 
-    outFile << "club_name=" << club.club_name << "\n";
-    outFile << "foundation_year=" << club.foundation_year << "\n";
-    outFile << "stadium=" << club.stadium << "\n";
-    outFile << "address=" << club.address << "\n";
-    outFile << "staff_count=" << club.staff_count << "\n";
-    outFile << "total_budget=" << std::fixed << std::setprecision(2) << club.total_budget << "\n";
+    outFile << std::left << std::setw(20) << "club_name" << club.club_name << "\n";
+    outFile << std::setw(20) << "foundation_year" << club.foundation_year << "\n";
+    outFile << std::setw(20) << "stadium" << club.stadium << "\n";
+    outFile << std::setw(20) << "address" << club.address << "\n";
+    outFile << std::setw(20) << "staff_count" << club.staff_count << "\n";
+    outFile << std::setw(20) << "total_budget" << std::fixed << std::setprecision(2) << club.total_budget << "\n";
 
     if (!outFile)
         throw FileException(FILE_WRITE, "Ошибка записи реквизитов клуба", CLUB_INFO_FILE);
@@ -157,16 +159,45 @@ FinanceStats collectFinanceStats(const Queue<Person*>& list)            // сбор 
     return stats;
 }
 
+static bool compareByRating(const Player* first, const Player* second)  // сравнение игроков по рейтингу
+{
+    return first->calculateRating() > second->calculateRating();
+}
+
+std::vector<Player*> buildMatchSquad(const Queue<Person*>& list)        // отбор здоровых игроков для заявки
+{
+    std::vector<Player*> squad;
+    for (Person* person : list)
+    {
+        Player* player = dynamic_cast<Player*>(person);
+        if (player != nullptr && !player->getIsInjured())
+            squad.push_back(player);
+    }
+
+    std::sort(squad.begin(), squad.end(), compareByRating);
+    if (squad.size() > static_cast<size_t>(MAX_SQUAD_SIZE))
+        squad.resize(MAX_SQUAD_SIZE);
+    return squad;
+}
+
+static const char* playerPosition(const Player* player)                 // амплуа игрока для заявки на матч
+{
+    const FieldPlayer* fieldPlayer = dynamic_cast<const FieldPlayer*>(player);
+    if (fieldPlayer != nullptr)
+        return fieldPlayer->getPosition();
+    const Goalkeeper* goalkeeper = dynamic_cast<const Goalkeeper*>(player);
+    if (goalkeeper != nullptr)
+        return ROLE_GOALKEEPER_TEXT;
+    return "-";
+}
+
 void generateMatchSquad(const Queue<Person*>& list)                     // формирование заявки на матч
 {
     std::ofstream outFile(MATCH_SQUAD_FILE);                            // открытие файла заявки
     if (!outFile.is_open())
         throwFileOpenError(MATCH_SQUAD_FILE);
 
-    std::vector<Player*> squad = Algorithm::buildMatchSquad(list);      // единый отбор и сортировка состава
-
-    outFile << std::left << std::setw(10) << "Статус" << std::setw(25) << "ФИО"
-        << std::setw(10) << "Номер" << "Рейтинг" << "\n";
+    std::vector<Player*> squad = buildMatchSquad(list);                 // единый отбор и сортировка состава
 
     int limit = static_cast<int>(squad.size());                         // состав уже ограничен лимитом
     for (int i = 0; i < limit; i++)                                     // запись лучших игроков в файл
@@ -179,6 +210,7 @@ void generateMatchSquad(const Queue<Person*>& list)                     // форми
 
         outFile << std::left << std::setw(10) << status
             << std::setw(25) << fullName
+            << std::setw(13) << playerPosition(squad[i])
             << std::setw(10) << squad[i]->getNumber()
             << std::fixed << std::setprecision(2) << squad[i]->calculateRating() << "\n";
     }
@@ -197,7 +229,6 @@ void generateFinanceReport(const Queue<Person*>& list, const ClubInfo& club) // 
     FinanceStats stats = collectFinanceStats(list);                     // единый расчет финансовых показателей
 
     outFile << std::fixed << std::setprecision(2);                      // формат денежных сумм
-    outFile << "=== ФИНАНСОВЫЙ ОТЧЕТ ФУТБОЛЬНОГО КЛУБА ===\n";
     outFile << "Название клуба: " << club.club_name << "\n";
     outFile << "Домашняя арена: " << club.stadium << "\n";
     outFile << "Общий годовой бюджет: " << club.total_budget << " BYN\n";
@@ -211,10 +242,9 @@ void generateFinanceReport(const Queue<Person*>& list, const ClubInfo& club) // 
     outFile << "Численность персонала: " << stats.staff_count << "\n";
     outFile << "Численность футболистов: " << stats.players_count << "\n\n";
 
-    outFile << "Сотрудники и игроки с истекающими контрактами (" << getCurrentYear() << " год):\n";
     for (Person* person : stats.expiring_contracts)                     // список истекающих контрактов
     {
-        outFile << "- " << person->getSurname() << " " << person->getName()
+        outFile << "  " << person->getSurname() << " " << person->getName()
             << " (Контракт до: " << person->getContractEnd() << ")\n";
     }
 
@@ -240,8 +270,8 @@ void registerPlayer(Queue<Person*>& list, ClubInfo& club, Player* newPlayer, boo
             if (pl->getNumber() == newPlayer->getNumber())
                 throw InputException(INPUT_DUPLICATE_NUMBER, "Данный игровой номер уже занят", "number");
         }
-
-        currentPayroll += person->getSalary();
+        if(person != nullptr)
+            currentPayroll += person->getSalary();
     }
 
     if (currentPayroll + newPlayer->getSalary() > club.total_budget)    // контроль лимита бюджета клуба

@@ -32,8 +32,6 @@ public:
     void setContractEnd(const char* contractEnd);                       // установка даты окончания контракта
 
     virtual void printInfo() const;                                     // вывод на экран
-    friend std::ostream& operator<<(std::ostream& os, const Person& person); // вывод объекта в поток
-    friend std::istream& operator>>(std::istream& is, Person& person);  // ввод объекта из потока
 };
 
 std::ostream& operator<<(std::ostream& os, Person* const& person);      // сериализация указателя на персону

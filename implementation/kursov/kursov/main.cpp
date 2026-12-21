@@ -7,8 +7,8 @@
 
 int main()
 {
-    SetConsoleCP(1251);                                                 // ввод с клавиатуры в CP1251
-    SetConsoleOutputCP(1251);                                           // вывод в CP1251
+    SetConsoleCP(1251);                                                 
+    SetConsoleOutputCP(1251);                                           
     setlocale(LC_ALL, "Russian");
     int restartChoice = 0;
 
@@ -40,7 +40,7 @@ int main()
         clearUndoStack(undoStack);
         clearClubList(clubList);
 
-        restartChoice = readIntInRange("Перезапустить программу? (1 - да, 0 - нет): ", 0, 1);
+        restartChoice = readIntInRange("Перезапустить программу? (1 - да, 0 - нет)", 0, 1);
 
     } while (restartChoice == 1);
 

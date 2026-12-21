@@ -6,7 +6,7 @@
 
 class Player;
 
-// POD-результат расчёта: только промежуточные показатели без инвариантов и методов
+
 struct FinanceStats                                                    // сводная финансовая статистика клуба
 {
     double total_salary;
@@ -21,6 +21,7 @@ void logAction(const char* action);                                     // запис
 int getCurrentYear();                                                   // текущий год для проверки контрактов
 bool isContractExpiringThisYear(const char* contractEnd);               // проверка окончания контракта в текущем году
 FinanceStats collectFinanceStats(const Queue<Person*>& list);           // сбор финансовой статистики и контрактов
+std::vector<Player*> buildMatchSquad(const Queue<Person*>& list);       // отбор и сортировка заявки на матч
 void generateMatchSquad(const Queue<Person*>& list);                    // формирование заявки команды на матч
 void generateFinanceReport(const Queue<Person*>& list, const ClubInfo& club); // формирование фин. отчета и контрактов
 void registerPlayer(Queue<Person*>& list, ClubInfo& club, Player* newPlayer, bool insertAtFront = false); // проверка и добавление игрока

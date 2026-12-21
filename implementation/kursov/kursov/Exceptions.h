@@ -21,7 +21,8 @@ enum ErrorCode                                                          // коды 
     FILE_FORMAT,                                                        // ошибка формата файла
     FILE_WRITE,                                                         // ошибка записи файла
     CONTAINER_EMPTY_FRONT = 201,                                        // извлечение из пустого начала
-    CONTAINER_EMPTY_BACK                                                // извлечение из пустого конца
+    CONTAINER_EMPTY_BACK,                                               // извлечение из пустого конца
+    CONTAINER_NODE_NOT_FOUND                                            // узел не принадлежит очереди
 };
 
 class Exception : public std::exception                                 // базовое исключение курсовой работы

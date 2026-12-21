@@ -42,6 +42,8 @@ void showAppHeader();                                                   // вывод
 void initDefaultClub(ClubInfo& club);                                   // инициализация сведений о клубе
 void showClubInfo(const ClubInfo& club);                                // вывод общей информации о клубе
 bool isIdExists(const Queue<Person*>& list, int id);                    // проверка уникальности ID
+Person* findById(const Queue<Person*>& list, int id);                   // поиск записи по уникальному ID (MenuRecords.cpp)
+void printRecord(const Person* target);                                 // печать одной записи с шапкой (MenuEdit.cpp)
 bool isNumberUsed(const Queue<Person*>& list, int number);              // проверка занятости игрового номера
 double calculateTotalPayroll(const Queue<Person*>& list);               // подсчет общего фонда зарплат
 
@@ -60,6 +62,6 @@ void undoLastOperation(Queue<Person*>& list, ClubInfo& club, std::stack<UndoActi
 void clearUndoStack(std::stack<UndoAction>& undoStack);                 // очистка стека возврата при выходе
 
 void searchRecords(const Queue<Person*>& list);                         // поиск записей по критериям сравнения
-void sortRecords(Queue<Person*>& list);                                 // многокритериальная сортировка списка
+void sortRecords(Queue<Person*>& list, std::stack<UndoAction>& undoStack); // многокритериальная сортировка списка
 void showFinanceSummary(const Queue<Person*>& list, const ClubInfo& club); // вывод финансовых показателей клуба
 void showMatchSquad(const Queue<Person*>& list);                        // формирование заявки на матч

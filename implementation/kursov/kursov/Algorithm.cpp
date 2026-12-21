@@ -1,25 +1,35 @@
+#pragma once
 #include "Algorithm.h"
-#include "Person.h"
-#include "Player.h"
-#include "Constants.h"
+#include <algorithm>
+#include <cstddef>
 
-static bool compareByRating(const Player* first, const Player* second)  // сравнение игроков по рейтингу
+template <class Base, class Target, class Predicate>
+std::vector<Target*> Algorithm::findAll(const Queue<Base*>& list, const Predicate& predicate) // отбор подходящих объектов
 {
-    return first->calculateRating() > second->calculateRating();
+    std::vector<Target*> result;
+    for (QueueIterator<Base*> it = list.begin(); it != list.end(); ++it)
+    {
+        Target* target = dynamic_cast<Target*>(*it);
+        if (target != nullptr && predicate(target))
+            result.push_back(target);
+    }
+    return result;
 }
 
-std::vector<Player*> Algorithm::buildMatchSquad(const Queue<Person*>& list) // отбор здоровых игроков для заявки
+template <class T, class Compare>
+void Algorithm::sortQueue(Queue<T>& list, const Compare& compare)       // сортировка очереди через std::vector и std::sort
 {
-    std::vector<Player*> squad;
-    for (Person* person : list)
+    std::vector<T> values;
+    for (QueueIterator<T> it = list.begin(); it != list.end(); ++it)
+        values.push_back(*it);
+
+    while (list.getBegin() != nullptr)
     {
-        Player* player = dynamic_cast<Player*>(person);
-        if (player != nullptr && !player->getIsInjured())
-            squad.push_back(player);
+        item<T>* node = list.detach(list.getBegin());
+        delete node;
     }
 
-    std::sort(squad.begin(), squad.end(), compareByRating);
-    if (squad.size() > static_cast<size_t>(MAX_SQUAD_SIZE))
-        squad.resize(MAX_SQUAD_SIZE);
-    return squad;
+    std::sort(values.begin(), values.end(), compare);
+    for (std::size_t i = 0; i < values.size(); ++i)
+        list.push_back(values[i]);
 }

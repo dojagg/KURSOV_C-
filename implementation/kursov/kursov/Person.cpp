@@ -3,7 +3,6 @@
 #include "Player.h"
 #include "FieldPlayer.h"
 #include "GoalKeeper.h"
-#include "File.h"
 #include "Exceptions.h"
 #include "Validation.h"
 #include <cstring>
@@ -119,204 +118,122 @@ void Person::printInfo() const                                          // форма
         << std::setw(12) << this->contractEnd;
 }
 
-namespace
+// Ширины колонок текстовой таблицы: колонки разделены пробелами, как в match_squad.txt
+static const int WIDTH_ID = 5;
+static const int WIDTH_SURNAME = 14;
+static const int WIDTH_NAME = 12;
+static const int WIDTH_AGE = 8;
+static const int WIDTH_SALARY = 12;
+static const int WIDTH_CONTRACT = 12;
+static const int WIDTH_ROLE = 13;                                       // категория сотрудника или амплуа игрока
+static const int WIDTH_NUMBER = 6;                                      // только игроки
+static const int WIDTH_MATCHES = 6;                                     // только игроки
+static const int WIDTH_INJURED = 2;                                     // только игроки
+static const int WIDTH_STAT1 = 10;                                      // голы / пропущенные мячи
+// последняя колонка (должность, передачи, сейвы) — остаток строки без фиксированной ширины
+
+static void trimInPlace(char* text)                                     // обрезка пробелов по краям колонки
 {
-    void writeBaseFields(std::ostream& os, const Person& person)        // запись общих полей персоны
-    {
-        os << person.getId() << ';'
-            << person.getSurname() << ';'
-            << person.getName() << ';'
-            << person.getAge() << ';'
-            << std::fixed << std::setprecision(2) << person.getSalary() << ';'
-            << person.getContractEnd();
-    }
-
-    void writePlayerFields(std::ostream& os, const Player& player)      // запись общих полей игрока
-    {
-        os << ';' << player.getNumber()
-            << ';' << player.getMatches()
-            << ';' << (player.getIsInjured() ? 1 : 0);
-    }
-
-    const int MAX_RECORD_FIELDS = 16;                                   // максимум полей в текстовой записи
-
-    struct RecordFields                                                 // результат разбора строки записи
-    {
-        char* items[MAX_RECORD_FIELDS];
-        int count;
-    };
-
-    void splitRecord(char* line, RecordFields& fields)                  // разбор строки по разделителю ';'
-    {
-        fields.count = 0;
-        char* current = line;
-        while (true)
-        {
-            if (fields.count >= MAX_RECORD_FIELDS)
-                throw InputException(INPUT_INVALID_FORMAT, "Слишком много полей в записи", "record");
-            fields.items[fields.count++] = current;
-            char* separator = strchr(current, ';');
-            if (separator == nullptr)
-                break;
-            *separator = '\0';
-            current = separator + 1;
-        }
-    }
-
-    void requireFieldCount(const RecordFields& fields, int expected)    // проверка числа полей записи
-    {
-        if (fields.count != expected)
-            throw InputException(INPUT_INVALID_FORMAT, "Неверное количество полей в записи", "record");
-    }
-
-    bool readRecordLine(std::istream& is, char* line, int size)         // чтение непустой строки записи
-    {
-        while (true)
-        {
-            if (!is.getline(line, size))
-            {
-                if (is.eof() && is.gcount() == 0)
-                    return false;
-                is.clear();
-                is.ignore(1024, '\n');
-                throw InputException(INPUT_TOO_LONG, "Слишком длинная строка записи", "record");
-            }
-            size_t length = strlen(line);
-            if (length > 0 && line[length - 1] == '\r')
-                line[length - 1] = '\0';
-            if (line[0] != '\0')
-                return true;
-        }
-    }
-
-    int parseIntField(const char* value, int minVal, int maxVal, const char* field) // чтение целого поля
-    {
-        return validation::parseInt(value, minVal, maxVal, field);
-    }
-
-    int parseInjuredField(const char* value)                            // чтение признака травмы
-    {
-        int result = validation::parseInt(value, 0, 1, "isInjured");
-        return result;
-    }
-
-    Person* parsePersonRecord(char* line, const char* expectedTag)      // разбор одной текстовой записи
-    {
-        RecordFields fields = {};
-        splitRecord(line, fields);
-        if (fields.count < 1)
-            throw InputException(INPUT_INVALID_FORMAT, "Пустая запись", "record");
-
-        const char* tag = fields.items[0];
-        if (expectedTag != nullptr && strcmp(tag, expectedTag) != 0)
-            throw InputException(INPUT_INVALID_FORMAT, "Неожиданный тип записи", "record");
-
-        if (strcmp(tag, "P") == 0)
-        {
-            requireFieldCount(fields, 7);
-            int id = parseIntField(fields.items[1], 1, MAX_ID, "id");
-            int age = parseIntField(fields.items[4], MIN_AGE, MAX_AGE, "age");
-            double salary = validation::parseDouble(fields.items[5], true, "salary");
-            return new Person(id, fields.items[2], fields.items[3], age, salary, fields.items[6]);
-        }
-        if (strcmp(tag, "S") == 0)
-        {
-            requireFieldCount(fields, 9);
-            int id = parseIntField(fields.items[1], 1, MAX_ID, "id");
-            int age = parseIntField(fields.items[4], MIN_AGE, MAX_AGE, "age");
-            double salary = validation::parseDouble(fields.items[5], true, "salary");
-            return new Staff(id, fields.items[2], fields.items[3], age, salary, fields.items[6], fields.items[7], fields.items[8]);
-        }
-        if (strcmp(tag, "F") == 0)
-        {
-            requireFieldCount(fields, 13);
-            int id = parseIntField(fields.items[1], 1, MAX_ID, "id");
-            int age = parseIntField(fields.items[4], MIN_AGE, MAX_AGE, "age");
-            double salary = validation::parseDouble(fields.items[5], true, "salary");
-            int number = parseIntField(fields.items[7], MIN_NUMBER, MAX_NUMBER, "number");
-            int matches = parseIntField(fields.items[8], 0, MAX_MATCHES, "matches");
-            bool isInjured = parseInjuredField(fields.items[9]) != 0;
-            int goals = parseIntField(fields.items[11], 0, MAX_GOALS, "goals");
-            int assists = parseIntField(fields.items[12], 0, MAX_ASSISTS, "assists");
-            return new FieldPlayer(id, fields.items[2], fields.items[3], age, salary, fields.items[6],
-                number, matches, isInjured, fields.items[10], goals, assists);
-        }
-        if (strcmp(tag, "G") == 0)
-        {
-            requireFieldCount(fields, 12);
-            int id = parseIntField(fields.items[1], 1, MAX_ID, "id");
-            int age = parseIntField(fields.items[4], MIN_AGE, MAX_AGE, "age");
-            double salary = validation::parseDouble(fields.items[5], true, "salary");
-            int number = parseIntField(fields.items[7], MIN_NUMBER, MAX_NUMBER, "number");
-            int matches = parseIntField(fields.items[8], 0, MAX_MATCHES, "matches");
-            bool isInjured = parseInjuredField(fields.items[9]) != 0;
-            int conceded = parseIntField(fields.items[10], 0, MAX_CONCEDED, "concededGoals");
-            int saves = parseIntField(fields.items[11], 0, MAX_SAVES, "saves");
-            return new Goalkeeper(id, fields.items[2], fields.items[3], age, salary, fields.items[6],
-                number, matches, isInjured, conceded, saves);
-        }
-
-        throw InputException(INPUT_INVALID_FORMAT, "Неизвестный тип записи", "record");
-    }
-
-    template <class T>
-    T* parseExpectedRecord(std::istream& is, const char* tag)           // чтение записи ожидаемого типа
-    {
-        char line[1024];
-        if (!readRecordLine(is, line, sizeof(line)))
-        {
-            is.setstate(std::ios::failbit);
-            return nullptr;
-        }
-        Person* parsed = parsePersonRecord(line, tag);
-        T* casted = dynamic_cast<T*>(parsed);
-        if (casted == nullptr)
-        {
-            delete parsed;
-            throw InputException(INPUT_INVALID_FORMAT, "Неожиданный тип объекта", "record");
-        }
-        return casted;
-    }
+    size_t start = 0;
+    while (text[start] == ' ')
+        start++;
+    size_t length = strlen(text);
+    while (length > start && text[length - 1] == ' ')
+        length--;
+    size_t newLength = length - start;
+    memmove(text, text + start, newLength);
+    text[newLength] = '\0';
 }
 
-std::ostream& operator<<(std::ostream& os, const Person& person)        // сериализация базовой персоны
+static void readStreamColumn(std::istream& is, int width, char* buffer, int size) // колонка фиксированной ширины напрямую из потока
 {
-    os << "P;";
-    writeBaseFields(os, person);
-    return os;
+    int i = 0;
+    for (int p = 0; p < width; p++)
+    {
+        char c = 0;
+        if (!is.get(c))
+            break;
+        if (i < size - 1)
+            buffer[i++] = c;
+    }
+    buffer[i] = '\0';
+    trimInPlace(buffer);
 }
 
-std::ostream& operator<<(std::ostream& os, const Staff& staff)          // сериализация сотрудника
+static void readStreamRest(std::istream& is, char* buffer, int size)    // последняя колонка — остаток строки
 {
-    os << "S;";
-    writeBaseFields(os, staff);
-    os << ';' << staff.getRole() << ';' << staff.getTitle();
-    return os;
+    if (!is.getline(buffer, size))
+    {
+        is.clear();
+        buffer[0] = '\0';
+    }
+    size_t length = strlen(buffer);
+    if (length > 0 && buffer[length - 1] == '\r')
+        buffer[length - 1] = '\0';                                      // удаление возврата каретки
+    trimInPlace(buffer);
 }
 
-std::ostream& operator<<(std::ostream& os, const Player& player)        // сериализация общих полей игрока
+static int readStreamInt(std::istream& is, int width, int minVal, int maxVal, const char* field) // числовая колонка из потока
 {
-    os << "PL;";
-    writeBaseFields(os, player);
-    writePlayerFields(os, player);
+    char buffer[64] = {};
+    readStreamColumn(is, width, buffer, sizeof(buffer));
+    return validation::parseInt(buffer, minVal, maxVal, field);
+}
+
+static double readStreamDouble(std::istream& is, int width, const char* field) // дробная колонка из потока
+{
+    char buffer[64] = {};
+    readStreamColumn(is, width, buffer, sizeof(buffer));
+    return validation::parseDouble(buffer, true, field);
+}
+
+static void writeBaseColumns(std::ostream& os, const Person& person)    // запись общих колонок персоны
+{
+    os << std::left << std::setw(WIDTH_ID) << person.getId()
+        << std::setw(WIDTH_SURNAME) << person.getSurname()
+        << std::setw(WIDTH_NAME) << person.getName()
+        << std::setw(WIDTH_AGE) << person.getAge()
+        << std::setw(WIDTH_SALARY) << std::fixed << std::setprecision(2) << person.getSalary()
+        << std::setw(WIDTH_CONTRACT) << person.getContractEnd();
+}
+
+static void readBaseColumns(std::istream& is, int& id, char* surname, char* name, // чтение общих колонок из потока
+    int& age, double& salary, char* contractEnd)
+{
+    id = readStreamInt(is, WIDTH_ID, 1, MAX_ID, "id");
+    readStreamColumn(is, WIDTH_SURNAME, surname, STR_LEN);
+    readStreamColumn(is, WIDTH_NAME, name, STR_LEN);
+    age = readStreamInt(is, WIDTH_AGE, MIN_AGE, MAX_AGE, "age");
+    salary = readStreamDouble(is, WIDTH_SALARY, "salary");
+    readStreamColumn(is, WIDTH_CONTRACT, contractEnd, STR_LEN);
+}
+
+std::ostream& operator<<(std::ostream& os, const Staff& staff)          // сериализация сотрудника в строку таблицы
+{
+    writeBaseColumns(os, staff);
+    os << std::left << std::setw(WIDTH_ROLE) << staff.getRole() << staff.getTitle();
     return os;
 }
 
 std::ostream& operator<<(std::ostream& os, const FieldPlayer& player)   // сериализация полевого игрока
 {
-    os << "F;";
-    writeBaseFields(os, player);
-    writePlayerFields(os, player);
-    os << ';' << player.getPosition() << ';' << player.getGoals() << ';' << player.getAssists();
+    writeBaseColumns(os, player);
+    os << std::left << std::setw(WIDTH_ROLE) << player.getPosition()
+        << std::setw(WIDTH_NUMBER) << player.getNumber()
+        << std::setw(WIDTH_MATCHES) << player.getMatches()
+        << std::setw(WIDTH_INJURED) << (player.getIsInjured() ? 1 : 0)
+        << std::setw(WIDTH_STAT1) << player.getGoals() << player.getAssists();
     return os;
 }
 
 std::ostream& operator<<(std::ostream& os, const Goalkeeper& player)    // сериализация вратаря
 {
-    os << "G;";
-    writeBaseFields(os, player);
-    writePlayerFields(os, player);
-    os << ';' << player.getConcededGoals() << ';' << player.getSaves();
+    writeBaseColumns(os, player);
+    os << std::left << std::setw(WIDTH_ROLE) << ROLE_GOALKEEPER_TEXT
+        << std::setw(WIDTH_NUMBER) << player.getNumber()
+        << std::setw(WIDTH_MATCHES) << player.getMatches()
+        << std::setw(WIDTH_INJURED) << (player.getIsInjured() ? 1 : 0)
+        << std::setw(WIDTH_STAT1) << player.getConcededGoals() << player.getSaves();
     return os;
 }
 
@@ -333,264 +250,94 @@ std::ostream& operator<<(std::ostream& os, Person* const& person)       // сериа
     const Goalkeeper* goalkeeper = dynamic_cast<const Goalkeeper*>(person);
     if (goalkeeper != nullptr)
         return os << *goalkeeper;
-    return os << *person;
+    throw InputException(INPUT_INVALID_FORMAT, "Неизвестный тип записи", "person");
 }
 
-std::istream& operator>>(std::istream& is, Person& person)              // чтение базовой персоны
+std::istream& operator>>(std::istream& is, Person*& person)             // чтение записи напрямую из потока по колонкам
 {
-    Person* parsed = parseExpectedRecord<Person>(is, "P");
-    if (parsed != nullptr)
+    person = nullptr;
+    int id = 0;
+    int age = 0;
+    double salary = 0.0;
+    char surname[STR_LEN] = {};
+    char name[STR_LEN] = {};
+    char contractEnd[STR_LEN] = {};
+    char role[STR_LEN] = {};
+    readBaseColumns(is, id, surname, name, age, salary, contractEnd);
+    readStreamColumn(is, WIDTH_ROLE, role, STR_LEN);
+
+    if (strcmp(role, ROLE_MANAGEMENT_TEXT) == 0 || strcmp(role, ROLE_COACH_TEXT) == 0)
     {
-        person = *parsed;
-        delete parsed;
+        char title[STR_LEN] = {};
+        readStreamRest(is, title, STR_LEN);
+        person = new Staff(id, surname, name, age, salary, contractEnd, role, title);
+        return is;
     }
+
+    int number = readStreamInt(is, WIDTH_NUMBER, MIN_NUMBER, MAX_NUMBER, "number");
+    int matches = readStreamInt(is, WIDTH_MATCHES, 0, MAX_MATCHES, "matches");
+    bool isInjured = readStreamInt(is, WIDTH_INJURED, 0, 1, "isInjured") != 0;
+    int stat1 = readStreamInt(is, WIDTH_STAT1, 0, MAX_SAVES, "stat1");
+    char stat2Text[64] = {};
+    readStreamRest(is, stat2Text, sizeof(stat2Text));
+    int stat2 = validation::parseInt(stat2Text, 0, MAX_SAVES, "stat2");
+
+    if (strcmp(role, ROLE_GOALKEEPER_TEXT) == 0)
+        person = new Goalkeeper(id, surname, name, age, salary, contractEnd,
+            number, matches, isInjured, stat1, stat2);
+    else
+        person = new FieldPlayer(id, surname, name, age, salary, contractEnd,
+            number, matches, isInjured, role, stat1, stat2);
     return is;
 }
 
 std::istream& operator>>(std::istream& is, Staff& staff)                // чтение сотрудника
 {
-    Staff* parsed = parseExpectedRecord<Staff>(is, "S");
-    if (parsed != nullptr)
-    {
-        staff = *parsed;
-        delete parsed;
-    }
-    return is;
-}
-
-std::istream& operator>>(std::istream& is, Player& player)              // чтение общих полей игрока
-{
-    char line[1024];
-    if (!readRecordLine(is, line, sizeof(line)))
-    {
-        is.setstate(std::ios::failbit);
+    Person* parsed = nullptr;
+    is >> parsed;                                                       // перегрузка ввода для указателя
+    if (parsed == nullptr)
         return is;
+    Staff* casted = dynamic_cast<Staff*>(parsed);
+    if (casted == nullptr)
+    {
+        delete parsed;
+        throw InputException(INPUT_INVALID_FORMAT, "Ожидалась запись сотрудника", "record");
     }
-
-    RecordFields fields = {};
-    splitRecord(line, fields);
-    if (fields.count < 1 || strcmp(fields.items[0], "PL") != 0)
-        throw InputException(INPUT_INVALID_FORMAT, "Ожидалась запись игрока", "record");
-    requireFieldCount(fields, 10);
-
-    int id = parseIntField(fields.items[1], 1, MAX_ID, "id");
-    int age = parseIntField(fields.items[4], MIN_AGE, MAX_AGE, "age");
-    double salary = validation::parseDouble(fields.items[5], true, "salary");
-    int number = parseIntField(fields.items[7], MIN_NUMBER, MAX_NUMBER, "number");
-    int matches = parseIntField(fields.items[8], 0, MAX_MATCHES, "matches");
-    bool isInjured = parseInjuredField(fields.items[9]) != 0;
-
-    Person base(id, fields.items[2], fields.items[3], age, salary, fields.items[6]);
-    static_cast<Person&>(player) = base;
-    player.setNumber(number);
-    player.setMatches(matches);
-    player.setIsInjured(isInjured);
+    staff = *casted;
+    delete parsed;
     return is;
 }
 
 std::istream& operator>>(std::istream& is, FieldPlayer& player)         // чтение полевого игрока
 {
-    FieldPlayer* parsed = parseExpectedRecord<FieldPlayer>(is, "F");
-    if (parsed != nullptr)
+    Person* parsed = nullptr;
+    is >> parsed;
+    if (parsed == nullptr)
+        return is;
+    FieldPlayer* casted = dynamic_cast<FieldPlayer*>(parsed);
+    if (casted == nullptr)
     {
-        player = *parsed;
         delete parsed;
+        throw InputException(INPUT_INVALID_FORMAT, "Ожидалась запись полевого игрока", "record");
     }
+    player = *casted;
+    delete parsed;
     return is;
 }
 
 std::istream& operator>>(std::istream& is, Goalkeeper& player)          // чтение вратаря
 {
-    Goalkeeper* parsed = parseExpectedRecord<Goalkeeper>(is, "G");
-    if (parsed != nullptr)
-    {
-        player = *parsed;
-        delete parsed;
-    }
-    return is;
-}
-
-std::istream& operator>>(std::istream& is, Person*& person)             // чтение указателя на персону
-{
-    person = nullptr;
-    char line[1024];
-    if (!readRecordLine(is, line, sizeof(line)))
-    {
-        is.setstate(std::ios::failbit);
+    Person* parsed = nullptr;
+    is >> parsed;
+    if (parsed == nullptr)
         return is;
+    Goalkeeper* casted = dynamic_cast<Goalkeeper*>(parsed);
+    if (casted == nullptr)
+    {
+        delete parsed;
+        throw InputException(INPUT_INVALID_FORMAT, "Ожидалась запись вратаря", "record");
     }
-    person = parsePersonRecord(line, nullptr);
+    player = *casted;
+    delete parsed;
     return is;
-}
-
-namespace
-{
-    struct PersonBinaryRecord                                          // бинарная запись базовой персоны
-    {
-        int id;
-        char surname[STR_LEN];
-        char name[STR_LEN];
-        int age;
-        double salary;
-        char contract_end[STR_LEN];
-    };
-
-    void copyFixed(char* destination, int size, const char* source)     // копирование строки в фиксированный буфер
-    {
-        strncpy_s(destination, size, source, _TRUNCATE);
-    }
-}
-
-void BinaryIO<Person*>::write(std::ostream& os, Person* const& value)  // бинарная запись персоны
-{
-    if (value == nullptr)
-        throw InputException(INPUT_NULL_ARGUMENT, "Нельзя записать пустой указатель", "person");
-
-    const Staff* staff = dynamic_cast<const Staff*>(value);
-    if (staff != nullptr)
-    {
-        char tag = 'S';
-        os.write(&tag, 1);
-        StaffRecord record = {};
-        record.person_id = staff->getId();
-        copyFixed(record.surname, STR_LEN, staff->getSurname());
-        copyFixed(record.name, STR_LEN, staff->getName());
-        record.age = staff->getAge();
-        record.salary = staff->getSalary();
-        copyFixed(record.contract_end, STR_LEN, staff->getContractEnd());
-        record.role = (strcmp(staff->getRole(), ROLE_MANAGEMENT_TEXT) == 0) ? ROLE_MANAGEMENT : ROLE_COACH;
-        copyFixed(record.title, STR_LEN, staff->getTitle());
-        os.write(reinterpret_cast<const char*>(&record), sizeof(record));
-        return;
-    }
-
-    const FieldPlayer* fieldPlayer = dynamic_cast<const FieldPlayer*>(value);
-    if (fieldPlayer != nullptr)
-    {
-        char tag = 'F';
-        os.write(&tag, 1);
-        PlayerRecord record = {};
-        record.person_id = fieldPlayer->getId();
-        copyFixed(record.surname, STR_LEN, fieldPlayer->getSurname());
-        copyFixed(record.name, STR_LEN, fieldPlayer->getName());
-        record.age = fieldPlayer->getAge();
-        record.salary = fieldPlayer->getSalary();
-        copyFixed(record.contract_end, STR_LEN, fieldPlayer->getContractEnd());
-        record.number = fieldPlayer->getNumber();
-        record.role = ROLE_FIELD_PLAYER;
-        record.matches_played = fieldPlayer->getMatches();
-        record.goals = fieldPlayer->getGoals();
-        record.assists = fieldPlayer->getAssists();
-        record.is_injured = fieldPlayer->getIsInjured();
-        copyFixed(record.position, STR_LEN, fieldPlayer->getPosition());
-        os.write(reinterpret_cast<const char*>(&record), sizeof(record));
-        return;
-    }
-
-    const Goalkeeper* goalkeeper = dynamic_cast<const Goalkeeper*>(value);
-    if (goalkeeper != nullptr)
-    {
-        char tag = 'G';
-        os.write(&tag, 1);
-        PlayerRecord record = {};
-        record.person_id = goalkeeper->getId();
-        copyFixed(record.surname, STR_LEN, goalkeeper->getSurname());
-        copyFixed(record.name, STR_LEN, goalkeeper->getName());
-        record.age = goalkeeper->getAge();
-        record.salary = goalkeeper->getSalary();
-        copyFixed(record.contract_end, STR_LEN, goalkeeper->getContractEnd());
-        record.number = goalkeeper->getNumber();
-        record.role = ROLE_GOALKEEPER;
-        record.matches_played = goalkeeper->getMatches();
-        record.conceded_goals = goalkeeper->getConcededGoals();
-        record.saves = goalkeeper->getSaves();
-        record.is_injured = goalkeeper->getIsInjured();
-        copyFixed(record.position, STR_LEN, ROLE_GOALKEEPER_TEXT);
-        os.write(reinterpret_cast<const char*>(&record), sizeof(record));
-        return;
-    }
-
-    char tag = 'P';
-    os.write(&tag, 1);
-    PersonBinaryRecord record = {};
-    record.id = value->getId();
-    copyFixed(record.surname, STR_LEN, value->getSurname());
-    copyFixed(record.name, STR_LEN, value->getName());
-    record.age = value->getAge();
-    record.salary = value->getSalary();
-    copyFixed(record.contract_end, STR_LEN, value->getContractEnd());
-    os.write(reinterpret_cast<const char*>(&record), sizeof(record));
-}
-
-void BinaryIO<Person*>::read(std::istream& is, Person*& value)         // бинарное чтение персоны
-{
-    value = nullptr;
-    char tag = 0;
-    is.read(&tag, 1);
-    if (!is)
-        throw InputException(INPUT_INVALID_FORMAT, "Неполная запись в бинарном файле", "record");
-
-    if (tag == 'S')
-    {
-        StaffRecord record = {};
-        is.read(reinterpret_cast<char*>(&record), sizeof(record));
-        if (!is)
-            throw InputException(INPUT_INVALID_FORMAT, "Неполная запись сотрудника", "record");
-        record.surname[STR_LEN - 1] = '\0';
-        record.name[STR_LEN - 1] = '\0';
-        record.contract_end[STR_LEN - 1] = '\0';
-        record.title[STR_LEN - 1] = '\0';
-        if (record.role != ROLE_MANAGEMENT && record.role != ROLE_COACH)
-            throw InputException(INPUT_INVALID_ROLE, "Недопустимая роль сотрудника", "role");
-        const char* role = (record.role == ROLE_MANAGEMENT) ? ROLE_MANAGEMENT_TEXT : ROLE_COACH_TEXT;
-        value = new Staff(record.person_id, record.surname, record.name, record.age,
-            record.salary, record.contract_end, role, record.title);
-        return;
-    }
-
-    if (tag == 'F' || tag == 'G')
-    {
-        PlayerRecord record = {};
-        is.read(reinterpret_cast<char*>(&record), sizeof(record));
-        if (!is)
-            throw InputException(INPUT_INVALID_FORMAT, "Неполная запись игрока", "record");
-        record.surname[STR_LEN - 1] = '\0';
-        record.name[STR_LEN - 1] = '\0';
-        record.contract_end[STR_LEN - 1] = '\0';
-        record.position[STR_LEN - 1] = '\0';
-
-        if (tag == 'F')
-        {
-            if (record.role != ROLE_FIELD_PLAYER)
-                throw InputException(INPUT_INVALID_ROLE, "Недопустимая роль полевого игрока", "role");
-            value = new FieldPlayer(record.person_id, record.surname, record.name, record.age,
-                record.salary, record.contract_end, record.number, record.matches_played,
-                record.is_injured, record.position, record.goals, record.assists);
-        }
-        else
-        {
-            if (record.role != ROLE_GOALKEEPER)
-                throw InputException(INPUT_INVALID_ROLE, "Недопустимая роль вратаря", "role");
-            value = new Goalkeeper(record.person_id, record.surname, record.name, record.age,
-                record.salary, record.contract_end, record.number, record.matches_played,
-                record.is_injured, record.conceded_goals, record.saves);
-        }
-        return;
-    }
-
-    if (tag == 'P')
-    {
-        PersonBinaryRecord record = {};
-        is.read(reinterpret_cast<char*>(&record), sizeof(record));
-        if (!is)
-            throw InputException(INPUT_INVALID_FORMAT, "Неполная запись персоны", "record");
-        record.surname[STR_LEN - 1] = '\0';
-        record.name[STR_LEN - 1] = '\0';
-        record.contract_end[STR_LEN - 1] = '\0';
-        value = new Person(record.id, record.surname, record.name, record.age,
-            record.salary, record.contract_end);
-        return;
-    }
-
-    throw InputException(INPUT_INVALID_FORMAT, "Неизвестный тип бинарной записи", "record");
 }
