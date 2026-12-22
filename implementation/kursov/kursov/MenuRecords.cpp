@@ -282,7 +282,9 @@ void undoLastOperation(Queue<Person*>& list, ClubInfo& club, std::stack<UndoActi
 {
     if (undoStack.empty())
     {
+        setColor(COLOR_ERROR);                                           // красное сообщение: отмена невозможна
         std::cout << "Стек отмены пуст: нет операций для отмены!\n";
+        setColor(COLOR_DEFAULT);
         return;
     }
 
@@ -300,13 +302,17 @@ void undoLastOperation(Queue<Person*>& list, ClubInfo& club, std::stack<UndoActi
                 delete node;
             }
             club.staff_count = list.getCount();
+            setColor(COLOR_HEADER);                                     // бирюзовое подтверждение отмены
             std::cout << "Добавление записи отменено.\n";
+            setColor(COLOR_DEFAULT);
         }
         else if (action.type == UNDO_DELETE)
         {
             list.attachAt(action.position, action.queueNode);           // возврат удалённой записи
             club.staff_count = list.getCount();
+            setColor(COLOR_HEADER);
             std::cout << "Удаление записи отменено.\n";
+            setColor(COLOR_DEFAULT);
         }
         else if (action.type == UNDO_EDIT)
         {
@@ -316,12 +322,16 @@ void undoLastOperation(Queue<Person*>& list, ClubInfo& club, std::stack<UndoActi
                 action.queueNode->data = action.prevSnapshot;           // восстановление снимка
                 delete edited;
             }
+            setColor(COLOR_HEADER);
             std::cout << "Редактирование записи отменено.\n";
+            setColor(COLOR_DEFAULT);
         }
     }
     catch (const Exception& error)                                      // узел мог быть перестроен сортировкой
     {
+        setColor(COLOR_ERROR);                                          // красная ошибка отмены
         std::cout << "Отмена невозможна: " << error.what() << "\n";
+        setColor(COLOR_DEFAULT);
     }
 
     logAction("Отмена последней операции");                             // фиксация отмены в журнале

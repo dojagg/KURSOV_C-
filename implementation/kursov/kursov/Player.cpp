@@ -71,6 +71,7 @@ void Player::printInfo() const                                          // вывод
 
 void Player::printHeader(bool isGoalkeeper)                             // заголовок таблицы игроков
 {
+    setColor(COLOR_HEADER);                                             // бирюзовая шапка таблицы
     std::cout << std::left
         << std::setw(5) << "ID"
         << std::setw(14) << "Фамилия"
@@ -86,6 +87,7 @@ void Player::printHeader(bool isGoalkeeper)                             // загол
         << std::setw(7) << (isGoalkeeper ? "Сейвы" : "Пасы")
         << "Рейтинг"
         << "\n";
+    setColor(COLOR_DEFAULT);
     for (int i = 0; i < 126; i++)
         std::cout << '-';
     std::cout << "\n";

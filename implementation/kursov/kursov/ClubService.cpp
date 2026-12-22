@@ -180,7 +180,7 @@ std::vector<Player*> buildMatchSquad(const Queue<Person*>& list)        // отбор
     return squad;
 }
 
-static const char* playerPosition(const Player* player)                 // амплуа игрока для заявки на матч
+const char* playerPosition(const Player* player)                        // амплуа игрока для заявки на матч
 {
     const FieldPlayer* fieldPlayer = dynamic_cast<const FieldPlayer*>(player);
     if (fieldPlayer != nullptr)

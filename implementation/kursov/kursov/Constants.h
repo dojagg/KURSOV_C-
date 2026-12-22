@@ -89,3 +89,11 @@ struct PlayerRecord                                                     // струк
 	bool is_injured;                                                    // статус здоровь€ игрока
 	char position[STR_LEN];                                             // амплуа полевого игрока
 };
+
+// цвета консоли (значени€ = флаги FOREGROUND_*: BLUE=1, GREEN=2, RED=4, INTENSITY=8)
+const unsigned short COLOR_DEFAULT = 0x0007;                             // обычный серый
+const unsigned short COLOR_HEADER  = 0x000B;                             // €ркий бирюзовый
+const unsigned short COLOR_LOGO    = 0x000E;                             // €ркий жЄлтый
+const unsigned short COLOR_ERROR   = 0x000C;                             // €ркий красный
+const unsigned short COLOR_OK      = 0x000A;                             // €ркий зелЄный
+void setColor(unsigned short color);                                     // установка цвета текста консоли (определение в Menu.cpp)

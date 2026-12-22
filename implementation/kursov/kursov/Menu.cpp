@@ -9,33 +9,25 @@
 #include <cstdio>
 #include <windows.h>
 
-static void setColor(WORD color)                                       // установка цвета текста консоли
+void setColor(unsigned short color)                                    // установка цвета текста консоли (общая для проекта)
 {
     SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
 }
 
-static const WORD COLOR_DEFAULT = FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE;         // обычный серый
-static const WORD COLOR_HEADER  = FOREGROUND_BLUE | FOREGROUND_GREEN | FOREGROUND_INTENSITY;   // яркий бирюзовый
-static const WORD COLOR_LOGO    = FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY;    // яркий жёлтый
-static const WORD COLOR_ERROR   = FOREGROUND_RED | FOREGROUND_INTENSITY;                       // яркий красный
-static const WORD COLOR_OK      = FOREGROUND_GREEN | FOREGROUND_INTENSITY;                     // яркий зелёный
-
 void showAppHeader()                                                   // вывод заголовка программы
 {
-    setColor(COLOR_LOGO);                                              // жёлтый ASCII-«мяч»
-    std::cout << "\n        ,---.        ";
+    setColor(COLOR_LOGO);                                              // жёлтый минималистичный ASCII-мяч
+    std::cout << "\n       .-.          ";
     setColor(COLOR_HEADER);
     std::cout << "ИС «Сведения об игроках футбольной команды»\n";
     setColor(COLOR_LOGO);
-    std::cout << "       / .-. \\       ";
+    std::cout << "      ( * )         ";
     setColor(COLOR_HEADER);
     std::cout << "Клуб: «Динамо-Минск», основан 1927\n";
     setColor(COLOR_LOGO);
-    std::cout << "      | (   ) |      \n";
-    std::cout << "       \\ '-' /       \n";
-    std::cout << "        '---'        \n";
+    std::cout << "       '-'          \n";
     setColor(COLOR_DEFAULT);
-    std::cout << "=======================================================\n";
+    std::cout << "================================================================\n";
 }
 
 
@@ -52,7 +44,9 @@ void initDefaultClub(ClubInfo& club)                                   // базова
 void showClubInfo(const ClubInfo& club)                                // печать карточки футбольного клуба
 {
     std::cout << "\n========================================================================================\n";
+    setColor(COLOR_HEADER);                                             // бирюзовый заголовок карточки клуба
     std::cout << "                      ФУТБОЛЬНЫЙ КЛУБ: " << club.club_name << "\n";
+    setColor(COLOR_DEFAULT);
     std::cout << "========================================================================================\n";
     std::cout << " Год основания : " << club.foundation_year
         << " | Стадион: " << club.stadium << "\n";
@@ -155,7 +149,7 @@ void runMainMenu(Queue<Person*>& list, ClubInfo& club, std::stack<UndoAction>& u
         std::cout << "2. Добавление новой записи\n";
         std::cout << "3. Редактирование записи по ID\n";
         std::cout << "4. Удаление записи\n";
-        std::cout << "5. Отмена последней операции (Undo)\n";
+        std::cout << "5. Отмена последней операции\n";
         std::cout << "6. Поиск по параметрам\n";
         std::cout << "7. Многокритериальная сортировка\n";
         std::cout << "8. Финансовая сводка\n";

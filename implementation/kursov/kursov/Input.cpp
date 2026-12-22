@@ -16,7 +16,9 @@ static bool readLine(const char* prompt, char* buffer, int maxLen)         // чт
             }
             std::cin.clear();
             std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            setColor(COLOR_ERROR);
             std::cout << "Ошибка: слишком длинная строка, повторите ввод!\n";
+            setColor(COLOR_DEFAULT);
             continue;
         }
 
@@ -59,12 +61,16 @@ int readIntInRange(const char* label, int minVal, int maxVal)          // ввод ц
         {
             if (!readLineRest())
             {
+                setColor(COLOR_ERROR);
                 std::cout << "Ошибка: лишние символы после числа, повторите ввод!\n";
+                setColor(COLOR_DEFAULT);
                 continue;
             }
             if (value >= minVal && value <= maxVal)
                 return value;
+            setColor(COLOR_ERROR);
             std::cout << "Ошибка: значение должно быть от " << minVal << " до " << maxVal << "!\n";
+            setColor(COLOR_DEFAULT);
         }
         else
         {
@@ -75,7 +81,9 @@ int readIntInRange(const char* label, int minVal, int maxVal)          // ввод ц
             }
             std::cin.clear();
             skipLine();
+            setColor(COLOR_ERROR);
             std::cout << "Ошибка: введите целое число!\n";
+            setColor(COLOR_DEFAULT);
         }
     }
 }
@@ -90,12 +98,16 @@ double readPositiveDouble(const char* prompt)                           // безоп
         {
             if (!readLineRest())
             {
+                setColor(COLOR_ERROR);
                 std::cout << "Ошибка: лишние символы после числа, повторите ввод!\n";
+                setColor(COLOR_DEFAULT);
                 continue;
             }
             if (std::isfinite(value) && value > 0.0)
                 return value;
+            setColor(COLOR_ERROR);
             std::cout << "Ошибка: число должно быть положительным!\n";
+            setColor(COLOR_DEFAULT);
         }
         else
         {
@@ -106,7 +118,9 @@ double readPositiveDouble(const char* prompt)                           // безоп
             }
             std::cin.clear();
             skipLine();
+            setColor(COLOR_ERROR);
             std::cout << "Ошибка: введите дробное число!\n";
+            setColor(COLOR_DEFAULT);
         }
     }
 }
@@ -129,9 +143,19 @@ void readNonEmptyString(const char* prompt, char* buffer, int maxLen)  // безопа
         }
         if (hasNonSpace)
             return;
+        setColor(COLOR_ERROR);
         std::cout << "Ошибка: строка не может быть пустой!\n";
+        setColor(COLOR_DEFAULT);
     }
 }
+
+bool readOptionalString(const char* prompt, char* buffer, int maxLen)  // ввод строки; пустая строка (Enter) = пропуск параметра
+{
+    if (!readLine(prompt, buffer, maxLen))
+        return false;                                                   // конец ввода
+    return buffer[0] != '\0';                                           // false = параметр пропущен
+}
+
 
 void readValidatedString(const char* prompt, char* buffer, int maxLen,  // ввод строки с проверкой предметных правил
     TextValidator validator, const char* fieldName)
@@ -147,7 +171,9 @@ void readValidatedString(const char* prompt, char* buffer, int maxLen,  // ввод 
         }
         catch (const InputException& error)
         {
+            setColor(COLOR_ERROR);
             std::cout << "Ошибка: " << error.what() << "!\n";
+            setColor(COLOR_DEFAULT);
         }
     }
 }

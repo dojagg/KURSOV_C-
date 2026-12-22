@@ -223,10 +223,10 @@
 
     #node-process(cx(3), cy(8), [
       #text(size: 5.2pt)[
-        edited = node-\>data;\
-        node-\>data =\
+        В узел записываем\
         prevSnapshot;\
-        delete edited
+        текущий объект\
+        удаляем
       ]
     ])
     #line-v(cx(3), cy(8) + bh/2, cy(9))

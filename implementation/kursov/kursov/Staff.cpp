@@ -50,6 +50,7 @@ void Staff::setTitle(const char* title)                                 // устан
 
 void Staff::printHeader()                                               // заголовок таблицы персонала
 {
+    setColor(COLOR_HEADER);                                             // бирюзовая шапка таблицы
     std::cout << std::left
         << std::setw(5) << "ID"
         << std::setw(14) << "Фамилия"
@@ -60,6 +61,7 @@ void Staff::printHeader()                                               // загол
         << std::setw(12) << "Категория"
         << "Должность / Лицензия"
         << "\n";
+    setColor(COLOR_DEFAULT);
     for (int i = 0; i < 99; i++)
         std::cout << '-';
     std::cout << "\n";
