@@ -266,7 +266,7 @@ void FileBin<Person*>::load(Queue<Person*>& list) const                 // загру
     in.close();
 }
 
-void FileBin<Person*>::save(const Queue<Person*>& list) const           // сохранение бинарных POD-записей своего типа
+void FileBin<Person*>::save(const Queue<Person*>& list) const           // сохранение бинарныхзаписей своего типа
 {
     std::ofstream out(this->fileName, std::ios::binary | std::ios::trunc);
     if (!out.is_open())

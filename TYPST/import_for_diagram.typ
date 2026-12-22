@@ -4,4 +4,4 @@
   
   // Вставляем векторную рамку из Visio на задний план:
   background: image("frame_a3.pdf", width: 100%, height: 100%))
-#diagram(scale: 50%)
+#diagram(scale: 50%)  

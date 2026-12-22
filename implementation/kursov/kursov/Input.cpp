@@ -55,7 +55,7 @@ int readIntInRange(const char* label, int minVal, int maxVal)          // ввод ц
     while (true)
     {
         std::cout << prompt;
-        if (std::cin >> value)                                          // число читается потоком, не строкой
+        if (std::cin >> value)                                          // считывание числа
         {
             if (!readLineRest())
             {

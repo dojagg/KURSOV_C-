@@ -43,8 +43,8 @@ class FileBin : public File<T>                                          // двоич
 public:
     explicit FileBin(const char* name) : File<T>(name) {}
 
-    void load(Queue<T>& list) const override;                           // загрузка POD-записей побайтово
-    void save(const Queue<T>& list) const override;                     // сохранение POD-записей побайтово
+    void load(Queue<T>& list) const override;                           // загрузка 
+    void save(const Queue<T>& list) const override;                     // сохранение 
 };
 
 class Person;
@@ -62,14 +62,14 @@ private:
 };
 
 template <>
-class FileBin<Person*> : public File<Person*>                           // бинарные POD-записи полиморфного персонала
+class FileBin<Person*> : public File<Person*>                           //записи  персонала
 {
 public:
     FileBin(const char* name, RecordKind recordKind) : File<Person*>(name), kind(recordKind) {}
 
-    void load(Queue<Person*>& list) const override;                     // загрузка POD-записей своего типа
-    void save(const Queue<Person*>& list) const override;               // сохранение POD-записей своего типа
+    void load(Queue<Person*>& list) const override;                     // загрузка записей своего типа
+    void save(const Queue<Person*>& list) const override;               // сохранение записей своего типа
 
 private:
-    RecordKind kind;                                                    // какой POD-формат использует файл
+    RecordKind kind;                                                    // какой формат использует файл
 };

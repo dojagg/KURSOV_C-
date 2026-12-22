@@ -7,11 +7,34 @@
 #include <iomanip>
 #include <cstring>
 #include <cstdio>
+#include <windows.h>
+
+static void setColor(WORD color)                                       // установка цвета текста консоли
+{
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
+}
+
+static const WORD COLOR_DEFAULT = FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE;         // обычный серый
+static const WORD COLOR_HEADER  = FOREGROUND_BLUE | FOREGROUND_GREEN | FOREGROUND_INTENSITY;   // яркий бирюзовый
+static const WORD COLOR_LOGO    = FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY;    // яркий жёлтый
+static const WORD COLOR_ERROR   = FOREGROUND_RED | FOREGROUND_INTENSITY;                       // яркий красный
+static const WORD COLOR_OK      = FOREGROUND_GREEN | FOREGROUND_INTENSITY;                     // яркий зелёный
 
 void showAppHeader()                                                   // вывод заголовка программы
 {
-    std::cout << "\n=======================================================\n";
-    std::cout << "  ИС «Сведения об игроках футбольной команды»\n";
+    setColor(COLOR_LOGO);                                              // жёлтый ASCII-«мяч»
+    std::cout << "\n        ,---.        ";
+    setColor(COLOR_HEADER);
+    std::cout << "ИС «Сведения об игроках футбольной команды»\n";
+    setColor(COLOR_LOGO);
+    std::cout << "       / .-. \\       ";
+    setColor(COLOR_HEADER);
+    std::cout << "Клуб: «Динамо-Минск», основан 1927\n";
+    setColor(COLOR_LOGO);
+    std::cout << "      | (   ) |      \n";
+    std::cout << "       \\ '-' /       \n";
+    std::cout << "        '---'        \n";
+    setColor(COLOR_DEFAULT);
     std::cout << "=======================================================\n";
 }
 
@@ -72,13 +95,17 @@ void loadClubData(Queue<Person*>& list, ClubInfo& club)                 // выбор
             staffTextFile.load(list);                                   // загрузка сотрудников из staff_init.txt
             playersTextFile.load(list);                                 // загрузка игроков из players_init.txt
             isLoaded = true;
+            setColor(COLOR_OK);
             std::cout << "Состав клуба загружен из текстовых файлов.\n";
+            setColor(COLOR_DEFAULT);
             logAction("Загрузка состава из текстовых файлов");          // запись в журнал
         }
         catch (const Exception& textError)
         {
             clearClubList(list);                                        // очистка частичных данных
+            setColor(COLOR_ERROR);
             std::cout << "Текстовые файлы недоступны (" << textError.what() << ").\n";
+            setColor(COLOR_DEFAULT);
         }
     }
     else if (sourceChoice == 3)
@@ -88,20 +115,28 @@ void loadClubData(Queue<Person*>& list, ClubInfo& club)                 // выбор
             staffBinFile.load(list);                                    // загрузка сотрудников из staff.bin
             playersBinFile.load(list);                                  // загрузка игроков из players.bin
             isLoaded = true;
+            setColor(COLOR_OK);
             std::cout << "Состав клуба загружен из бинарных файлов.\n";
+            setColor(COLOR_DEFAULT);
             logAction("Загрузка состава из бинарных файлов");           // запись события в журнал
         }
         catch (const Exception& binaryError)
         {
             clearClubList(list);                                        // очистка частичных данных
+            setColor(COLOR_ERROR);
             std::cout << "Бинарные файлы недоступны (" << binaryError.what() << ").\n";
+            setColor(COLOR_DEFAULT);
         }
     }
 
     if (!isLoaded)                                                      // ручной ввод при отсутствии данных
     {
         if (sourceChoice != 1)
+        {
+            setColor(COLOR_LOGO);
             std::cout << "Требуется ручное заполнение начального состава.\n";
+            setColor(COLOR_DEFAULT);
+        }
         fillClubList(list, club);
         logAction("Ручное заполнение состава");                         // запись события в журнал
     }
@@ -113,7 +148,9 @@ void runMainMenu(Queue<Person*>& list, ClubInfo& club, std::stack<UndoAction>& u
     int menuChoice = 0;
     do
     {
+        setColor(COLOR_HEADER);
         std::cout << "\n---------------- ГЛАВНОЕ МЕНЮ ----------------\n";
+        setColor(COLOR_DEFAULT);
         std::cout << "1. Просмотр списков персонала и игроков\n";
         std::cout << "2. Добавление новой записи\n";
         std::cout << "3. Редактирование записи по ID\n";
@@ -151,7 +188,9 @@ void runMainMenu(Queue<Person*>& list, ClubInfo& club, std::stack<UndoAction>& u
             }
             catch (const Exception& editError)
             {
+                setColor(COLOR_ERROR);
                 std::cout << "Ошибка редактирования: " << editError.what() << "\n";
+                setColor(COLOR_DEFAULT);
             }
         }
         else if (menuChoice == 4)
@@ -183,12 +222,16 @@ void runMainMenu(Queue<Person*>& list, ClubInfo& club, std::stack<UndoAction>& u
             try
             {
                 generateMatchSquad(list);                               // файл match_squad.txt
+                setColor(COLOR_OK);
                 std::cout << "Заявка сохранена в match_squad.txt.\n";
+                setColor(COLOR_DEFAULT);
                 logAction("Формирование заявки в файл match_squad.txt");
             }
             catch (const Exception& reportError)
             {
+                setColor(COLOR_ERROR);
                 std::cout << "Ошибка формирования заявки: " << reportError.what() << "\n";
+                setColor(COLOR_DEFAULT);
             }
         }
         else if (menuChoice == 11)
@@ -196,12 +239,16 @@ void runMainMenu(Queue<Person*>& list, ClubInfo& club, std::stack<UndoAction>& u
             try
             {
                 generateFinanceReport(list, club);                      // файл finance_report.txt
+                setColor(COLOR_OK);
                 std::cout << "Отчёт сохранён в finance_report.txt.\n";
+                setColor(COLOR_DEFAULT);
                 logAction("Формирование финансового отчёта в файл finance_report.txt");
             }
             catch (const Exception& reportError)
             {
+                setColor(COLOR_ERROR);
                 std::cout << "Ошибка формирования отчёта: " << reportError.what() << "\n";
+                setColor(COLOR_DEFAULT);
             }
         }
 
@@ -229,14 +276,18 @@ void saveClubData(const Queue<Person*>& list, const ClubInfo& club)   // сохране
         {
             staffTextFile.save(list);                                   // сотрудники в staff_init.txt
             playersTextFile.save(list);                                 // игроки в players_init.txt
+            setColor(COLOR_OK);
             std::cout << "Данные сохранены в текстовые файлы.\n";
+            setColor(COLOR_DEFAULT);
             logAction("Сохранение базы клуба в текстовые файлы");
         }
         if (saveChoice == 2 || saveChoice == 3)
         {
             staffBinFile.save(list);                                    // сотрудники в staff.bin
             playersBinFile.save(list);                                  // игроки в players.bin
+            setColor(COLOR_OK);
             std::cout << "Данные сохранены в бинарные файлы.\n";
+            setColor(COLOR_DEFAULT);
             logAction("Сохранение базы клуба в бинарные файлы");
         }
         if (saveChoice != 0)
@@ -247,6 +298,8 @@ void saveClubData(const Queue<Person*>& list, const ClubInfo& club)   // сохране
     }
     catch (const Exception& saveError)
     {
+        setColor(COLOR_ERROR);
         std::cout << "Ошибка сохранения данных: " << saveError.what() << "\n";
+        setColor(COLOR_DEFAULT);
     }
 }
